@@ -1,0 +1,10 @@
+{
+  "name": "Feya Business CRM .uz",
+  "description": "Feya Beauty & Derma klinikasi, kosmetika do‘koni va turizm agentligi uchun aqlli SmartCRM boshqaruv, 26 turoperatorli tur-qidiruv va avtomatik Telegram eslatmalar tizimi.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

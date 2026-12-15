@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "CRM employee profile and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "admin", "manager", "operator", "cosmetologist", "avia_cashier", "store_seller", "accountant"]
+        },
+        "assignedModule": {
+          "type": "string",
+          "enum": ["all", "clinic", "travel", "store", "finance", "comms"]
+        },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "assignedModule", "active", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Unified customer profile across Clinic, Travel, and Store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "source": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "fullName", "phone", "createdAt", "updatedAt"]
+    },
+    "CustomerPrivatePassport": {
+      "title": "CustomerPrivatePassport",
+      "description": "Isolated confidential passport PII for travel passengers.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "passportSeriesNumber": { "type": "string", "maxLength": 40 },
+        "passportExpiry": { "type": "string", "maxLength": 20 },
+        "citizenship": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "passportSeriesNumber", "updatedAt"]
+    },
+    "ClinicService": {
+      "title": "ClinicService",
+      "description": "Cosmetology clinic procedure definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "ownerUid", "name", "price", "durationMinutes", "active"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Beauty clinic booking, status, and payment tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "cosmetologistId": { "type": "string", "maxLength": 128 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 16 },
+        "time": { "type": "string", "maxLength": 10 },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "confirmed", "arrived", "completed", "cancelled"]
+        },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer", "unpaid"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customerId", "cosmetologistId", "serviceId", "date", "time", "status", "totalAmount", "paidAmount", "createdAt"]
+    },
+    "AviaTicket": {
+      "title": "AviaTicket",
+      "description": "Airline ticket order, pricing, supplier cost, and commission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "origin": { "type": "string", "maxLength": 60 },
+        "destination": { "type": "string", "maxLength": 60 },
+        "departureDate": { "type": "string", "maxLength": 20 },
+        "returnDate": { "type": "string", "maxLength": 20 },
+        "airline": { "type": "string", "maxLength": 80 },
+        "flightNumber": { "type": "string", "maxLength": 30 },
+        "ticketNumber": { "type": "string", "maxLength": 60 },
+        "salePrice": { "type": "number" },
+        "supplierCost": { "type": "number" },
+        "commission": { "type": "number" },
+        "netProfit": { "type": "number" },
+        "cashierId": { "type": "string", "maxLength": 128 },
+        "status": {
+          "type": "string",
+          "enum": ["new_inquiry", "booked", "confirmed", "issued", "cancelled", "refunded"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customerId", "origin", "destination", "departureDate", "salePrice", "supplierCost", "commission", "status", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Cosmetics store product SKU, pricing, and warehouse stock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "sku": { "type": "string", "maxLength": 60 },
+        "purchasePrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "categoryId", "sku", "purchasePrice", "salePrice", "stockQty", "active", "createdAt"]
+    },
+    "StoreSale": {
+      "title": "StoreSale",
+      "description": "Cosmetics store POS sale transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customerId", "subtotal", "totalAmount", "paymentMethod", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating expense across Clinic, Travel, Store, or Shared.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "module": { "type": "string", "enum": ["clinic", "travel", "store", "general"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "module", "title", "amount", "date", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and operational audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entity": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "action", "entity", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "CRM staff profiles and role permissions."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Unified customer profiles shared across modules."
+    },
+    "/customers/{customerId}/private_passport/{docId}": {
+      "schema": { "$ref": "#/entities/CustomerPrivatePassport" },
+      "description": "Confidential passport PII accessible only to authorized travel staff and admins."
+    },
+    "/clinic_services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ClinicService" },
+      "description": "Beauty Clinic service catalog."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Beauty Clinic scheduled appointments and payments."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/AviaTicket" },
+      "description": "Avia Kassa flight bookings and commission tracking."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Cosmetics Store catalog and stock quantities."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/StoreSale" },
+      "description": "Cosmetics Store completed POS sales."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business operating expenses."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only operational and security audit records."
+    }
+  }
+}

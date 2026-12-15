@@ -1,0 +1,329 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSuperAdminEmail() {
+      return isSignedIn() && request.auth.token.email == 'aexperbook@gmail.com';
+    }
+
+    function hasStaffDoc() {
+      return isSignedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid));
+    }
+
+    function staffData() {
+      return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSuperAdminEmail() || (
+        hasStaffDoc() &&
+        staffData().active == true &&
+        (staffData().role == 'super_admin' || staffData().role == 'admin')
+      );
+    }
+
+    function isActiveStaff() {
+      return isSuperAdminEmail() || (hasStaffDoc() && staffData().active == true);
+    }
+
+    function isTravelAuthorized() {
+      return isAdmin() || (
+        isActiveStaff() &&
+        (staffData().role == 'avia_cashier' || staffData().role == 'manager')
+      );
+    }
+
+    function isValidStaff(data) {
+      return data.keys().hasAll(['uid', 'email', 'fullName', 'role', 'assignedModule', 'active', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'fullName', 'role', 'assignedModule', 'active', 'createdAt']) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.role in ['super_admin', 'admin', 'manager', 'operator', 'cosmetologist', 'avia_cashier', 'store_seller', 'accountant'] &&
+        data.assignedModule in ['all', 'clinic', 'travel', 'store', 'finance', 'comms'] &&
+        data.active is bool &&
+        data.createdAt == request.time;
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'fullName', 'phone', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'fullName', 'phone', 'birthDate', 'source', 'notes', 'assignedStaffId', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 20 &&
+        (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 20)) &&
+        (!('source' in data) || (data.source is string && data.source.size() <= 60)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('assignedStaffId' in data) || (data.assignedStaffId is string && data.assignedStaffId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidPassport(data) {
+      return data.keys().hasAll(['ownerUid', 'passportSeriesNumber', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'passportSeriesNumber', 'passportExpiry', 'citizenship', 'updatedAt']) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.passportSeriesNumber is string && data.passportSeriesNumber.size() >= 4 && data.passportSeriesNumber.size() <= 40 &&
+        (!('passportExpiry' in data) || (data.passportExpiry is string && data.passportExpiry.size() <= 20)) &&
+        (!('citizenship' in data) || (data.citizenship is string && data.citizenship.size() <= 60)) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidClinicService(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name', 'price', 'durationMinutes', 'active']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'description', 'price', 'durationMinutes', 'active']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 600)) &&
+        data.price is number && data.price >= 0 &&
+        data.durationMinutes is number && data.durationMinutes >= 5 && data.durationMinutes <= 600 &&
+        data.active is bool;
+    }
+
+    function isValidAppointment(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'cosmetologistId', 'serviceId', 'date', 'time', 'status', 'totalAmount', 'paidAmount', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'cosmetologistId', 'serviceId', 'date', 'time', 'status', 'totalAmount', 'paidAmount', 'paymentMethod', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        isValidId(data.customerId) &&
+        isValidId(data.cosmetologistId) &&
+        isValidId(data.serviceId) &&
+        data.date is string && data.date.size() <= 16 &&
+        data.time is string && data.time.size() <= 10 &&
+        data.status in ['scheduled', 'confirmed', 'arrived', 'completed', 'cancelled'] &&
+        data.totalAmount is number && data.totalAmount >= 0 &&
+        data.paidAmount is number && data.paidAmount >= 0 &&
+        (!('paymentMethod' in data) || data.paymentMethod in ['cash', 'card', 'transfer', 'unpaid']) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTicket(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'origin', 'destination', 'departureDate', 'salePrice', 'supplierCost', 'commission', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'origin', 'destination', 'departureDate', 'returnDate', 'airline', 'flightNumber', 'ticketNumber', 'salePrice', 'supplierCost', 'commission', 'netProfit', 'cashierId', 'status', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        isValidId(data.customerId) &&
+        data.origin is string && data.origin.size() >= 2 && data.origin.size() <= 60 &&
+        data.destination is string && data.destination.size() >= 2 && data.destination.size() <= 60 &&
+        data.departureDate is string && data.departureDate.size() <= 20 &&
+        (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 20)) &&
+        (!('airline' in data) || (data.airline is string && data.airline.size() <= 80)) &&
+        (!('flightNumber' in data) || (data.flightNumber is string && data.flightNumber.size() <= 30)) &&
+        (!('ticketNumber' in data) || (data.ticketNumber is string && data.ticketNumber.size() <= 60)) &&
+        data.salePrice is number && data.salePrice >= 0 &&
+        data.supplierCost is number && data.supplierCost >= 0 &&
+        data.commission is number &&
+        (!('netProfit' in data) || data.netProfit is number) &&
+        (!('cashierId' in data) || (data.cashierId is string && data.cashierId.size() <= 128)) &&
+        data.status in ['new_inquiry', 'booked', 'confirmed', 'issued', 'cancelled', 'refunded'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name', 'categoryId', 'sku', 'purchasePrice', 'salePrice', 'stockQty', 'active', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'categoryId', 'brand', 'sku', 'purchasePrice', 'salePrice', 'discountPercent', 'stockQty', 'lowStockThreshold', 'active', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 140 &&
+        isValidId(data.categoryId) &&
+        (!('brand' in data) || (data.brand is string && data.brand.size() <= 80)) &&
+        data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 60 &&
+        data.purchasePrice is number && data.purchasePrice >= 0 &&
+        data.salePrice is number && data.salePrice >= 0 &&
+        (!('discountPercent' in data) || (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100)) &&
+        data.stockQty is number && data.stockQty >= 0 &&
+        (!('lowStockThreshold' in data) || (data.lowStockThreshold is number && data.lowStockThreshold >= 0)) &&
+        data.active is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSale(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'subtotal', 'totalAmount', 'paymentMethod', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'sellerId', 'subtotal', 'discountAmount', 'totalAmount', 'paymentMethod', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        isValidId(data.customerId) &&
+        (!('sellerId' in data) || (data.sellerId is string && data.sellerId.size() <= 128)) &&
+        data.subtotal is number && data.subtotal >= 0 &&
+        (!('discountAmount' in data) || (data.discountAmount is number && data.discountAmount >= 0)) &&
+        data.totalAmount is number && data.totalAmount >= 0 &&
+        data.paymentMethod in ['cash', 'card', 'transfer'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidExpense(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'module', 'title', 'amount', 'date', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'module', 'title', 'amount', 'date', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.module in ['clinic', 'travel', 'store', 'general'] &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.amount is number && data.amount >= 0 &&
+        data.date is string && data.date.size() <= 20 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'actorName', 'action', 'entity', 'summary', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'actorUid', 'actorName', 'action', 'entity', 'summary', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.actorUid == request.auth.uid &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 120 &&
+        data.action is string && data.action.size() >= 1 && data.action.size() <= 80 &&
+        data.entity is string && data.entity.size() >= 1 && data.entity.size() <= 80 &&
+        data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 300 &&
+        data.createdAt == request.time;
+    }
+
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    match /staff/{staffId} {
+      allow get: if isSignedIn() && isValidId(staffId) && (staffId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(staffId) && isValidStaff(incoming()) && (
+        isAdmin() || (staffId == request.auth.uid && incoming().uid == request.auth.uid && incoming().role == 'operator')
+      );
+      allow update: if isSignedIn() && isValidId(staffId) && isAdmin() && isValidStaff(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'role', 'assignedModule', 'active']);
+      allow delete: if isAdmin() && isValidId(staffId);
+    }
+
+    match /customers/{customerId} {
+      allow get: if isSignedIn() && isValidId(customerId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(customerId) && isValidCustomer(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(customerId) && isValidCustomer(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'birthDate', 'source', 'notes', 'assignedStaffId', 'updatedAt'])));
+      allow delete: if isAdmin() && isValidId(customerId);
+
+      match /private_passport/{docId} {
+        allow get: if isSignedIn() && isValidId(customerId) && isValidId(docId) && isTravelAuthorized();
+        allow list: if isTravelAuthorized() && resource.data.ownerUid is string;
+        allow create: if isSignedIn() && isValidId(customerId) && isValidId(docId) &&
+          isTravelAuthorized() && isValidPassport(incoming()) &&
+          incoming().ownerUid == request.auth.uid &&
+          exists(/databases/$(database)/documents/customers/$(customerId));
+        allow update: if isSignedIn() && isValidId(customerId) && isValidId(docId) &&
+          isTravelAuthorized() && isValidPassport(incoming()) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['passportSeriesNumber', 'passportExpiry', 'citizenship', 'updatedAt']);
+        allow delete: if isAdmin() && isValidId(customerId) && isValidId(docId);
+      }
+    }
+
+    match /clinic_services/{serviceId} {
+      allow get: if isSignedIn() && isValidId(serviceId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(serviceId) && isValidClinicService(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isAdmin();
+      allow update: if isSignedIn() && isValidId(serviceId) && isAdmin() && isValidClinicService(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'price', 'durationMinutes', 'active']);
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    match /appointments/{appointmentId} {
+      allow get: if isSignedIn() && isValidId(appointmentId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(appointmentId) && isValidAppointment(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/customers/$(incoming().customerId));
+      allow update: if isSignedIn() && isValidId(appointmentId) && isValidAppointment(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (
+          isActiveStaff() &&
+          existing().status != 'cancelled' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paidAmount', 'paymentMethod', 'date', 'time'])
+        ));
+      allow delete: if isAdmin() && isValidId(appointmentId);
+    }
+
+    match /tickets/{ticketId} {
+      allow get: if isSignedIn() && isValidId(ticketId) && (isTravelAuthorized() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isTravelAuthorized() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(ticketId) && isValidTicket(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/customers/$(incoming().customerId));
+      allow update: if isSignedIn() && isValidId(ticketId) && isValidTicket(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (
+          isTravelAuthorized() &&
+          existing().status != 'refunded' &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ticketNumber', 'flightNumber', 'airline', 'returnDate'])
+        ));
+      allow delete: if isAdmin() && isValidId(ticketId);
+    }
+
+    match /products/{productId} {
+      allow get: if isSignedIn() && isValidId(productId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time && isAdmin();
+      allow update: if isSignedIn() && isValidId(productId) && isValidProduct(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['stockQty'])));
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /sales/{saleId} {
+      allow get: if isSignedIn() && isValidId(saleId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(saleId) && isValidSale(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/customers/$(incoming().customerId));
+      allow update: if isAdmin() && isValidId(saleId) && isValidSale(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['paymentMethod']);
+      allow delete: if isAdmin() && isValidId(saleId);
+    }
+
+    match /expenses/{expenseId} {
+      allow get: if isSignedIn() && isValidId(expenseId) && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(expenseId) && isValidExpense(incoming()) &&
+        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time && isActiveStaff();
+      allow update: if isAdmin() && isValidId(expenseId) && isValidExpense(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'amount', 'date', 'module']);
+      allow delete: if isAdmin() && isValidId(expenseId);
+    }
+
+    match /audit_logs/{logId} {
+      allow get: if isSignedIn() && isValidId(logId) && (isAdmin() || existing().actorUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.actorUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(logId) && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+  }
+}

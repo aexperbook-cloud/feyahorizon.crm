@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFEBF3;
+    color: #2B1220;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.motto-emboss,
+.embossed-motto {
+  letter-spacing: 0.025em;
+  color: #831843;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 0 rgba(157, 23, 77, 0.14);
+}
+
+.dark .motto-emboss,
+.dark .embossed-motto {
+  color: #fbcfe8;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+

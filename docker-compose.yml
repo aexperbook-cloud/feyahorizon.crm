@@ -1,0 +1,16 @@
+services:
+  feya-crm:
+    build: .
+    container_name: feya-business-crm
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - feya_data:/app/data
+      - feya_uploads:/app/public/uploads
+    restart: unless-stopped
+
+volumes:
+  feya_data:
+  feya_uploads:

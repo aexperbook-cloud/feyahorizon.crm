@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oflayn holat — FEYA BUSINESS CRM</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #FFF5F8;
+        color: #2B1622;
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        max-width: 440px;
+        width: 100%;
+        background: #FFFFFF;
+        border: 1px solid #FBCFE8;
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+      }
+      .mark {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 20px;
+        border-radius: 14px;
+        background: #C94A7C;
+        color: #FFFFFF;
+        font-weight: 700;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { font-size: 14px; color: #6B4758; line-height: 1.6; margin: 0 0 24px; }
+      button {
+        background: #C94A7C;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="mark">F</div>
+      <h1>Internet aloqasi uzildi</h1>
+      <p>
+        FEYA BUSINESS CRM maxfiy mijoz, pasport va moliyaviy ma’lumotlarni himoya qilish uchun oflayn rejimda serverga ulanishni talab qiladi. Internet tiklangach, sahifani qayta yuklang.
+      </p>
+      <button id="retry-btn" type="button" onclick="retryConnection()">Qayta urinish</button>
+    </div>
+    <script>
+      async function retryConnection() {
+        try {
+          const resp = await fetch('/api/auth/status', { cache: 'no-store' });
+          if (resp.ok) {
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map((r) => r.unregister()));
+            }
+            window.location.replace('/');
+            return;
+          }
+        } catch {}
+        window.location.reload();
+      }
+      if (navigator.onLine) {
+        fetch('/api/auth/status', { cache: 'no-store' })
+          .then((r) => {
+            if (r.ok && 'serviceWorker' in navigator) {
+              return navigator.serviceWorker.getRegistrations().then((regs) =>
+                Promise.all(regs.map((reg) => reg.unregister())).then(() => {
+                  window.location.replace('/');
+                })
+              );
+            }
+          })
+          .catch(() => {});
+      }
+    </script>
+  </body>
+</html>

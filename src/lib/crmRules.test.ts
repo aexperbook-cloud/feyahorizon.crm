@@ -1993,8 +1993,8 @@ test('computeDailyRegisterExpectation counts website cash receipts without doubl
   assert.equal(reg.expensesCash, 50000);
 });
 
-test('extractGeminiJsonObject strips markdown fences and parses valid JSON objects', async () => {
-  const { extractGeminiJsonObject, normalizeAiModule } = await import('./crmRules.ts');
+test('extractGeminiJsonObject strips markdown fences and parseAiChatPayload falls back to plain text', async () => {
+  const { extractGeminiJsonObject, normalizeAiModule, parseAiChatPayload } = await import('./crmRules.ts');
   const fenced = '```json\n{"reply":"Salom!","detectedLang":"uz","module":"travel"}\n```';
   const parsed = extractGeminiJsonObject<{ reply: string; detectedLang: string; module: string }>(fenced);
   assert.ok(parsed);
@@ -2003,6 +2003,19 @@ test('extractGeminiJsonObject strips markdown fences and parses valid JSON objec
   assert.equal(normalizeAiModule('store'), 'store');
   assert.equal(normalizeAiModule('unknown'), 'clinic');
   assert.equal(extractGeminiJsonObject('not valid json'), null);
+
+  const structured = parseAiChatPayload(fenced, 'uz');
+  assert.ok(structured);
+  assert.equal(structured.reply, 'Salom!');
+  assert.equal(structured.module, 'travel');
+
+  const plainText = parseAiChatPayload('Assalomu alaykum, qabulga yozilish uchun raqamingizni qoldiring.', 'uz');
+  assert.ok(plainText);
+  assert.equal(plainText.detectedLang, 'uz');
+  assert.ok(plainText.reply.includes('Assalomu alaykum'));
+
+  assert.equal(parseAiChatPayload('{"broken": ', 'uz'), null);
+  assert.equal(parseAiChatPayload('   ', 'uz'), null);
 });
 
 test('COMPANY_MOTTO includes by Xojayeva and collectUnifiedDebts preserves websiteOrderId for linked website debts', async () => {
@@ -2058,6 +2071,147 @@ test('COMPANY_MOTTO includes by Xojayeva and collectUnifiedDebts preserves websi
   assert.equal(debts[0].kind, 'website');
   assert.equal(debts[0].entityId, 'sale_web_1');
   assert.equal(debts[0].websiteOrderId, 'web_ord_1');
+});
+
+test('normalizeHandle preserves Telegram invite links while normalizing standard handles', () => {
+  assert.equal(normalizeHandle('https://t.me/+YH9pYqM3O0lmOTEy'), 'https://t.me/+YH9pYqM3O0lmOTEy');
+  assert.equal(normalizeHandle('t.me/+YH9pYqM3O0lmOTEy'), 'https://t.me/+YH9pYqM3O0lmOTEy');
+  assert.equal(normalizeHandle('https://t.me/feya_travell'), '@feya_travell');
+  assert.equal(normalizeHandle('feya.travel.uz'), '@feya.travel.uz');
+});
+
+test('removeDemoSeedCustomersFromState strips AI seed records and preserves real customer records', async () => {
+  const { removeDemoSeedCustomersFromState } = await import('./crmRules.ts');
+  const cleaned = removeDemoSeedCustomersFromState({
+    staff: [],
+    customers: [
+      { id: 'cust_1', fullName: 'Dilnoza Saidova', phone: '+998901112233', source: 'Instagram', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+      { id: 'web_seed_1', fullName: 'Seed Web', phone: '+998901112234', source: 'Web-sayt', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
+      { id: 'cust_real_88', fullName: 'Madina Karimova', phone: '+998909998877', source: 'Telegram', createdAt: '2026-02-01', updatedAt: '2026-02-01' },
+    ],
+    clinicServices: [],
+    categories: [],
+    appointments: [
+      { id: 'appt_1', customerId: 'cust_1', serviceId: 'srv_1', cosmetologistId: 'st1', date: '2026-01-01', time: '10:00', durationMinutes: 60, status: 'scheduled', totalAmount: 100, paidAmount: 0, paymentMethod: 'cash', payments: [], createdAt: '2026-01-01' },
+      { id: 'appt_real_1', customerId: 'cust_real_88', serviceId: 'srv_1', cosmetologistId: 'st1', date: '2026-02-01', time: '10:00', durationMinutes: 60, status: 'scheduled', totalAmount: 100, paidAmount: 0, paymentMethod: 'cash', payments: [], createdAt: '2026-02-01' },
+    ],
+    products: [],
+    sales: [],
+    stockMovements: [],
+    tickets: [],
+    expenses: [],
+    tasks: [],
+    leads: [],
+    communications: [],
+    reminders: [],
+    notifications: [],
+    shiftClosings: [],
+    auditLogs: [],
+    voiceRecordings: [],
+    tourQuotes: [],
+    websiteOrders: [],
+    settings: {} as never,
+  });
+  assert.deepEqual(cleaned.customers.map((c) => c.id), ['cust_real_88']);
+  assert.deepEqual(cleaned.appointments.map((a) => a.id), ['appt_real_1']);
+});
+
+test('mergeByIdIdempotent deduplicates repeated IDs and stripUndefinedDeep cleans undefined fields', async () => {
+  const { mergeByIdIdempotent, stripUndefinedDeep } = await import('./crmRules.ts');
+  const merged = mergeByIdIdempotent(
+    [{ id: 'a', val: 1 }, { id: 'b', val: 2 }],
+    [{ id: 'b', val: 20 }, { id: 'c', val: 3 }],
+  );
+  assert.deepEqual(merged, [
+    { id: 'a', val: 1 },
+    { id: 'b', val: 20 },
+    { id: 'c', val: 3 },
+  ]);
+
+  const stripped = stripUndefinedDeep({
+    a: 1,
+    b: undefined,
+    nested: { x: 'ok', y: undefined },
+    list: [{ k: 1, z: undefined }],
+  });
+  assert.deepEqual(stripped, {
+    a: 1,
+    nested: { x: 'ok' },
+    list: [{ k: 1 }],
+  });
+});
+
+test('ingestWebsiteOrderPayload creates clean new customer instead of fallback cust_1 when phone is missing', () => {
+  let seq = 100;
+  const result = ingestWebsiteOrderPayload(
+    {
+      customerName: 'Yangi Mijoz',
+      allowMissingPhone: true,
+      productOrService: 'Konsultatsiya',
+      amount: 0,
+    },
+    {
+      customers: [],
+      products: [],
+      staff: [],
+      existingOrders: [],
+      defaultSiteUrl: 'https://feya-beautiy-derma-uz.shipnative.uz',
+      nowIso: '2026-12-15T10:00:00Z',
+      generateId: (prefix) => `${prefix}_${++seq}`,
+    },
+  );
+  assert.equal(result.status, 'created');
+  if (result.status === 'created') {
+    assert.notEqual(result.order.customerId, 'cust_1');
+    assert.ok(result.newCustomer);
+    assert.equal(result.order.customerId, result.newCustomer?.id);
+  }
+});
+
+test('removeAllDemoSamplesFromState removes AI sample staff/catalog/expenses while keeping super_admin and real ShipNative sales', async () => {
+  const { removeAllDemoSamplesFromState } = await import('./crmRules.ts');
+  const cleaned = removeAllDemoSamplesFromState({
+    staff: [
+      { id: 'st_super', username: 'admin', email: 'aexperbook@gmail.com', fullName: 'Feya Super Admin', role: 'super_admin', assignedModule: 'all', baseSalary: 0, commissionRatePercent: 0, active: true, createdAt: '2026-01-01' },
+      { id: 'st_cos1', username: 'nilufar_doc', email: 'nilufar@example.com', fullName: 'Dr. Nilufar Rashidova', role: 'cosmetologist', assignedModule: 'clinic', baseSalary: 3500000, commissionRatePercent: 35, active: true, createdAt: '2026-01-01' },
+      { id: 'st_store1', username: 'sevara_store', email: 'sevara@example.com', fullName: 'Sevara Alimova', role: 'store_seller', assignedModule: 'store', baseSalary: 2500000, commissionRatePercent: 12, active: true, createdAt: '2026-01-01' },
+    ],
+    customers: [
+      { id: 'cust_real_1', fullName: 'Qunduz', phone: '+998907004502', source: 'Web-sayt', createdAt: '2026-12-01', updatedAt: '2026-12-01' },
+    ],
+    clinicServices: [{ id: 'srv_1', name: 'Mezoterapiya', description: '', price: 950000, durationMinutes: 45, active: true }],
+    categories: [{ id: 'cat_4', name: 'Zardoblar', description: '' }],
+    products: [{ id: 'prod_1', name: 'Gialuron zardobi 30ml', categoryId: 'cat_4', brand: 'SmartCare', description: '', purchasePrice: 100, salePrice: 200, discountPercent: 0, sku: 'S1', arrivalDate: '2026-01-01', stockQty: 5, lowStockThreshold: 2, active: true, createdAt: '2026-01-01' }],
+    stockMovements: [{ id: 'stk_1', productId: 'prod_1', type: 'in', quantity: 5, note: '', actorName: 'Admin', createdAt: '2026-01-01' }],
+    appointments: [],
+    sales: [{ id: 'sale_real_1', customerId: 'cust_real_1', sellerId: 'st_store1', items: [{ productId: 'web_order_item', productName: 'Disport', qty: 1, unitPrice: 100000, discountPercent: 0, lineTotal: 100000 }], subtotal: 100000, discountAmount: 0, totalAmount: 100000, paidAmount: 100000, paymentMethod: 'cash', createdAt: '2026-12-10' }],
+    tickets: [],
+    expenses: [
+      { id: 'exp_1', module: 'clinic', title: 'Sample expense', amount: 100, date: '2026-12-10', createdBy: 'Aziza Rustamova', createdAt: '2026-12-10' },
+      { id: 'exp_real_1', module: 'store', title: 'Taxsi uchun (Kosmetika Admin)', amount: 50000, date: '2026-12-10', createdBy: 'Kosmetika Admin', createdAt: '2026-12-10' },
+    ],
+    tasks: [],
+    leads: [{ id: 'lead_real_1', fullName: 'Dilfuza', phone: '+998991112233', source: 'Web-sayt', module: 'clinic', stage: 'new', expectedValue: 0, assignedStaffId: 'st_store1', createdAt: '2026-12-10', updatedAt: '2026-12-10' }],
+    communications: [],
+    reminders: [],
+    notifications: [],
+    shiftClosings: [],
+    auditLogs: [{ id: 'aud_1', actorId: 'st_super', actorName: 'Admin', actorRole: 'super_admin', action: 'SYSTEM_INIT', entity: 'system', summary: 'init', createdAt: '2026-01-01' }],
+    voiceRecordings: [],
+    tourQuotes: [],
+    websiteOrders: [],
+    settings: {} as never,
+  });
+
+  assert.deepEqual(cleaned.staff.map((s) => s.id), ['st_super']);
+  assert.equal(cleaned.clinicServices.length, 0);
+  assert.equal(cleaned.categories.length, 0);
+  assert.equal(cleaned.products.length, 0);
+  assert.equal(cleaned.stockMovements.length, 0);
+  assert.deepEqual(cleaned.expenses.map((e) => e.id), ['exp_real_1']);
+  assert.equal(cleaned.sales[0].sellerId, 'st_super');
+  assert.equal(cleaned.leads[0].assignedStaffId, 'st_super');
+  assert.equal(cleaned.auditLogs.length, 0);
 });
 
 

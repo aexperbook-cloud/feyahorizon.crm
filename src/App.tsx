@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
 import {
   Bell,
   BookOpen,
@@ -27,6 +28,7 @@ import {
 import { useAutoCallRecorder, type CallTarget } from './hooks/useAutoCallRecorder.ts';
 import { hasRolePermission, readApiJson } from './lib/crmRules.ts';
 import { auth, logOutFirebase, testFirestoreConnection } from './lib/firebase.ts';
+import { syncDiffToFirestore } from './lib/firestoreCrm.ts';
 import { COMPANY_MOTTO_SIGNATURE, COMPANY_MOTTO_TEXT, ROLE_LABELS, UI_TEXT, type Lang } from './lib/i18n.ts';
 import type { CrmDatabaseState, CrmLead, IntegrationStatus, Permission, StaffUser } from './types/crm.ts';
 import { ActiveCallBar } from './components/ActiveCallBar.tsx';
@@ -138,10 +140,17 @@ export default function App() {
     localStorage.setItem('feya_lang', lang);
   }, [lang]);
 
+  const prevCrmDataRef = useRef<CrmDatabaseState | null>(null);
+  const firebaseVerifiedRef = useRef(false);
+
   useEffect(() => {
-    if (auth.currentUser) {
-      testFirestoreConnection().catch(() => {});
-    }
+    const unsub = onAuthStateChanged(auth, (fbUser) => {
+      firebaseVerifiedRef.current = Boolean(fbUser?.emailVerified);
+      if (fbUser?.emailVerified) {
+        testFirestoreConnection().catch(() => {});
+      }
+    });
+    return () => unsub();
   }, []);
 
   const notify = useCallback((type: 'success' | 'error', message: string) => {
@@ -183,7 +192,7 @@ export default function App() {
       const payload = parsed.data;
       setUser(payload.user);
       setIntegrations(payload.integrations);
-      setCrmData({
+      const nextState: CrmDatabaseState = {
         staff: payload.staff,
         customers: payload.customers,
         clinicServices: payload.clinicServices,
@@ -205,7 +214,13 @@ export default function App() {
         notifications: payload.notifications,
         auditLogs: payload.auditLogs,
         settings: payload.settings,
-      });
+      };
+      setCrmData(nextState);
+
+      if (prevCrmDataRef.current && firebaseVerifiedRef.current) {
+        void syncDiffToFirestore(prevCrmDataRef.current, nextState).catch(() => {});
+      }
+      prevCrmDataRef.current = nextState;
 
       const allowed = NAV_ITEMS.filter((n) =>
         hasRolePermission(payload.user.role, n.permission),
@@ -236,6 +251,7 @@ export default function App() {
     setToken(null);
     setUser(null);
     setCrmData(null);
+    prevCrmDataRef.current = null;
     await logOutFirebase().catch(() => {});
   };
 

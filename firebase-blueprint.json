@@ -5,19 +5,28 @@
       "description": "CRM employee profile and RBAC role assignment.",
       "type": "object",
       "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
         "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 60 },
         "email": { "type": "string", "format": "email", "maxLength": 180 },
         "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
         "role": {
           "type": "string",
-          "enum": ["super_admin", "admin", "manager", "operator", "cosmetologist", "avia_cashier", "store_seller", "accountant"]
+          "enum": ["super_admin", "rop", "admin", "manager", "operator", "cosmetologist", "avia_cashier", "store_seller", "accountant"]
         },
         "assignedModule": {
           "type": "string",
           "enum": ["all", "clinic", "travel", "store", "finance", "comms"]
         },
+        "specialty": { "type": "string", "maxLength": 160 },
+        "workSchedule": { "type": "string", "maxLength": 120 },
+        "baseSalary": { "type": "number" },
+        "commissionRatePercent": { "type": "number" },
         "active": { "type": "boolean" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "hasPassword": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "fullName", "role", "assignedModule", "active", "createdAt"]
     },
@@ -28,12 +37,16 @@
       "properties": {
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
         "ownerUid": { "type": "string", "maxLength": 128 },
-        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
-        "phone": { "type": "string", "minLength": 9, "maxLength": 20 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "telegramUsername": { "type": "string", "maxLength": 80 },
         "birthDate": { "type": "string", "maxLength": 20 },
         "source": { "type": "string", "maxLength": 60 },
+        "skinType": { "type": "string", "maxLength": 160 },
+        "carePrescription": { "type": "string", "maxLength": 1000 },
         "notes": { "type": "string", "maxLength": 1000 },
         "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "bonusPoints": { "type": "number" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
@@ -63,7 +76,8 @@
         "description": { "type": "string", "maxLength": 600 },
         "price": { "type": "number" },
         "durationMinutes": { "type": "number" },
-        "active": { "type": "boolean" }
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "name", "price", "durationMinutes", "active"]
     },
@@ -79,6 +93,7 @@
         "serviceId": { "type": "string", "maxLength": 128 },
         "date": { "type": "string", "maxLength": 16 },
         "time": { "type": "string", "maxLength": 10 },
+        "durationMinutes": { "type": "number" },
         "status": {
           "type": "string",
           "enum": ["scheduled", "confirmed", "arrived", "completed", "cancelled"]
@@ -86,7 +101,14 @@
         "totalAmount": { "type": "number" },
         "paidAmount": { "type": "number" },
         "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer", "unpaid"] },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "nextVisitDate": { "type": "string", "maxLength": 20 },
+        "nextVisitNote": { "type": "string", "maxLength": 300 },
+        "linkedSaleId": { "type": "string", "maxLength": 128 },
+        "payments": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "customerId", "cosmetologistId", "serviceId", "date", "time", "status", "totalAmount", "paidAmount", "createdAt"]
     },
@@ -98,13 +120,13 @@
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
         "ownerUid": { "type": "string", "maxLength": 128 },
         "customerId": { "type": "string", "maxLength": 128 },
-        "origin": { "type": "string", "maxLength": 60 },
-        "destination": { "type": "string", "maxLength": 60 },
+        "origin": { "type": "string", "maxLength": 80 },
+        "destination": { "type": "string", "maxLength": 80 },
         "departureDate": { "type": "string", "maxLength": 20 },
         "returnDate": { "type": "string", "maxLength": 20 },
         "airline": { "type": "string", "maxLength": 80 },
-        "flightNumber": { "type": "string", "maxLength": 30 },
-        "ticketNumber": { "type": "string", "maxLength": 60 },
+        "flightNumber": { "type": "string", "maxLength": 40 },
+        "ticketNumber": { "type": "string", "maxLength": 80 },
         "salePrice": { "type": "number" },
         "supplierCost": { "type": "number" },
         "commission": { "type": "number" },
@@ -114,9 +136,28 @@
           "type": "string",
           "enum": ["new_inquiry", "booked", "confirmed", "issued", "cancelled", "refunded"]
         },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "pnrCode": { "type": "string", "maxLength": 40 },
+        "gdsSource": { "type": "string", "maxLength": 60 },
+        "externalId": { "type": "string", "maxLength": 128 },
+        "sourcePortal": { "type": "string", "enum": ["primary", "secondary"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "customerId", "origin", "destination", "departureDate", "salePrice", "supplierCost", "commission", "status", "createdAt"]
+    },
+    "ProductCategory": {
+      "title": "ProductCategory",
+      "description": "Cosmetics store product category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name"]
     },
     "Product": {
       "title": "Product",
@@ -126,18 +167,38 @@
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
         "ownerUid": { "type": "string", "maxLength": 128 },
         "name": { "type": "string", "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
         "categoryId": { "type": "string", "maxLength": 128 },
         "brand": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
         "sku": { "type": "string", "maxLength": 60 },
+        "arrivalDate": { "type": "string", "maxLength": 20 },
         "purchasePrice": { "type": "number" },
         "salePrice": { "type": "number" },
         "discountPercent": { "type": "number" },
         "stockQty": { "type": "number" },
         "lowStockThreshold": { "type": "number" },
         "active": { "type": "boolean" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "name", "categoryId", "sku", "purchasePrice", "salePrice", "stockQty", "active", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Inventory stock in/out/sale ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["in", "out", "sale", "adjustment"] },
+        "quantity": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "productId", "type", "quantity", "note", "actorName", "createdAt"]
     },
     "StoreSale": {
       "title": "StoreSale",
@@ -148,11 +209,18 @@
         "ownerUid": { "type": "string", "maxLength": 128 },
         "customerId": { "type": "string", "maxLength": 128 },
         "sellerId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
         "subtotal": { "type": "number" },
         "discountAmount": { "type": "number" },
+        "bonusRedeemed": { "type": "number" },
+        "bonusEarned": { "type": "number" },
         "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 600 },
         "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer"] },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "customerId", "subtotal", "totalAmount", "paymentMethod", "createdAt"]
     },
@@ -164,12 +232,271 @@
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
         "ownerUid": { "type": "string", "maxLength": 128 },
         "module": { "type": "string", "enum": ["clinic", "travel", "store", "general"] },
-        "title": { "type": "string", "maxLength": 140 },
+        "title": { "type": "string", "maxLength": 200 },
         "amount": { "type": "number" },
         "date": { "type": "string", "maxLength": 20 },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "externalId": { "type": "string", "maxLength": 128 },
+        "sourceUrl": { "type": "string", "maxLength": 300 },
+        "sourcePortal": { "type": "string", "enum": ["primary", "secondary"] },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "ownerUid", "module", "title", "amount", "date", "createdAt"]
+    },
+    "CommunicationThread": {
+      "title": "CommunicationThread",
+      "description": "Omnichannel conversation across Telegram, Instagram, Phone, and Website.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "channel": { "type": "string", "enum": ["instagram", "telegram", "phone", "website"] },
+        "externalContact": { "type": "string", "maxLength": 160 },
+        "externalCallId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["open", "pending", "closed"] },
+        "direction": { "type": "string", "enum": ["inbound", "outbound"] },
+        "durationSeconds": { "type": "number" },
+        "callOutcome": { "type": "string", "maxLength": 160 },
+        "callbackDue": { "type": "string", "maxLength": 30 },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "channel", "externalContact", "status", "messages", "updatedAt"]
+    },
+    "VoiceRecording": {
+      "title": "VoiceRecording",
+      "description": "Recorded call or voice interaction with optional AI analysis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "staffRole": { "type": "string", "maxLength": 40 },
+        "businessModule": { "type": "string", "enum": ["all", "clinic", "travel", "store", "finance", "comms"] },
+        "channel": { "type": "string", "maxLength": 40 },
+        "speakerType": { "type": "string", "enum": ["both", "client", "staff"] },
+        "audioUrl": { "type": "string", "maxLength": 500 },
+        "durationSeconds": { "type": "number" },
+        "callOutcome": { "type": "string", "maxLength": 160 },
+        "clientText": { "type": "string", "maxLength": 2000 },
+        "staffText": { "type": "string", "maxLength": 2000 },
+        "aiAnalysis": { "type": "object" },
+        "threadId": { "type": "string", "maxLength": 128 },
+        "externalCallId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "customerName", "staffId", "staffName", "businessModule", "channel", "speakerType", "durationSeconds", "createdAt"]
+    },
+    "CrmTask": {
+      "title": "CrmTask",
+      "description": "Staff follow-up or operational task.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "module": { "type": "string", "enum": ["all", "clinic", "travel", "store", "finance", "comms"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "sourceAlertKey": { "type": "string", "maxLength": 120 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "title", "module", "assignedStaffId", "priority", "status", "dueDate", "createdBy", "createdAt"]
+    },
+    "CrmLead": {
+      "title": "CrmLead",
+      "description": "Sales funnel lead across Clinic, Travel, and Store.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "telegramUsername": { "type": "string", "maxLength": 80 },
+        "source": { "type": "string", "maxLength": 80 },
+        "module": { "type": "string", "enum": ["clinic", "travel", "store"] },
+        "stage": { "type": "string", "enum": ["new", "contacted", "proposal", "won", "lost"] },
+        "expectedValue": { "type": "number" },
+        "assignedStaffId": { "type": "string", "maxLength": 128 },
+        "interestedItem": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "convertedCustomerId": { "type": "string", "maxLength": 128 },
+        "tourQuoteIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "fullName", "phone", "source", "module", "stage", "expectedValue", "assignedStaffId", "createdAt", "updatedAt"]
+    },
+    "TourQuote": {
+      "title": "TourQuote",
+      "description": "Saved tour package or flight offer prepared for a client.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "offerId": { "type": "string", "maxLength": 128 },
+        "offerKind": { "type": "string", "enum": ["package", "ticket"] },
+        "leadId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "telegramUsername": { "type": "string", "maxLength": 80 },
+        "operatorName": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "resort": { "type": "string", "maxLength": 100 },
+        "hotelName": { "type": "string", "maxLength": 160 },
+        "stars": { "type": "number" },
+        "board": { "type": "string", "maxLength": 20 },
+        "roomType": { "type": "string", "maxLength": 100 },
+        "departureCity": { "type": "string", "maxLength": 80 },
+        "departureDate": { "type": "string", "maxLength": 20 },
+        "returnDate": { "type": "string", "maxLength": 20 },
+        "nights": { "type": "number" },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "airline": { "type": "string", "maxLength": 80 },
+        "flightNumber": { "type": "string", "maxLength": 40 },
+        "flightSummary": { "type": "string", "maxLength": 200 },
+        "baggage": { "type": "string", "maxLength": 100 },
+        "visaSummary": { "type": "string", "maxLength": 200 },
+        "netPriceUsd": { "type": "number" },
+        "markupUsd": { "type": "number" },
+        "totalPriceUsd": { "type": "number" },
+        "totalPriceUzs": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "descriptionUz": { "type": "string", "maxLength": 1500 },
+        "includedList": { "type": "array" },
+        "youtubeUrl": { "type": "string", "maxLength": 400 },
+        "googleImagesUrl": { "type": "string", "maxLength": 400 },
+        "sentViaTelegram": { "type": "boolean" },
+        "sentAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "offerId", "customerName", "operatorName", "country", "hotelName", "netPriceUsd", "markupUsd", "totalPriceUsd", "totalPriceUzs", "sentViaTelegram", "createdBy", "createdAt"]
+    },
+    "WebsiteOrder": {
+      "title": "WebsiteOrder",
+      "description": "Synced ShipNative website inquiry, sale, or nasiya order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "externalOrderId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["inquiry", "sale"] },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "telegramUsername": { "type": "string", "maxLength": 80 },
+        "productOrService": { "type": "string", "maxLength": 240 },
+        "amount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "debtAmount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "visitDate": { "type": "string", "maxLength": 20 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "transfer", "online", "nasiya"] },
+        "payments": { "type": "array" },
+        "status": { "type": "string", "enum": ["new", "processing", "completed", "cancelled"] },
+        "sourceUrl": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "linkedSaleId": { "type": "string", "maxLength": 128 },
+        "linkedLeadId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "type", "customerName", "phone", "productOrService", "amount", "status", "sourceUrl", "createdAt", "updatedAt"]
+    },
+    "AutoReminder": {
+      "title": "AutoReminder",
+      "description": "Automated appointment, debt, and revisit reminder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "sourceKey": { "type": "string", "maxLength": 160 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "telegramUsername": { "type": "string", "maxLength": 80 },
+        "channel": { "type": "string", "enum": ["SMS", "Telegram"] },
+        "triggerType": { "type": "string", "enum": ["appointment_1d", "debt_3d", "debt_due", "debt_overdue_daily", "clinic_revisit_3d", "post_care_3d"] },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "sent"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sentAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "sourceKey", "customerId", "customerName", "phone", "channel", "triggerType", "dueDate", "message", "status", "createdAt"]
+    },
+    "ShiftClosing": {
+      "title": "ShiftClosing",
+      "description": "End-of-day cash register Z-report reconciliation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "variance": { "type": "number" },
+        "cardTotal": { "type": "number" },
+        "transferTotal": { "type": "number" },
+        "expensesCash": { "type": "number" },
+        "note": { "type": "string", "maxLength": 400 },
+        "closedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "date", "expectedCash", "actualCash", "variance", "cardTotal", "transferTotal", "expensesCash", "closedBy", "createdAt"]
+    },
+    "CrmNotification": {
+      "title": "CrmNotification",
+      "description": "CRM alert notification for staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "module": { "type": "string", "enum": ["all", "clinic", "travel", "store", "finance", "comms"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "type", "title", "message", "module", "read", "createdAt"]
+    },
+    "CrmSettingsDoc": {
+      "title": "CrmSettingsDoc",
+      "description": "Public/non-secret CRM configuration settings and channel handles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "currency": { "type": "string", "enum": ["UZS", "USD"] },
+        "inventoryTrackingEnabled": { "type": "boolean" },
+        "lowStockDefaultThreshold": { "type": "number" },
+        "clinicOpenHour": { "type": "string", "maxLength": 16 },
+        "clinicCloseHour": { "type": "string", "maxLength": 16 },
+        "loyaltyCashbackPercent": { "type": "number" },
+        "autoRecordCalls": { "type": "boolean" },
+        "channels": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "companyName", "currency", "inventoryTrackingEnabled", "lowStockDefaultThreshold", "clinicOpenHour", "clinicCloseHour", "updatedAt"]
     },
     "AuditLog": {
       "title": "AuditLog",
@@ -212,9 +539,17 @@
       "schema": { "$ref": "#/entities/AviaTicket" },
       "description": "Avia Kassa flight bookings and commission tracking."
     },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ProductCategory" },
+      "description": "Cosmetics Store product categories."
+    },
     "/products/{productId}": {
       "schema": { "$ref": "#/entities/Product" },
       "description": "Cosmetics Store catalog and stock quantities."
+    },
+    "/stock_movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Inventory stock ledger movements."
     },
     "/sales/{saleId}": {
       "schema": { "$ref": "#/entities/StoreSale" },
@@ -223,6 +558,46 @@
     "/expenses/{expenseId}": {
       "schema": { "$ref": "#/entities/Expense" },
       "description": "Business operating expenses."
+    },
+    "/communications/{threadId}": {
+      "schema": { "$ref": "#/entities/CommunicationThread" },
+      "description": "Telegram, Instagram, Phone, and Website messaging threads."
+    },
+    "/voice_recordings/{recordingId}": {
+      "schema": { "$ref": "#/entities/VoiceRecording" },
+      "description": "Call recordings and Gemini voice AI analysis."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CrmTask" },
+      "description": "CRM operational follow-up tasks."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/CrmLead" },
+      "description": "Sales funnel leads."
+    },
+    "/tour_quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/TourQuote" },
+      "description": "Saved tour packages and flight proposals."
+    },
+    "/website_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/WebsiteOrder" },
+      "description": "ShipNative web store orders, applications, and nasiya debts."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/AutoReminder" },
+      "description": "Automated client reminders."
+    },
+    "/shift_closings/{closingId}": {
+      "schema": { "$ref": "#/entities/ShiftClosing" },
+      "description": "End-of-day Z-reports."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CrmNotification" },
+      "description": "System alert notifications."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CrmSettingsDoc" },
+      "description": "CRM configuration settings (secrets stripped)."
     },
     "/audit_logs/{logId}": {
       "schema": { "$ref": "#/entities/AuditLog" },

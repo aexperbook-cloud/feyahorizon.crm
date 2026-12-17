@@ -1,6 +1,30 @@
-import React, { useState } from 'react';
-import { Copy, Database, Download, Eye, EyeOff, KeyRound, Plus, RefreshCw, ShieldCheck, Upload } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { onAuthStateChanged, type User as FirebaseUser } from 'firebase/auth';
+import {
+  CheckCircle2,
+  Cloud,
+  CloudDownload,
+  CloudUpload,
+  Copy,
+  Database,
+  Download,
+  Eye,
+  EyeOff,
+  HardDrive,
+  KeyRound,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Upload,
+} from 'lucide-react';
 import { readApiJson } from '../lib/crmRules.ts';
+import { auth, logOutFirebase, signInWithGoogle, testFirestoreConnection } from '../lib/firebase.ts';
+import {
+  loadAllCrmDataFromFirestore,
+  migrateAllCrmDataToFirestore,
+  type FirestoreMigrationProgress,
+  type FirestoreMigrationResult,
+} from '../lib/firestoreCrm.ts';
 import { ROLE_LABELS } from '../lib/i18n.ts';
 import type { BusinessModule, CrmDatabaseState, StaffUser, UserRole } from '../types/crm.ts';
 
@@ -43,6 +67,169 @@ export const StaffAuditView: React.FC<StaffAuditViewProps> = ({
   const [currency, setCurrency] = useState<'UZS' | 'USD'>(data.settings.currency);
   const [invTracking, setInvTracking] = useState(data.settings.inventoryTrackingEnabled);
   const [autoRecordCalls, setAutoRecordCalls] = useState(data.settings.autoRecordCalls !== false);
+
+  // Cloud Firestore migration & server backup state
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(() => auth.currentUser);
+  const [firestoreConnected, setFirestoreConnected] = useState<boolean | null>(null);
+  const [migrating, setMigrating] = useState(false);
+  const [migrationProgress, setMigrationProgress] = useState<FirestoreMigrationProgress | null>(null);
+  const [migrationResult, setMigrationResult] = useState<FirestoreMigrationResult | null>(null);
+  const [hydrating, setHydrating] = useState(false);
+  const [creatingBackup, setCreatingBackup] = useState(false);
+  const [recentBackups, setRecentBackups] = useState<{ filename: string; sizeBytes: number; createdAt: string }[]>([]);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (fbUser) => {
+      setFirebaseUser(fbUser);
+      if (fbUser?.emailVerified) {
+        testFirestoreConnection().then(setFirestoreConnected).catch(() => setFirestoreConnected(false));
+      } else {
+        setFirestoreConnected(null);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  const loadBackupsList = useCallback(async () => {
+    if (currentUser.role !== 'super_admin') return;
+    try {
+      const resp = await apiFetch('/api/crm/backups');
+      const parsed = await readApiJson<{ recentBackups?: { filename: string; sizeBytes: number; createdAt: string }[] }>(resp);
+      if (parsed.ok && Array.isArray(parsed.data.recentBackups)) {
+        setRecentBackups(parsed.data.recentBackups);
+      }
+    } catch {
+      // ignore initial list failure
+    }
+  }, [apiFetch, currentUser.role]);
+
+  useEffect(() => {
+    if (subTab === 'settings' && currentUser.role === 'super_admin') {
+      void loadBackupsList();
+    }
+  }, [subTab, currentUser.role, loadBackupsList]);
+
+  const handleConnectFirebaseGoogle = async () => {
+    try {
+      const cred = await signInWithGoogle();
+      setFirebaseUser(cred.user);
+      const ok = await testFirestoreConnection();
+      setFirestoreConnected(ok);
+      notify(
+        ok ? 'success' : 'error',
+        ok
+          ? `Firebase Firestore ulandi (${cred.user.email})`
+          : 'Google bilan kirildi, lekin Firestore ulanishida muammo yuz berdi',
+      );
+    } catch (err) {
+      notify(
+        'error',
+        err instanceof Error ? `Google Auth xatosi: ${err.message}` : 'Google hisobiga ulanib bo‘lmadi',
+      );
+    }
+  };
+
+  const handleCreateServerBackup = async (label = 'manual') => {
+    setCreatingBackup(true);
+    try {
+      const resp = await apiFetch('/api/crm/backup-local', {
+        method: 'POST',
+        body: JSON.stringify({ label }),
+      });
+      const parsed = await readApiJson<{
+        backupInfo?: { filename: string };
+        recentBackups?: { filename: string; sizeBytes: number; createdAt: string }[];
+      }>(resp);
+      if (!parsed.ok) {
+        notify('error', parsed.error || 'Server zaxirasi yaratilmadi');
+        return false;
+      }
+      if (Array.isArray(parsed.data.recentBackups)) {
+        setRecentBackups(parsed.data.recentBackups);
+      }
+      if (label === 'manual') {
+        notify('success', `Zaxira nusxa yaratildi: ${parsed.data.backupInfo?.filename || 'saqlandi'}`);
+      }
+      return true;
+    } catch {
+      notify('error', 'Server zaxirasini yaratishda xatolik');
+      return false;
+    } finally {
+      setCreatingBackup(false);
+    }
+  };
+
+  const handleMigrateToFirestore = async () => {
+    if (!auth.currentUser || !auth.currentUser.emailVerified) {
+      notify('error', 'Avval tasdiqlangan Google hisobingiz bilan Firebase’ga ulaning.');
+      return;
+    }
+    setMigrating(true);
+    setMigrationResult(null);
+    try {
+      const backedUp = await handleCreateServerBackup('pre-firestore-migrate');
+      if (!backedUp) {
+        return;
+      }
+      const res = await migrateAllCrmDataToFirestore(data, (p) => {
+        setMigrationProgress(p);
+      });
+      setMigrationResult(res);
+      setFirestoreConnected(true);
+      await loadBackupsList();
+      notify(
+        'success',
+        `Cloud Firestore’ga ko‘chirildi! Yangi: ${res.created}, yangilandi: ${res.updated}, o‘tkazib yuborildi (dublikatsiz): ${res.skipped}`,
+      );
+    } catch (err) {
+      notify(
+        'error',
+        err instanceof Error ? `Migratsiya xatosi: ${err.message}` : 'Firestore migratsiyasida xatolik yuz berdi',
+      );
+    } finally {
+      setMigrating(false);
+    }
+  };
+
+  const handleHydrateFromFirestore = async () => {
+    if (!auth.currentUser || !auth.currentUser.emailVerified) {
+      notify('error', 'Avval tasdiqlangan Google hisobingiz bilan Firebase’ga ulaning.');
+      return;
+    }
+    setHydrating(true);
+    try {
+      await handleCreateServerBackup('pre-firestore-hydrate');
+      const { snapshot, counts } = await loadAllCrmDataFromFirestore();
+      const totalRead = Object.values(counts).reduce((sum, v) => sum + v, 0);
+      if (totalRead === 0) {
+        notify('error', 'Firestore bazasi hozircha bo‘sh. Avval «Firestore’ga ko‘chirish»ni bosing.');
+        return;
+      }
+      const resp = await apiFetch('/api/crm/hydrate-from-firestore', {
+        method: 'POST',
+        body: JSON.stringify({ snapshot }),
+      });
+      const parsed = await readApiJson<{
+        counts?: { customers: number; sales: number; tickets: number; websiteOrders: number };
+      }>(resp);
+      if (!parsed.ok) {
+        notify('error', parsed.error || 'Firestore’dan sinxronlashda xatolik');
+        return;
+      }
+      await onRefresh();
+      notify(
+        'success',
+        `Firestore’dan xavfsiz tiklandi (${parsed.data.counts?.customers ?? counts.customers} mijoz, ${parsed.data.counts?.sales ?? counts.sales} savdo)`,
+      );
+    } catch (err) {
+      notify(
+        'error',
+        err instanceof Error ? `Firestore o‘qish xatosi: ${err.message}` : 'Firestore’dan tiklab bo‘lmadi',
+      );
+    } finally {
+      setHydrating(false);
+    }
+  };
 
   const generateStrongPassword = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$';
@@ -266,7 +453,7 @@ export const StaffAuditView: React.FC<StaffAuditViewProps> = ({
           [
             ['staff', 'Xodimlar va rollar'],
             ['audit', 'Audit logi'],
-            ['settings', 'Sozlamalar va Zaxira'],
+            ['settings', 'Sozlamalar, Cloud Firestore va Zaxira'],
           ] as const
         ).map(([k, l]) => (
           <button
@@ -434,87 +621,224 @@ export const StaffAuditView: React.FC<StaffAuditViewProps> = ({
       )}
 
       {subTab === 'settings' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <form
-            onSubmit={handleSaveSettings}
-            className="bg-white dark:bg-[#22131B] border border-pink-200/80 dark:border-pink-900/50 rounded-xl p-5 space-y-4"
-          >
-            <h3 className="text-base font-display font-bold text-[#2B1622] dark:text-rose-50">Umumiy tizim sozlamalari</h3>
-            <div>
-              <label className="block text-xs font-medium text-[#5C3A47] dark:text-pink-100 mb-1">Kompaniya nomi</label>
-              <input
-                type="text"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                className="w-full rounded-lg border border-pink-200 dark:border-pink-900/60 bg-[#FFF5F8] dark:bg-[#12090E] px-3 py-2 text-sm text-[#2B1622] dark:text-rose-50"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-[#5C3A47] dark:text-pink-100 mb-1">Asosiy valyuta</label>
-              <select
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as 'UZS' | 'USD')}
-                className="w-full rounded-lg border border-pink-200 dark:border-pink-900/60 bg-[#FFF5F8] dark:bg-[#12090E] px-3 py-2 text-sm text-[#2B1622] dark:text-rose-50"
-              >
-                <option value="UZS">O‘zbek so‘mi (UZS)</option>
-                <option value="USD">AQSH dollari (USD)</option>
-              </select>
-            </div>
-            <label className="flex items-center gap-2 text-sm text-[#5C3A47] dark:text-pink-100 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={invTracking}
-                onChange={(e) => setInvTracking(e.target.checked)}
-                className="accent-[#C94A7C]"
-              />
-              Sotuvda ombor qoldig‘ini avtomatik kamaytirish
-            </label>
-            <label className="flex items-center gap-2 text-sm text-[#5C3A47] dark:text-pink-100 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={autoRecordCalls}
-                onChange={(e) => setAutoRecordCalls(e.target.checked)}
-                className="accent-[#C94A7C]"
-              />
-              Operator va mijoz qo‘ng‘iroqlarini avtomatik yozib olish
-            </label>
-            <button
-              type="submit"
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#C94A7C] hover:bg-[#B03968] text-white transition"
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <form
+              onSubmit={handleSaveSettings}
+              className="bg-white dark:bg-[#22131B] border border-pink-200/80 dark:border-pink-900/50 rounded-xl p-5 space-y-4"
             >
-              Sozlamalarni saqlash
-            </button>
-          </form>
-
-          <div className="bg-white dark:bg-[#22131B] border border-pink-200/80 dark:border-pink-900/50 rounded-xl p-5 space-y-4">
-            <h3 className="text-base font-display font-bold text-[#2B1622] dark:text-rose-50 inline-flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#C94A7C] dark:text-pink-400" />
-              Ma’lumotlar bazasi zaxirasi va tiklash
-            </h3>
-            <p className="text-xs text-[#7D5A68] dark:text-pink-200/75 leading-relaxed">
-              Super Admin barcha mijozlar, xizmatlar, qabullar, chiptalar, mahsulotlar va moliyaviy yozuvlarning JSON zaxira nusxasini yuklab olishi yoki tiklashi mumkin.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={handleDownloadBackup}
-                className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-white dark:bg-[#12090E] px-4 py-2 text-xs font-medium text-[#5C3A47] dark:text-pink-100 hover:bg-[#FCE7F3] dark:hover:bg-pink-950/40"
-              >
-                <Download className="w-4 h-4 text-[#C94A7C]" />
-                Zaxira nusxa olish (JSON)
-              </button>
-              <label className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-white dark:bg-[#12090E] px-4 py-2 text-xs font-medium text-[#5C3A47] dark:text-pink-100 hover:bg-[#FCE7F3] dark:hover:bg-pink-950/40 cursor-pointer">
-                <Upload className="w-4 h-4 text-[#C94A7C]" />
-                Zaxiradan tiklash
+              <h3 className="text-base font-display font-bold text-[#2B1622] dark:text-rose-50">Umumiy tizim sozlamalari</h3>
+              <div>
+                <label className="block text-xs font-medium text-[#5C3A47] dark:text-pink-100 mb-1">Kompaniya nomi</label>
                 <input
-                  type="file"
-                  accept="application/json"
-                  onChange={handleRestoreFile}
-                  className="hidden"
+                  type="text"
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  className="w-full rounded-lg border border-pink-200 dark:border-pink-900/60 bg-[#FFF5F8] dark:bg-[#12090E] px-3 py-2 text-sm text-[#2B1622] dark:text-rose-50"
                 />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-[#5C3A47] dark:text-pink-100 mb-1">Asosiy valyuta</label>
+                <select
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as 'UZS' | 'USD')}
+                  className="w-full rounded-lg border border-pink-200 dark:border-pink-900/60 bg-[#FFF5F8] dark:bg-[#12090E] px-3 py-2 text-sm text-[#2B1622] dark:text-rose-50"
+                >
+                  <option value="UZS">O‘zbek so‘mi (UZS)</option>
+                  <option value="USD">AQSH dollari (USD)</option>
+                </select>
+              </div>
+              <label className="flex items-center gap-2 text-sm text-[#5C3A47] dark:text-pink-100 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={invTracking}
+                  onChange={(e) => setInvTracking(e.target.checked)}
+                  className="accent-[#C94A7C]"
+                />
+                Sotuvda ombor qoldig‘ini avtomatik kamaytirish
               </label>
+              <label className="flex items-center gap-2 text-sm text-[#5C3A47] dark:text-pink-100 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={autoRecordCalls}
+                  onChange={(e) => setAutoRecordCalls(e.target.checked)}
+                  className="accent-[#C94A7C]"
+                />
+                Operator va mijoz qo‘ng‘iroqlarini avtomatik yozib olish
+              </label>
+              <button
+                type="submit"
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-[#C94A7C] hover:bg-[#B03968] text-white transition"
+              >
+                Sozlamalarni saqlash
+              </button>
+            </form>
+
+            <div className="bg-white dark:bg-[#22131B] border border-pink-200/80 dark:border-pink-900/50 rounded-xl p-5 space-y-4">
+              <h3 className="text-base font-display font-bold text-[#2B1622] dark:text-rose-50 inline-flex items-center gap-2">
+                <Database className="w-4 h-4 text-[#C94A7C] dark:text-pink-400" />
+                Ma’lumotlar bazasi zaxirasi va tiklash
+              </h3>
+              <p className="text-xs text-[#7D5A68] dark:text-pink-200/75 leading-relaxed">
+                Super Admin barcha mijozlar, xizmatlar, qabullar, chiptalar, mahsulotlar va moliyaviy yozuvlarning JSON zaxira nusxasini yuklab olishi yoki tiklashi mumkin.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadBackup}
+                  className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-white dark:bg-[#12090E] px-4 py-2 text-xs font-medium text-[#5C3A47] dark:text-pink-100 hover:bg-[#FCE7F3] dark:hover:bg-pink-950/40"
+                >
+                  <Download className="w-4 h-4 text-[#C94A7C]" />
+                  Zaxira nusxa olish (JSON)
+                </button>
+                <label className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-white dark:bg-[#12090E] px-4 py-2 text-xs font-medium text-[#5C3A47] dark:text-pink-100 hover:bg-[#FCE7F3] dark:hover:bg-pink-950/40 cursor-pointer">
+                  <Upload className="w-4 h-4 text-[#C94A7C]" />
+                  Zaxiradan tiklash
+                  <input
+                    type="file"
+                    accept="application/json"
+                    onChange={handleRestoreFile}
+                    className="hidden"
+                  />
+                </label>
+                {currentUser.role === 'super_admin' && (
+                  <button
+                    type="button"
+                    disabled={creatingBackup}
+                    onClick={() => handleCreateServerBackup('manual')}
+                    className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-[#FFF5F8] dark:bg-[#12090E] px-4 py-2 text-xs font-medium text-[#9D174D] dark:text-pink-300 hover:bg-[#FCE7F3] disabled:opacity-60"
+                  >
+                    <HardDrive className="w-4 h-4" />
+                    {creatingBackup ? 'Saqlanmoqda...' : 'Server zaxira yaratish'}
+                  </button>
+                )}
+              </div>
+
+              {currentUser.role === 'super_admin' && recentBackups.length > 0 && (
+                <div className="pt-3 border-t border-pink-100 dark:border-pink-900/50 space-y-1.5">
+                  <div className="text-[11px] font-semibold text-[#5C3A47] dark:text-pink-200">
+                    So‘nggi server zaxiralari:
+                  </div>
+                  <div className="max-h-28 overflow-y-auto space-y-1">
+                    {recentBackups.slice(0, 5).map((b) => (
+                      <div key={b.filename} className="flex items-center justify-between text-[11px] font-mono text-[#7D5A68] dark:text-pink-200/75">
+                        <span className="truncate">{b.filename}</span>
+                        <span className="shrink-0 ml-2">{Math.round(b.sizeBytes / 1024)} KB</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
+
+          {/* Cloud Firestore Migration & Safe Sync Panel */}
+          {currentUser.role === 'super_admin' && (
+            <div className="bg-white dark:bg-[#22131B] border border-pink-200/80 dark:border-pink-900/50 rounded-xl p-5 space-y-4 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-display font-bold text-[#2B1622] dark:text-rose-50 inline-flex items-center gap-2">
+                    <Cloud className="w-5 h-5 text-[#C94A7C] dark:text-pink-400" />
+                    Google Cloud Firestore Migratsiya &amp; Jonli Sinxronizatsiya (22 kolleksiya)
+                  </h3>
+                  <p className="text-xs text-[#7D5A68] dark:text-pink-200/75 mt-1">
+                    Barcha {data.customers.length} mijoz, {data.sales.length} savdo, {data.tickets.length} avia chipta, {data.websiteOrders.length} sayt buyurtmasi, xodimlar va moliya yozuvlari dublikatsiz (ID bo‘yicha) Cloud Firestore’ga ko‘chiriladi. Migratsiyadan oldin avtomatik server zaxirasi olinadi.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {firebaseUser?.emailVerified ? (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{firebaseUser.email}</span>
+                      <button
+                        type="button"
+                        onClick={() => logOutFirebase()}
+                        className="ml-1 underline text-[11px] opacity-80 hover:opacity-100"
+                      >
+                        Chiqish
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleConnectFirebaseGoogle}
+                      className="inline-flex items-center gap-2 rounded-lg border border-pink-300 dark:border-pink-800 bg-[#FFF5F8] dark:bg-[#12090E] px-3.5 py-2 text-xs font-semibold text-[#9D174D] dark:text-pink-200 hover:bg-[#FCE7F3]"
+                    >
+                      <Cloud className="w-4 h-4" />
+                      Google hisobni ulash (Firebase)
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={migrating || !firebaseUser?.emailVerified}
+                  onClick={handleMigrateToFirestore}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#C94A7C] hover:bg-[#B03968] disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white transition"
+                >
+                  <CloudUpload className="w-4 h-4" />
+                  {migrating ? 'Firestore’ga ko‘chirilmoqda...' : 'Firestore’ga xavfsiz ko‘chirish (Dublikatsiz)'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={hydrating || !firebaseUser?.emailVerified}
+                  onClick={handleHydrateFromFirestore}
+                  className="inline-flex items-center gap-2 rounded-lg border border-pink-200 dark:border-pink-900/60 bg-white dark:bg-[#12090E] disabled:opacity-50 px-4 py-2 text-xs font-semibold text-[#5C3A47] dark:text-pink-100 hover:bg-[#FCE7F3] dark:hover:bg-pink-950/40 transition"
+                >
+                  <CloudDownload className="w-4 h-4 text-[#C94A7C]" />
+                  {hydrating ? 'Yuklanmoqda...' : 'Firestore’dan tiklash / sinxronlash'}
+                </button>
+
+                {firestoreConnected !== null && (
+                  <span
+                    className={`text-xs font-medium ${
+                      firestoreConnected
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-amber-600 dark:text-amber-400'
+                    }`}
+                  >
+                    {firestoreConnected
+                      ? '● Firestore bulut bazasi faol (jonli CRUD yoqilgan)'
+                      : '● Firebase oflayn — lokal JSON bazasi xavfsiz ishlayapti'}
+                  </span>
+                )}
+              </div>
+
+              {migrating && migrationProgress && (
+                <div className="rounded-xl bg-[#FFF5F8] dark:bg-[#12090E] border border-pink-200 dark:border-pink-900/60 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-medium text-[#2B1622] dark:text-rose-50">
+                    <span>
+                      Bosqich {migrationProgress.step}/{migrationProgress.totalSteps}: {migrationProgress.label} ({migrationProgress.count} ta yozuv)
+                    </span>
+                    <span className="font-mono">
+                      {Math.round((migrationProgress.step / migrationProgress.totalSteps) * 100)}%
+                    </span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-pink-100 dark:bg-pink-950 overflow-hidden">
+                    <div
+                      className="h-full bg-[#C94A7C] transition-all"
+                      style={{ width: `${Math.round((migrationProgress.step / migrationProgress.totalSteps) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {migrationResult && (
+                <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-3.5 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
+                  <div className="font-semibold">
+                    Migratsiya yakunlandi ({migrationResult.completedAt.slice(0, 19).replace('T', ' ')}):
+                  </div>
+                  <div className="font-mono">
+                    Yangi yaratildi: {migrationResult.created} · Yangilandi: {migrationResult.updated} · Dublikat o‘tkazildi: {migrationResult.skipped} · Jami: {migrationResult.totalDocs}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
 

@@ -19,72 +19,6 @@
       "commissionRatePercent": 0,
       "active": true,
       "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "st_cos1",
-      "username": "nilufar_doc",
-      "email": "nilufar@feyabusinesscrm.uz",
-      "fullName": "Dr. Nilufar Rashidova",
-      "role": "cosmetologist",
-      "assignedModule": "clinic",
-      "specialty": "Mezoterapiya, Biorevitalizatsiya va Botoks",
-      "workSchedule": "Du–Sha, 09:00–18:00",
-      "baseSalary": 3500000,
-      "commissionRatePercent": 35,
-      "active": true,
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "st_cos2",
-      "username": "madina_doc",
-      "email": "madina@feyabusinesscrm.uz",
-      "fullName": "Dr. Madina Karimova",
-      "role": "cosmetologist",
-      "assignedModule": "clinic",
-      "specialty": "Yuz tozalash va Lazer epilyatsiyasi",
-      "workSchedule": "Du–Ju, 10:00–19:00",
-      "baseSalary": 3200000,
-      "commissionRatePercent": 30,
-      "active": true,
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "st_avia1",
-      "username": "javohir_avia",
-      "email": "javohir@feyabusinesscrm.uz",
-      "fullName": "Javohir Tursunov",
-      "role": "avia_cashier",
-      "assignedModule": "travel",
-      "workSchedule": "Du–Sha, 09:00–19:00",
-      "baseSalary": 2800000,
-      "commissionRatePercent": 15,
-      "active": true,
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "st_store1",
-      "username": "sevara_store",
-      "email": "sevara@feyabusinesscrm.uz",
-      "fullName": "Sevara Alimova",
-      "role": "store_seller",
-      "assignedModule": "store",
-      "workSchedule": "Har kuni, 10:00–20:00",
-      "baseSalary": 2500000,
-      "commissionRatePercent": 12,
-      "active": true,
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "st_acc1",
-      "username": "buxgalter",
-      "email": "finance@feyabusinesscrm.uz",
-      "fullName": "Aziza Rustamova",
-      "role": "accountant",
-      "assignedModule": "finance",
-      "baseSalary": 4000000,
-      "commissionRatePercent": 0,
-      "active": true,
-      "createdAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "customers": [
@@ -994,250 +928,10 @@
       "bonusPoints": 0,
       "createdAt": "2026-12-13T14:35:18.554Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
-    },
-    {
-      "id": "cust_1",
-      "fullName": "Dilnoza Saidova",
-      "phone": "+998901234567",
-      "telegramUsername": "@dilnoza_beauty",
-      "birthDate": "1994-05-14",
-      "source": "Instagram",
-      "skinType": "Aralash va suvsizlangan teri",
-      "carePrescription": "Ertalab SPF 50+ krem, kechqurun Gialuron zardobi 30ml surtish (6 hafta kurs).",
-      "notes": "VIP mijoz — klinika va do‘kondan muntazam foydalanadi.",
-      "assignedStaffId": "st_cos1",
-      "passportSeriesNumber": "FA4829104",
-      "passportExpiry": "2031-08-20",
-      "citizenship": "O‘zbekiston",
-      "bonusPoints": 85000,
-      "createdAt": "2026-12-10T09:30:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "cust_2",
-      "fullName": "Sardorbek Mirzayev",
-      "phone": "+998935554433",
-      "telegramUsername": "@sardor_travel",
-      "source": "Telegram",
-      "skinType": "Normal teri",
-      "carePrescription": "Kundalik tozalovchi gel va SPF 50+ quyoshdan himoya.",
-      "notes": "Doimiy mijoz.",
-      "assignedStaffId": "st_avia1",
-      "passportSeriesNumber": "FA7720193",
-      "passportExpiry": "2030-03-11",
-      "citizenship": "O‘zbekiston",
-      "bonusPoints": 30000,
-      "createdAt": "2026-12-11T11:00:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "cust_3",
-      "fullName": "Kamola Usmanova",
-      "phone": "+998977008899",
-      "telegramUsername": "@kamola_care",
-      "birthDate": "1991-11-02",
-      "source": "AI Maslahatchi",
-      "skinType": "Sezgir teri",
-      "carePrescription": "Yuz tozalashdan keyin Peptidli tiklovchi krem (kuniga 2 mahal) va SPF 50+.",
-      "notes": "Bo‘lib to‘lash (nasiya) asosida kurs olmoqda.",
-      "assignedStaffId": "st_cos2",
-      "bonusPoints": 24000,
-      "createdAt": "2026-12-12T08:15:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "cust_4",
-      "fullName": "Madinaxon Tursunova",
-      "phone": "+998914455667",
-      "telegramUsername": "@madinaxon_vip",
-      "source": "Facebook",
-      "skinType": "Yog‘li va muammoli teri",
-      "carePrescription": "Mezoterapiya kursi orasida Niatsinamid zardobi.",
-      "assignedStaffId": "st_cos1",
-      "bonusPoints": 42000,
-      "createdAt": "2026-12-11T14:20:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "cust_5",
-      "fullName": "Zulayho Rahimova",
-      "phone": "+998909876543",
-      "telegramUsername": "@zulayho_uz",
-      "source": "Instagram",
-      "skinType": "Quruq va nozik teri",
-      "carePrescription": "Mezoterapiya kursidan so‘ng Gialuron zardobi va SPF 50+.",
-      "notes": "32 kun oldin muolajaga kelgan — VIP qayta taklif kutmoqda.",
-      "assignedStaffId": "st_cos1",
-      "bonusPoints": 65000,
-      "createdAt": "2026-11-10T10:00:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
     }
   ],
-  "clinicServices": [
-    {
-      "id": "srv_1",
-      "name": "Yuz tozalash (Kompleks)",
-      "description": "Ultratovushli va mexanik chuqur tozalash, tinchlantiruvchi niqob.",
-      "price": 550000,
-      "durationMinutes": 60,
-      "active": true
-    },
-    {
-      "id": "srv_2",
-      "name": "Mezoterapiya",
-      "description": "Vitamin va peptid kokteyllari bilan terini yoshartirish.",
-      "price": 950000,
-      "durationMinutes": 45,
-      "active": true
-    },
-    {
-      "id": "srv_3",
-      "name": "Lazer epilyatsiyasi",
-      "description": "Diod lazer yordamida og‘riqsiz va samarali epilyatsiya.",
-      "price": 450000,
-      "durationMinutes": 45,
-      "active": true
-    },
-    {
-      "id": "srv_4",
-      "name": "Biorevitalizatsiya",
-      "description": "Gialuron kislotasi bilan chuqur namlantirish va teri tonusini tiklash.",
-      "price": 1650000,
-      "durationMinutes": 60,
-      "active": true
-    },
-    {
-      "id": "srv_5",
-      "name": "Botoks koreksiyasi",
-      "description": "Mimiq ajinlarni yumshatish va profilaktik koreksiya.",
-      "price": 1200000,
-      "durationMinutes": 45,
-      "active": true
-    }
-  ],
-  "appointments": [
-    {
-      "id": "appt_1",
-      "customerId": "cust_1",
-      "cosmetologistId": "st_cos1",
-      "serviceId": "srv_4",
-      "date": "2026-12-12",
-      "time": "10:00",
-      "durationMinutes": 60,
-      "status": "completed",
-      "totalAmount": 1650000,
-      "paidAmount": 1650000,
-      "nextVisitDate": "2026-12-15",
-      "nextVisitNote": "Biorevitalizatsiya 2-bosqich nazorat ko‘rigi",
-      "paymentMethod": "card",
-      "payments": [
-        {
-          "id": "pay_1",
-          "amount": 1650000,
-          "method": "card",
-          "paidAt": "2026-12-12T10:55:00.000Z",
-          "note": "To‘liq to‘lov"
-        }
-      ],
-      "createdAt": "2026-12-11T14:00:00.000Z"
-    },
-    {
-      "id": "appt_2",
-      "customerId": "cust_3",
-      "cosmetologistId": "st_cos2",
-      "serviceId": "srv_1",
-      "date": "2026-12-12",
-      "time": "14:00",
-      "durationMinutes": 60,
-      "status": "confirmed",
-      "totalAmount": 550000,
-      "paidAmount": 250000,
-      "dueDate": "2026-12-12",
-      "paymentMethod": "cash",
-      "payments": [
-        {
-          "id": "pay_2",
-          "amount": 250000,
-          "method": "cash",
-          "paidAt": "2026-12-12T09:10:00.000Z",
-          "note": "Oldindan nasiya to‘lovi"
-        }
-      ],
-      "createdAt": "2026-12-12T09:10:00.000Z"
-    },
-    {
-      "id": "appt_3",
-      "customerId": "cust_4",
-      "cosmetologistId": "st_cos1",
-      "serviceId": "srv_2",
-      "date": "2026-12-13",
-      "time": "11:00",
-      "durationMinutes": 45,
-      "status": "confirmed",
-      "totalAmount": 950000,
-      "paidAmount": 350000,
-      "dueDate": "2026-12-14",
-      "nextVisitDate": "2026-12-12",
-      "nextVisitNote": "Bugungi qayta kelish nazorati va tahlil",
-      "paymentMethod": "card",
-      "payments": [
-        {
-          "id": "pay_3",
-          "amount": 350000,
-          "method": "card",
-          "paidAt": "2026-12-12T11:30:00.000Z",
-          "note": "Avans to‘lov (nasiya)"
-        }
-      ],
-      "createdAt": "2026-12-12T11:30:00.000Z"
-    },
-    {
-      "id": "appt_prev_1",
-      "customerId": "cust_2",
-      "cosmetologistId": "st_cos2",
-      "serviceId": "srv_3",
-      "date": "2026-12-09",
-      "time": "15:00",
-      "durationMinutes": 45,
-      "status": "completed",
-      "totalAmount": 700000,
-      "paidAmount": 700000,
-      "paymentMethod": "card",
-      "payments": [
-        {
-          "id": "pay_prev_1",
-          "amount": 700000,
-          "method": "card",
-          "paidAt": "2026-12-09T15:45:00.000Z",
-          "note": "To‘liq to‘lov"
-        }
-      ],
-      "createdAt": "2026-12-09T14:00:00.000Z"
-    },
-    {
-      "id": "appt_prev_sleepy",
-      "customerId": "cust_5",
-      "cosmetologistId": "st_cos1",
-      "serviceId": "srv_2",
-      "date": "2026-11-10",
-      "time": "12:00",
-      "durationMinutes": 45,
-      "status": "completed",
-      "totalAmount": 950000,
-      "paidAmount": 950000,
-      "paymentMethod": "card",
-      "payments": [
-        {
-          "id": "pay_prev_sleepy",
-          "amount": 950000,
-          "method": "card",
-          "paidAt": "2026-11-10T12:45:00.000Z",
-          "note": "To‘liq to‘lov"
-        }
-      ],
-      "createdAt": "2026-11-10T11:30:00.000Z"
-    }
-  ],
+  "clinicServices": [],
+  "appointments": [],
   "tickets": [
     {
       "id": "tkt_821bb52ad23e",
@@ -1378,126 +1072,16 @@
       "sourcePortal": "secondary",
       "notes": "Kosmetika Admin · Bagaj: without",
       "createdAt": "2026-12-10T08:12:45.555349Z"
-    },
-    {
-      "id": "tkt_1",
-      "customerId": "cust_2",
-      "origin": "Toshkent (TAS)",
-      "destination": "Istanbul (IST)",
-      "departureDate": "2026-12-18",
-      "returnDate": "2026-12-25",
-      "airline": "Uzbekistan Airways",
-      "flightNumber": "HY-271",
-      "ticketNumber": "250-99104218",
-      "salePrice": 5400000,
-      "supplierCost": 4920000,
-      "commission": 480000,
-      "netProfit": 480000,
-      "cashierId": "st_avia1",
-      "status": "issued",
-      "createdAt": "2026-12-12T10:20:00.000Z"
     }
   ],
-  "categories": [
-    {
-      "id": "cat_1",
-      "name": "Yuz parvarishi",
-      "description": "Kundalik va professional yuz parvarishi"
-    },
-    {
-      "id": "cat_4",
-      "name": "Zardoblar (Serum)",
-      "description": "Konsentrlangan faol zardoblar"
-    },
-    {
-      "id": "cat_5",
-      "name": "Kremlar va SPF",
-      "description": "Kunduzgi, tungi va SPF himoya kremlari"
-    },
-    {
-      "id": "cat_6",
-      "name": "Niqoblar",
-      "description": "Gidrogel va tiklovchi niqoblar"
-    }
-  ],
-  "products": [
-    {
-      "id": "prod_1",
-      "name": "Gialuron zardobi 30ml",
-      "imageUrl": "/assets/images/product_serum_1796874605647.jpg",
-      "categoryId": "cat_4",
-      "brand": "SmartCare Lab",
-      "description": "Past molekulyar gialuron va niatsinamid asosidagi namlantiruvchi zardob.",
-      "purchasePrice": 210000,
-      "salePrice": 390000,
-      "discountPercent": 0,
-      "sku": "SC-HYA-01",
-      "arrivalDate": "2026-12-10",
-      "stockQty": 18,
-      "lowStockThreshold": 5,
-      "active": true,
-      "createdAt": "2026-12-10T10:00:00.000Z"
-    },
-    {
-      "id": "prod_2",
-      "name": "SPF 50+ Himoya kremi 50ml",
-      "imageUrl": "/assets/images/product_cream_1796874606774.jpg",
-      "categoryId": "cat_5",
-      "brand": "SmartCare Clinical",
-      "description": "Muolajalardan keyin UVA/UVB nurlaridan himoyalovchi yengil krem.",
-      "purchasePrice": 170000,
-      "salePrice": 320000,
-      "discountPercent": 5,
-      "sku": "SC-SPF-50",
-      "arrivalDate": "2026-12-11",
-      "stockQty": 14,
-      "lowStockThreshold": 5,
-      "active": true,
-      "createdAt": "2026-12-11T10:00:00.000Z"
-    },
-    {
-      "id": "prod_3",
-      "name": "Peptidli tiklovchi niqob to‘plami",
-      "imageUrl": "/assets/images/product_mask_1796874605615.jpg",
-      "categoryId": "cat_6",
-      "brand": "SmartCare Atelier",
-      "description": "Tinchlantiruvchi krem-niqob va massaj rolleri to‘plami.",
-      "purchasePrice": 180000,
-      "salePrice": 340000,
-      "discountPercent": 0,
-      "sku": "SC-PEP-03",
-      "arrivalDate": "2026-12-12",
-      "stockQty": 3,
-      "lowStockThreshold": 5,
-      "active": true,
-      "createdAt": "2026-12-12T08:00:00.000Z"
-    }
-  ],
-  "stockMovements": [
-    {
-      "id": "stk_1",
-      "productId": "prod_1",
-      "type": "in",
-      "quantity": 20,
-      "note": "Boshlang‘ich ombor kirimi",
-      "actorName": "Farangiz Super Admin",
-      "createdAt": "2026-12-10T10:00:00.000Z"
-    },
-    {
-      "id": "stk_2",
-      "productId": "prod_1",
-      "type": "sale",
-      "quantity": -2,
-      "note": "Sotuv #sale_1",
-      "actorName": "Sevara Alimova",
-      "createdAt": "2026-12-12T11:30:00.000Z"
-    }
-  ],
+  "categories": [],
+  "products": [],
+  "stockMovements": [],
   "sales": [
     {
       "id": "sale_569aa1bdca18",
       "customerId": "cust_2af16dd00e71",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1519,7 +1103,7 @@
     {
       "id": "sale_fb3d180abcbf",
       "customerId": "cust_3714da9ce70b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1543,7 +1127,7 @@
     {
       "id": "sale_a47756cd7a9a",
       "customerId": "cust_0ec4dd5c9c1d",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1565,7 +1149,7 @@
     {
       "id": "sale_ab3880036b31",
       "customerId": "cust_4a28dd9c91a9",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1587,7 +1171,7 @@
     {
       "id": "sale_d181d551bc7f",
       "customerId": "cust_3a846e4bb453",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1609,7 +1193,7 @@
     {
       "id": "sale_e26a34b5248a",
       "customerId": "cust_ae7d5b9061bf",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1631,7 +1215,7 @@
     {
       "id": "sale_44ec1f50dd71",
       "customerId": "cust_c86a30c9ccc4",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1653,7 +1237,7 @@
     {
       "id": "sale_31963b506baa",
       "customerId": "cust_f69c0becec28",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1675,7 +1259,7 @@
     {
       "id": "sale_2d8b7dbc88b8",
       "customerId": "cust_f69c0becec28",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1697,7 +1281,7 @@
     {
       "id": "sale_b3e5f3a4d6c3",
       "customerId": "cust_af3a1c8f9f96",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1719,7 +1303,7 @@
     {
       "id": "sale_22e457b69a6b",
       "customerId": "cust_b17408cd7517",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1741,7 +1325,7 @@
     {
       "id": "sale_72e0927dc9ad",
       "customerId": "cust_625e083723af",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1763,7 +1347,7 @@
     {
       "id": "sale_2ee286e060e5",
       "customerId": "cust_776afb881f83",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1785,7 +1369,7 @@
     {
       "id": "sale_f2627247a858",
       "customerId": "cust_90496cab7fe6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1807,7 +1391,7 @@
     {
       "id": "sale_7d875433b771",
       "customerId": "cust_fc910e9a5fd2",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1829,7 +1413,7 @@
     {
       "id": "sale_0baa2e8287f2",
       "customerId": "cust_fc910e9a5fd2",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1851,7 +1435,7 @@
     {
       "id": "sale_6dc2c32c947c",
       "customerId": "cust_fce37769037e",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1873,7 +1457,7 @@
     {
       "id": "sale_fbfc45d28edb",
       "customerId": "cust_5937855496b7",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1895,7 +1479,7 @@
     {
       "id": "sale_12c842a28740",
       "customerId": "cust_bdc642ae7b3b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1917,7 +1501,7 @@
     {
       "id": "sale_d7c0e29f5d67",
       "customerId": "cust_cc0fd0bc141b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1939,7 +1523,7 @@
     {
       "id": "sale_ab1a39f0e776",
       "customerId": "cust_93ba41addc63",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1961,7 +1545,7 @@
     {
       "id": "sale_6a59482636b6",
       "customerId": "cust_93e274b18099",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -1983,7 +1567,7 @@
     {
       "id": "sale_501a8d632f59",
       "customerId": "cust_cd8952c9e738",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2005,7 +1589,7 @@
     {
       "id": "sale_93025c5710f0",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2027,7 +1611,7 @@
     {
       "id": "sale_eac620b617ca",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2049,7 +1633,7 @@
     {
       "id": "sale_0b3a0abb09c2",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2071,7 +1655,7 @@
     {
       "id": "sale_48684883566b",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2093,7 +1677,7 @@
     {
       "id": "sale_84cc89d433b4",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2115,7 +1699,7 @@
     {
       "id": "sale_6489ab964d65",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2137,7 +1721,7 @@
     {
       "id": "sale_5d48a56ef922",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2159,7 +1743,7 @@
     {
       "id": "sale_40cdc26f6912",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2181,7 +1765,7 @@
     {
       "id": "sale_52a42828c35c",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2203,7 +1787,7 @@
     {
       "id": "sale_e7c8d36cf14a",
       "customerId": "cust_5ca17ec827a3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2225,7 +1809,7 @@
     {
       "id": "sale_6a4208caa1c7",
       "customerId": "cust_0876d5534669",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2247,7 +1831,7 @@
     {
       "id": "sale_ad44d8ffd902",
       "customerId": "cust_2018bc086fef",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2269,7 +1853,7 @@
     {
       "id": "sale_18b3ba92ae48",
       "customerId": "cust_55cfeca64ac1",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2291,7 +1875,7 @@
     {
       "id": "sale_d54fa060e4f2",
       "customerId": "cust_06063133de4d",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2313,7 +1897,7 @@
     {
       "id": "sale_31e9fb7b6c4a",
       "customerId": "cust_70388b954ae3",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2335,7 +1919,7 @@
     {
       "id": "sale_8796c1f28eb8",
       "customerId": "cust_28e29ca33683",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2357,7 +1941,7 @@
     {
       "id": "sale_6985e2ff83ee",
       "customerId": "cust_74b83704aba6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2379,7 +1963,7 @@
     {
       "id": "sale_d109052af5b1",
       "customerId": "cust_4ec378f9f678",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2401,7 +1985,7 @@
     {
       "id": "sale_b2350ccae1c3",
       "customerId": "cust_d6361aabe994",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2423,7 +2007,7 @@
     {
       "id": "sale_fc671750f8ff",
       "customerId": "cust_648beb2808b0",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2445,7 +2029,7 @@
     {
       "id": "sale_f77d5daa7cb0",
       "customerId": "cust_70dff599a52b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2467,7 +2051,7 @@
     {
       "id": "sale_409f16716c92",
       "customerId": "cust_0876d5534669",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2489,7 +2073,7 @@
     {
       "id": "sale_0464358bf7a0",
       "customerId": "cust_0876d5534669",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2511,7 +2095,7 @@
     {
       "id": "sale_88629f88c01a",
       "customerId": "cust_410885365c5c",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2533,7 +2117,7 @@
     {
       "id": "sale_aec14dd5362f",
       "customerId": "cust_b6ea1f67ec99",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2555,7 +2139,7 @@
     {
       "id": "sale_7a39e2652a89",
       "customerId": "cust_feb5c271ed7c",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2577,7 +2161,7 @@
     {
       "id": "sale_b6fd98895a50",
       "customerId": "cust_f69c0becec28",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2599,7 +2183,7 @@
     {
       "id": "sale_0c36e82d4a08",
       "customerId": "cust_f69c0becec28",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2621,7 +2205,7 @@
     {
       "id": "sale_d8d303fc5a61",
       "customerId": "cust_5ced56700013",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2643,7 +2227,7 @@
     {
       "id": "sale_862da7353432",
       "customerId": "cust_5ced56700013",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2665,7 +2249,7 @@
     {
       "id": "sale_aca86ddcd287",
       "customerId": "cust_6249b2d696db",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2687,7 +2271,7 @@
     {
       "id": "sale_59c973a6e4ea",
       "customerId": "cust_d2c4ca5ad935",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2709,7 +2293,7 @@
     {
       "id": "sale_c1ca1afa4d33",
       "customerId": "cust_86592cc533d7",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2731,7 +2315,7 @@
     {
       "id": "sale_ba39ce7bb758",
       "customerId": "cust_28e29ca33683",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2753,7 +2337,7 @@
     {
       "id": "sale_40d75f206c1c",
       "customerId": "cust_74b83704aba6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2775,7 +2359,7 @@
     {
       "id": "sale_025f9334de35",
       "customerId": "cust_92ade1616598",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2797,7 +2381,7 @@
     {
       "id": "sale_c2c459358455",
       "customerId": "cust_92ade1616598",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2819,7 +2403,7 @@
     {
       "id": "sale_9fe43300f058",
       "customerId": "cust_e08f59381e12",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2841,7 +2425,7 @@
     {
       "id": "sale_da4b30b4c72c",
       "customerId": "cust_92f64f51a899",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2863,7 +2447,7 @@
     {
       "id": "sale_50dfc138cd7d",
       "customerId": "cust_28e29ca33683",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2887,7 +2471,7 @@
     {
       "id": "sale_341016e6e20b",
       "customerId": "cust_bce388f9540b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2911,7 +2495,7 @@
     {
       "id": "sale_0c5a9fdb3eb4",
       "customerId": "cust_b4c223b9baa1",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2935,7 +2519,7 @@
     {
       "id": "sale_da56b368f6ea",
       "customerId": "cust_e105ba2ae859",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2959,7 +2543,7 @@
     {
       "id": "sale_b5ce326aa7cc",
       "customerId": "cust_eaa936e154e6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -2983,7 +2567,7 @@
     {
       "id": "sale_d3641c7320c7",
       "customerId": "cust_92d5424d88a8",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3007,7 +2591,7 @@
     {
       "id": "sale_ff30efaefc64",
       "customerId": "cust_92b2b62463fe",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3031,7 +2615,7 @@
     {
       "id": "sale_88603a9ce3a8",
       "customerId": "cust_158cddd298e0",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3055,7 +2639,7 @@
     {
       "id": "sale_733d983815dd",
       "customerId": "cust_664140cdc290",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3079,7 +2663,7 @@
     {
       "id": "sale_925bc38a89f5",
       "customerId": "cust_3f0ef3401f89",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3103,7 +2687,7 @@
     {
       "id": "sale_71b63611ccb3",
       "customerId": "cust_74b83704aba6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3127,7 +2711,7 @@
     {
       "id": "sale_b5aa8c00f2e2",
       "customerId": "cust_6249b2d696db",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3151,7 +2735,7 @@
     {
       "id": "sale_78ba0a790859",
       "customerId": "cust_fe8709371944",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3175,7 +2759,7 @@
     {
       "id": "sale_500ba415c5b7",
       "customerId": "cust_317955d026a7",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3199,7 +2783,7 @@
     {
       "id": "sale_f288065ae5d5",
       "customerId": "cust_b3aff8acc9ca",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3223,7 +2807,7 @@
     {
       "id": "sale_8e5620bafa34",
       "customerId": "cust_410885365c5c",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3247,7 +2831,7 @@
     {
       "id": "sale_91d22da2c670",
       "customerId": "cust_5f6a86e2eea4",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3271,7 +2855,7 @@
     {
       "id": "sale_174c7f58977a",
       "customerId": "cust_5bb42b26eefe",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3295,7 +2879,7 @@
     {
       "id": "sale_2f80171779f0",
       "customerId": "cust_d93e66b4305c",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3319,7 +2903,7 @@
     {
       "id": "sale_b6d6b8e766f0",
       "customerId": "cust_08f80135709d",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3343,7 +2927,7 @@
     {
       "id": "sale_7398002c2e25",
       "customerId": "cust_93ba41addc63",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3367,7 +2951,7 @@
     {
       "id": "sale_d34d1cc75590",
       "customerId": "cust_91b82466edba",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3391,7 +2975,7 @@
     {
       "id": "sale_eee97abc2b95",
       "customerId": "cust_f3bfeaf57721",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3415,7 +2999,7 @@
     {
       "id": "sale_d880528b52da",
       "customerId": "cust_cf843b8da5b6",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3439,7 +3023,7 @@
     {
       "id": "sale_a5367b2690d9",
       "customerId": "cust_92944c3e30f2",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3463,7 +3047,7 @@
     {
       "id": "sale_741587b5c2b0",
       "customerId": "cust_39e0edbb469b",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3487,7 +3071,7 @@
     {
       "id": "sale_3e18e6a8396e",
       "customerId": "cust_bd4d54b089b8",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3511,7 +3095,7 @@
     {
       "id": "sale_e17e3756cc03",
       "customerId": "cust_f7041e4f6b09",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3535,7 +3119,7 @@
     {
       "id": "sale_38d84787e40b",
       "customerId": "cust_7ef911ccc60c",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3559,7 +3143,7 @@
     {
       "id": "sale_2575b5f17684",
       "customerId": "cust_0b6b3c5b1c48",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3583,7 +3167,7 @@
     {
       "id": "sale_12b46ca12abb",
       "customerId": "cust_6e0744e8e490",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3607,7 +3191,7 @@
     {
       "id": "sale_1099516fe93f",
       "customerId": "cust_249bcb137176",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3631,7 +3215,7 @@
     {
       "id": "sale_4ee320de13ae",
       "customerId": "cust_f5a002d1bbf7",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3655,7 +3239,7 @@
     {
       "id": "sale_62a03bdc0a84",
       "customerId": "cust_2018bc086fef",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3679,7 +3263,7 @@
     {
       "id": "sale_a48d05880704",
       "customerId": "cust_1833df772737",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3703,7 +3287,7 @@
     {
       "id": "sale_8fc67dc3637c",
       "customerId": "cust_86592cc533d7",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3725,7 +3309,7 @@
     {
       "id": "sale_7c88758c5e1f",
       "customerId": "cust_6249b2d696db",
-      "sellerId": "st_store1",
+      "sellerId": "st_super",
       "items": [
         {
           "productId": "web_order_item",
@@ -3743,50 +3327,6 @@
       "paidAmount": 1548000,
       "paymentMethod": "card",
       "createdAt": "2026-11-28T13:11:05.091477Z"
-    },
-    {
-      "id": "sale_1",
-      "customerId": "cust_1",
-      "sellerId": "st_store1",
-      "items": [
-        {
-          "productId": "prod_1",
-          "productName": "Gialuron zardobi 30ml",
-          "qty": 2,
-          "unitPrice": 390000,
-          "discountPercent": 0,
-          "lineTotal": 780000
-        }
-      ],
-      "subtotal": 780000,
-      "discountAmount": 0,
-      "bonusEarned": 23400,
-      "totalAmount": 780000,
-      "paidAmount": 780000,
-      "paymentMethod": "card",
-      "createdAt": "2026-12-12T11:30:00.000Z"
-    },
-    {
-      "id": "sale_prev_1",
-      "customerId": "cust_3",
-      "sellerId": "st_store1",
-      "items": [
-        {
-          "productId": "prod_2",
-          "productName": "SPF 50+ Himoya kremi 50ml",
-          "qty": 1,
-          "unitPrice": 320000,
-          "discountPercent": 5,
-          "lineTotal": 304000
-        }
-      ],
-      "subtotal": 320000,
-      "discountAmount": 16000,
-      "bonusEarned": 9120,
-      "totalAmount": 304000,
-      "paidAmount": 304000,
-      "paymentMethod": "cash",
-      "createdAt": "2026-12-11T14:20:00.000Z"
     }
   ],
   "expenses": [
@@ -3957,30 +3497,692 @@
       "sourcePortal": "secondary",
       "createdBy": "Admin",
       "createdAt": "2026-12-12T11:40:46.372716Z"
-    },
-    {
-      "id": "exp_1",
-      "module": "clinic",
-      "title": "Klinika sarf materiallari va sterilizatsiya",
-      "amount": 420000,
-      "date": "2026-12-12",
-      "createdBy": "Aziza Rustamova",
-      "createdAt": "2026-12-12T09:00:00.000Z"
-    },
-    {
-      "id": "exp_2",
-      "module": "store",
-      "title": "Do‘kon qadoqlash va sovg‘a paketlari",
-      "amount": 180000,
-      "date": "2026-12-11",
-      "createdBy": "Sevara Alimova",
-      "createdAt": "2026-12-11T15:00:00.000Z"
     }
   ],
   "communications": [
     {
+      "id": "thr_4a0f1b99ba5e",
+      "channel": "phone",
+      "externalContact": "Test Mijoz AI",
+      "assignedStaffId": "st_super",
+      "direction": "outbound",
+      "durationSeconds": 45,
+      "callOutcome": "Yozib olindi",
+      "status": "closed",
+      "messages": [
+        {
+          "id": "msg_3925ac081f9d",
+          "sender": "staff",
+          "text": "Assalomu alaykum! Yuz tozalash 250 ming so‘mdan boshlanadi, bugun soat 15:00 ga yozib qo‘yaymi?",
+          "timestamp": "2026-12-16T11:06:07.957Z"
+        }
+      ],
+      "updatedAt": "2026-12-16T11:06:07.957Z"
+    },
+    {
+      "id": "thr_edada2653512",
+      "channel": "telegram",
+      "externalContact": "+998938428687",
+      "customerId": "cust_410885365c5c",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_43026a24b3a9",
+          "sender": "staff",
+          "text": "Hurmatli Nafisa klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 480 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+          "timestamp": "2026-12-15T08:59:56.971Z"
+        },
+        {
+          "id": "msg_9b2b07ef002d",
+          "sender": "staff",
+          "text": "Hurmatli Nafisa klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 480 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+          "timestamp": "2026-12-15T09:00:00.762Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T09:00:00.762Z"
+    },
+    {
+      "id": "thr_56feb81436a7",
+      "channel": "telegram",
+      "externalContact": "+998993808515",
+      "customerId": "cust_7ef911ccc60c",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_ab57c22bbeb0",
+          "sender": "staff",
+          "text": "Hurmatli MOXIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 563 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:46.213Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:46.213Z"
+    },
+    {
+      "id": "thr_9d4303547623",
+      "channel": "telegram",
+      "externalContact": "+998700474502",
+      "customerId": "cust_3714da9ce70b",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_b36bbaf2a5b3",
+          "sender": "staff",
+          "text": "Hurmatli Qunduz, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 6 kun qoldi (muddat: 2026-12-21).",
+          "timestamp": "2026-12-15T08:59:24.211Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:24.211Z"
+    },
+    {
+      "id": "thr_3b34dcc526ab",
+      "channel": "telegram",
+      "externalContact": "+998952711018",
+      "customerId": "cust_f3bfeaf57721",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_893ec0cae734",
+          "sender": "staff",
+          "text": "Hurmatli Dilfuza klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 700 000 so‘m qarzdorligingiz to‘lov muddatiga 5 kun qoldi (muddat: 2026-12-20).",
+          "timestamp": "2026-12-15T08:59:21.404Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:21.404Z"
+    },
+    {
+      "id": "thr_4eb6642c8f7b",
+      "channel": "telegram",
+      "externalContact": "+998770596047",
+      "customerId": "cust_b3aff8acc9ca",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_bfa15e0bd4cb",
+          "sender": "staff",
+          "text": "Hurmatli Asal klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 400 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+          "timestamp": "2026-12-15T08:59:19.576Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:19.576Z"
+    },
+    {
+      "id": "thr_7da74256942a",
+      "channel": "telegram",
+      "externalContact": "+998991648186",
+      "customerId": "cust_93ba41addc63",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_e3be151da266",
+          "sender": "staff",
+          "text": "Hurmatli Barno apka, \"Web-sayt: Sayt nasiyasi (Depilyatsiya)\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+          "timestamp": "2026-12-15T08:59:15.580Z"
+        },
+        {
+          "id": "msg_99bd96dee60f",
+          "sender": "staff",
+          "text": "Hurmatli Barno apka, \"Web-sayt: Sayt nasiyasi (Depilyatsiya)\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+          "timestamp": "2026-12-15T08:59:58.070Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:58.070Z"
+    },
+    {
+      "id": "thr_90dd9bab50d9",
+      "channel": "telegram",
+      "externalContact": "+998958988985",
+      "customerId": "cust_28e29ca33683",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_511496de988a",
+          "sender": "staff",
+          "text": "Hurmatli Gulnoza, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 30 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:14.537Z"
+        },
+        {
+          "id": "msg_b55ed3880aa4",
+          "sender": "staff",
+          "text": "Hurmatli Gulnoza, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 30 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:58.951Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:58.951Z"
+    },
+    {
+      "id": "thr_5be3ddaeac19",
+      "channel": "telegram",
+      "externalContact": "+998778200665",
+      "customerId": "cust_e105ba2ae859",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_e1633f9f60e2",
+          "sender": "staff",
+          "text": "Hurmatli Oyshajon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:13.766Z"
+        },
+        {
+          "id": "msg_6dd2cfe65d45",
+          "sender": "staff",
+          "text": "Hurmatli Oyshajon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:59.582Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:59.582Z"
+    },
+    {
+      "id": "thr_446d82ef6cc9",
+      "channel": "telegram",
+      "externalContact": "+998885186111",
+      "customerId": "cust_b4c223b9baa1",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_cb7c204cea02",
+          "sender": "staff",
+          "text": "Hurmatli Go’zal qotej, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:12.694Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:12.694Z"
+    },
+    {
+      "id": "thr_7f63fac4f0c7",
+      "channel": "telegram",
+      "externalContact": "+998975277327",
+      "customerId": "cust_92b2b62463fe",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_593762ab0828",
+          "sender": "staff",
+          "text": "Hurmatli Gulrux klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:10.903Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:10.903Z"
+    },
+    {
+      "id": "thr_cdd1cd7e1936",
+      "channel": "telegram",
+      "externalContact": "+998975271507",
+      "customerId": "cust_92d5424d88a8",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_b98034bd3775",
+          "sender": "staff",
+          "text": "Hurmatli Moxira, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:09.727Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:09.727Z"
+    },
+    {
+      "id": "thr_bdcbee67852f",
+      "channel": "telegram",
+      "externalContact": "+998992183638",
+      "customerId": "cust_158cddd298e0",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_2785911b8833",
+          "sender": "staff",
+          "text": "Hurmatli Durdona apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 200 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:08.760Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:08.760Z"
+    },
+    {
+      "id": "thr_7d6edd9bda5f",
+      "channel": "telegram",
+      "externalContact": "+998972027118",
+      "customerId": "cust_664140cdc290",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_53c2db1f01e5",
+          "sender": "staff",
+          "text": "Hurmatli Gulnora, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 250 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:07.533Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:07.533Z"
+    },
+    {
+      "id": "thr_cfe5fb6cd2f5",
+      "channel": "telegram",
+      "externalContact": "+998976033403",
+      "customerId": "cust_317955d026a7",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_22e85ec78504",
+          "sender": "staff",
+          "text": "Hurmatli Guli student, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 350 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:06.441Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:06.441Z"
+    },
+    {
+      "id": "thr_90bdae266171",
+      "channel": "telegram",
+      "externalContact": "+998880977087",
+      "customerId": "cust_5f6a86e2eea4",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_09ecb7b0571b",
+          "sender": "staff",
+          "text": "Hurmatli Barno agrobank, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 490 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:05.419Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:05.419Z"
+    },
+    {
+      "id": "thr_fdf365e29493",
+      "channel": "telegram",
+      "externalContact": "+998938687599",
+      "customerId": "cust_5bb42b26eefe",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_5a48041e5f7e",
+          "sender": "staff",
+          "text": "Hurmatli Xurshida apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:04.174Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:04.174Z"
+    },
+    {
+      "id": "thr_37d2e605d4e4",
+      "channel": "telegram",
+      "externalContact": "+998991149371",
+      "customerId": "cust_08f80135709d",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_6e27ef076e27",
+          "sender": "staff",
+          "text": "Hurmatli Marvarid, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 544 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:03.393Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:03.393Z"
+    },
+    {
+      "id": "thr_75b6108bf32b",
+      "channel": "telegram",
+      "externalContact": "+998931124142",
+      "customerId": "cust_91b82466edba",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_67f60fecacb7",
+          "sender": "staff",
+          "text": "Hurmatli Anagul, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:02.331Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:02.331Z"
+    },
+    {
+      "id": "thr_df960d619e19",
+      "channel": "telegram",
+      "externalContact": "+998995087585",
+      "customerId": "cust_92944c3e30f2",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_6cd193988f1e",
+          "sender": "staff",
+          "text": "Hurmatli Shaydo xivoli, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 260 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:01.637Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:01.637Z"
+    },
+    {
+      "id": "thr_4043e659b46f",
+      "channel": "telegram",
+      "externalContact": "+998887468485",
+      "customerId": "cust_6e0744e8e490",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_d05c2af9a5d9",
+          "sender": "staff",
+          "text": "Hurmatli Bonu tashkent, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 700 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:59:00.553Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:00.553Z"
+    },
+    {
+      "id": "thr_8d073be6e6ff",
+      "channel": "telegram",
+      "externalContact": "+998934785585",
+      "customerId": "cust_f5a002d1bbf7",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_e5ba3cbfcff5",
+          "sender": "staff",
+          "text": "Hurmatli Nargiza kiprik, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 000 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:58:59.817Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:59.817Z"
+    },
+    {
+      "id": "thr_ce027469167b",
+      "channel": "telegram",
+      "externalContact": "+998995037933",
+      "customerId": "cust_2018bc086fef",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_37ab44940986",
+          "sender": "staff",
+          "text": "Hurmatli Salomat apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 300 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+          "timestamp": "2026-12-15T08:58:58.531Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:58.531Z"
+    },
+    {
+      "id": "thr_fa9c4a0c5c2d",
+      "channel": "telegram",
+      "externalContact": "+998702275156",
+      "customerId": "cust_bce388f9540b",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_314fd69d8aed",
+          "sender": "staff",
+          "text": "Hurmatli ANUSH KLIENT, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:57.703Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:57.703Z"
+    },
+    {
+      "id": "thr_4d8c2729ac66",
+      "channel": "telegram",
+      "externalContact": "+998501752450",
+      "customerId": "cust_eaa936e154e6",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_2f786d559e85",
+          "sender": "staff",
+          "text": "Hurmatli MEHRIBON KLIENT, \"Web-sayt: Sayt nasiyasi (QARZ  BO)\" bo‘yicha 140 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:56.358Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:56.358Z"
+    },
+    {
+      "id": "thr_0b3a9be88b6f",
+      "channel": "telegram",
+      "externalContact": "+998958198929",
+      "customerId": "cust_74b83704aba6",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_4e532d9fdf31",
+          "sender": "staff",
+          "text": "Hurmatli SOBIRA APKA, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 300 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:55.203Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:55.203Z"
+    },
+    {
+      "id": "thr_8d3afe52ae55",
+      "channel": "telegram",
+      "externalContact": "+998770633313",
+      "customerId": "cust_6249b2d696db",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_e56c0a121885",
+          "sender": "staff",
+          "text": "Hurmatli Farangiz, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 300 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:52.129Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:52.129Z"
+    },
+    {
+      "id": "thr_3c553ef7f3d9",
+      "channel": "telegram",
+      "externalContact": "+998885165300",
+      "customerId": "cust_d93e66b4305c",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_083691826abb",
+          "sender": "staff",
+          "text": "Hurmatli GULI APKA TO'RTCHI, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:49.729Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:49.729Z"
+    },
+    {
+      "id": "thr_c5250786df48",
+      "channel": "telegram",
+      "externalContact": "+998942393787",
+      "customerId": "cust_cf843b8da5b6",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_d2e2ed1b76b5",
+          "sender": "staff",
+          "text": "Hurmatli DINORA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA EXOGEN)\" bo‘yicha 840 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:48.034Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:48.034Z"
+    },
+    {
+      "id": "thr_f5fc435b8fbf",
+      "channel": "telegram",
+      "externalContact": "+998938640555",
+      "customerId": "cust_39e0edbb469b",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_7883ab98295e",
+          "sender": "staff",
+          "text": "Hurmatli MADINA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA DISPORT 1 DONA DEXANTOQOS)\" bo‘yicha 1 380 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:47.180Z"
+        },
+        {
+          "id": "msg_b6ed943b208a",
+          "sender": "staff",
+          "text": "Hurmatli MADINA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA DISPORT 1 DONA DEXANTOQOS)\" bo‘yicha 1 380 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:49.767Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:49.767Z"
+    },
+    {
+      "id": "thr_1be0469a5098",
+      "channel": "telegram",
+      "externalContact": "+998975121112",
+      "customerId": "cust_bd4d54b089b8",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_ba5560597b92",
+          "sender": "staff",
+          "text": "Hurmatli NODIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (BOTEKS UCHUN)\" bo‘yicha 1 452 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:45.881Z"
+        },
+        {
+          "id": "msg_da492fd246b7",
+          "sender": "staff",
+          "text": "Hurmatli NODIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (BOTEKS UCHUN)\" bo‘yicha 1 452 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:49.105Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:49.105Z"
+    },
+    {
+      "id": "thr_6fbd4b24e330",
+      "channel": "telegram",
+      "externalContact": "+998886008833",
+      "customerId": "cust_f7041e4f6b09",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_5b1fb3a90b60",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA KOSMETOLOG SHOGIRT, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:44.628Z"
+        },
+        {
+          "id": "msg_17c290ac44ca",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA KOSMETOLOG SHOGIRT, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:46.955Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:46.955Z"
+    },
+    {
+      "id": "thr_6428d97dec21",
+      "channel": "telegram",
+      "externalContact": "+998889850770",
+      "customerId": "cust_0b6b3c5b1c48",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_aa143cbc32db",
+          "sender": "staff",
+          "text": "Hurmatli DILSHODA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 586 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:42.405Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:58:42.405Z"
+    },
+    {
+      "id": "thr_4da3782833ef",
+      "channel": "telegram",
+      "externalContact": "+998937427292",
+      "customerId": "cust_249bcb137176",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_f320a9bc4a74",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA URGENCH SALON, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 960 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:41.392Z"
+        },
+        {
+          "id": "msg_afff00f634f4",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA URGENCH SALON, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 960 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:44.095Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:44.095Z"
+    },
+    {
+      "id": "thr_94e8161b19eb",
+      "channel": "telegram",
+      "externalContact": "+998919976866",
+      "customerId": "cust_1833df772737",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_ad2e8793da09",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (10 DONA DISPORT 300 DLR BARVADI 2MLN 400 QOLDI)\" bo‘yicha 2 400 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:58:38.465Z"
+        },
+        {
+          "id": "msg_46629a3a38cc",
+          "sender": "staff",
+          "text": "Hurmatli SHAXNOZA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (10 DONA DISPORT 300 DLR BARVADI 2MLN 400 QOLDI)\" bo‘yicha 2 400 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+          "timestamp": "2026-12-15T08:59:41.319Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:41.319Z"
+    },
+    {
+      "id": "thr_29114ea2b21b",
+      "channel": "telegram",
+      "externalContact": "+998952434495",
+      "customerId": "cust_fe8709371944",
+      "assignedStaffId": "st_super",
+      "status": "open",
+      "messages": [
+        {
+          "id": "msg_fb787200b882",
+          "sender": "staff",
+          "text": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+          "timestamp": "2026-12-15T08:57:48.298Z"
+        },
+        {
+          "id": "msg_24d34f51e98a",
+          "sender": "staff",
+          "text": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+          "timestamp": "2026-12-15T08:58:31.540Z"
+        },
+        {
+          "id": "msg_ab722c6566bf",
+          "sender": "staff",
+          "text": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+          "timestamp": "2026-12-15T08:59:38.375Z"
+        }
+      ],
+      "updatedAt": "2026-12-15T08:59:38.375Z"
+    },
+    {
       "id": "thr_c0e194d54e96",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Dilfuza (+998997134524)",
       "customerId": "cust_37555a09240c",
       "status": "open",
@@ -3997,7 +4199,7 @@
     },
     {
       "id": "thr_c700f7ecfdd7",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Qunduz (+998700474502)",
       "customerId": "cust_3714da9ce70b",
       "status": "open",
@@ -4014,7 +4216,7 @@
     },
     {
       "id": "thr_18e6f5fa3908",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "NODIRA (+998935322594)",
       "customerId": "cust_5c6ff8633f9e",
       "status": "open",
@@ -4031,7 +4233,7 @@
     },
     {
       "id": "thr_f2f891e2101d",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Hayotgul (+998972429995)",
       "customerId": "cust_d77d0ff54c9f",
       "status": "open",
@@ -4048,7 +4250,7 @@
     },
     {
       "id": "thr_bb43d8453907",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Sarvinoz (+998998709698)",
       "customerId": "cust_9115c48db3a8",
       "status": "open",
@@ -4065,7 +4267,7 @@
     },
     {
       "id": "thr_a235aeef2443",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "SHAXNOZA (+998997140301)",
       "customerId": "cust_f69c0becec28",
       "status": "open",
@@ -4100,7 +4302,7 @@
     },
     {
       "id": "thr_64329c82bfcc",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Sevinch (+998888569099)",
       "customerId": "cust_d2c4ca5ad935",
       "status": "open",
@@ -4117,7 +4319,7 @@
     },
     {
       "id": "thr_29778e1a02d1",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "a (32156989)",
       "customerId": "cust_e08f59381e12",
       "status": "open",
@@ -4134,7 +4336,7 @@
     },
     {
       "id": "thr_fe32ccce1e96",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "aa (78588888)",
       "customerId": "cust_92f64f51a899",
       "status": "open",
@@ -4151,7 +4353,7 @@
     },
     {
       "id": "thr_4239618fdebe",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Gulnoza (+998958988985)",
       "customerId": "cust_28e29ca33683",
       "status": "open",
@@ -4180,7 +4382,7 @@
     },
     {
       "id": "thr_44710e8b8217",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "ANUSH KLIENT (+998702275156)",
       "customerId": "cust_bce388f9540b",
       "status": "open",
@@ -4197,7 +4399,7 @@
     },
     {
       "id": "thr_1c70aa5f52a9",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Go’zal qotej (+998885186111)",
       "customerId": "cust_b4c223b9baa1",
       "status": "open",
@@ -4214,7 +4416,7 @@
     },
     {
       "id": "thr_02768e5cef4a",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Oyshajon (+998778200665)",
       "customerId": "cust_e105ba2ae859",
       "status": "open",
@@ -4231,7 +4433,7 @@
     },
     {
       "id": "thr_d4004c17ff79",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "MEHRIBON KLIENT (+998501752450)",
       "customerId": "cust_eaa936e154e6",
       "status": "open",
@@ -4248,7 +4450,7 @@
     },
     {
       "id": "thr_b3250e1aafee",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Moxira (+998975271507)",
       "customerId": "cust_92d5424d88a8",
       "status": "open",
@@ -4265,7 +4467,7 @@
     },
     {
       "id": "thr_d94e2e8ceebb",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Gulrux klient (+998975277327)",
       "customerId": "cust_92b2b62463fe",
       "status": "open",
@@ -4282,7 +4484,7 @@
     },
     {
       "id": "thr_2623f1a73b8b",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Durdona apka (+998992183638)",
       "customerId": "cust_158cddd298e0",
       "status": "open",
@@ -4299,7 +4501,7 @@
     },
     {
       "id": "thr_1462cfb5b41a",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Gulnora (+998972027118)",
       "customerId": "cust_664140cdc290",
       "status": "open",
@@ -4316,7 +4518,7 @@
     },
     {
       "id": "thr_cc0deddc9d06",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Yoqitjon (+998993988111)",
       "customerId": "cust_3f0ef3401f89",
       "status": "open",
@@ -4333,7 +4535,7 @@
     },
     {
       "id": "thr_252f6028e550",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "SOBIRA APKA (+998958198929)",
       "customerId": "cust_74b83704aba6",
       "status": "open",
@@ -4362,7 +4564,7 @@
     },
     {
       "id": "thr_762d42b17697",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Ro’za dirnoqchi (+998952434495)",
       "customerId": "cust_fe8709371944",
       "status": "open",
@@ -4379,7 +4581,7 @@
     },
     {
       "id": "thr_8db7a7ea4a16",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Guli student (+998976033403)",
       "customerId": "cust_317955d026a7",
       "status": "open",
@@ -4396,7 +4598,7 @@
     },
     {
       "id": "thr_27031aa098ae",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Asal klient (+998770596047)",
       "customerId": "cust_b3aff8acc9ca",
       "status": "open",
@@ -4413,7 +4615,7 @@
     },
     {
       "id": "thr_d09ecefd88dd",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Nafisa klient (+998938428687)",
       "customerId": "cust_410885365c5c",
       "status": "open",
@@ -4436,7 +4638,7 @@
     },
     {
       "id": "thr_88f7b342da29",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Barno agrobank (+998880977087)",
       "customerId": "cust_5f6a86e2eea4",
       "status": "open",
@@ -4453,7 +4655,7 @@
     },
     {
       "id": "thr_0059c9d0fd96",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Xurshida apka (+998938687599)",
       "customerId": "cust_5bb42b26eefe",
       "status": "open",
@@ -4470,7 +4672,7 @@
     },
     {
       "id": "thr_fd8544bd2482",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "GULI APKA TO'RTCHI (+998885165300)",
       "customerId": "cust_d93e66b4305c",
       "status": "open",
@@ -4487,7 +4689,7 @@
     },
     {
       "id": "thr_53b20df977d6",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Marvarid (+998991149371)",
       "customerId": "cust_08f80135709d",
       "status": "open",
@@ -4504,7 +4706,7 @@
     },
     {
       "id": "thr_178277027827",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Barno apka (+998991648186)",
       "customerId": "cust_93ba41addc63",
       "status": "open",
@@ -4527,7 +4729,7 @@
     },
     {
       "id": "thr_19f8da688b5f",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Anagul (+998931124142)",
       "customerId": "cust_91b82466edba",
       "status": "open",
@@ -4544,7 +4746,7 @@
     },
     {
       "id": "thr_c013b3f511fe",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Dilfuza klient (+998952711018)",
       "customerId": "cust_f3bfeaf57721",
       "status": "open",
@@ -4561,7 +4763,7 @@
     },
     {
       "id": "thr_64c551a579aa",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "DINORA KOSMETOLOG (+998942393787)",
       "customerId": "cust_cf843b8da5b6",
       "status": "open",
@@ -4578,7 +4780,7 @@
     },
     {
       "id": "thr_6567c8e07b9a",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Shaydo xivoli (+998995087585)",
       "customerId": "cust_92944c3e30f2",
       "status": "open",
@@ -4595,7 +4797,7 @@
     },
     {
       "id": "thr_17b9d8b31d95",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "MADINA KOSMETOLOG (+998938640555)",
       "customerId": "cust_39e0edbb469b",
       "status": "open",
@@ -4612,7 +4814,7 @@
     },
     {
       "id": "thr_9366926e9c89",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "NODIRA KOSMETOLOG (+998975121112)",
       "customerId": "cust_bd4d54b089b8",
       "status": "open",
@@ -4629,7 +4831,7 @@
     },
     {
       "id": "thr_6fed65e1a5bc",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "SHAXNOZA KOSMETOLOG SHOGIRT (+998886008833)",
       "customerId": "cust_f7041e4f6b09",
       "status": "open",
@@ -4646,7 +4848,7 @@
     },
     {
       "id": "thr_88a89aa8bf25",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "MOXIRA KOSMETOLOG (+998993808515)",
       "customerId": "cust_7ef911ccc60c",
       "status": "open",
@@ -4663,7 +4865,7 @@
     },
     {
       "id": "thr_aad2f13ab4bb",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "DILSHODA KOSMETOLOG (+998889850770)",
       "customerId": "cust_0b6b3c5b1c48",
       "status": "open",
@@ -4680,7 +4882,7 @@
     },
     {
       "id": "thr_171a9ab3211d",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Bonu tashkent (+998887468485)",
       "customerId": "cust_6e0744e8e490",
       "status": "open",
@@ -4697,7 +4899,7 @@
     },
     {
       "id": "thr_37d067978c36",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "SHAXNOZA URGENCH SALON (+998937427292)",
       "customerId": "cust_249bcb137176",
       "status": "open",
@@ -4714,7 +4916,7 @@
     },
     {
       "id": "thr_7d9f2cd92104",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Nargiza kiprik (+998934785585)",
       "customerId": "cust_f5a002d1bbf7",
       "status": "open",
@@ -4731,7 +4933,7 @@
     },
     {
       "id": "thr_e5074348004d",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Salomat apka (+998995037933)",
       "customerId": "cust_2018bc086fef",
       "status": "open",
@@ -4754,7 +4956,7 @@
     },
     {
       "id": "thr_fee0e591c45b",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "SHAXNOZA KOSMETOLOG (+998919976866)",
       "customerId": "cust_1833df772737",
       "status": "open",
@@ -4771,7 +4973,7 @@
     },
     {
       "id": "thr_023847de01fc",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Do'kondagi xaridor (Ko‘rsatilmagan)",
       "customerId": "cust_86592cc533d7",
       "status": "open",
@@ -5058,7 +5260,7 @@
     },
     {
       "id": "thr_a2c478be7d22",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Sojida (+998934273734)",
       "customerId": "cust_3d783b06046b",
       "status": "open",
@@ -5081,7 +5283,7 @@
     },
     {
       "id": "thr_53e8f74a1b6e",
-      "channel": "instagram",
+      "channel": "website",
       "externalContact": "Farangiz (+998770633313)",
       "customerId": "cust_6249b2d696db",
       "status": "open",
@@ -5109,165 +5311,8 @@
       "updatedAt": "2026-12-13T14:35:18.554Z"
     }
   ],
-  "voiceRecordings": [
-    {
-      "id": "voc_seed_1",
-      "customerId": "cust_1",
-      "customerName": "Dilnoza Saidova",
-      "customerPhone": "+998901234567",
-      "staffId": "st_cos1",
-      "staffName": "Dr. Nilufar Rashidova",
-      "staffRole": "cosmetologist",
-      "businessModule": "clinic",
-      "channel": "phone_call",
-      "speakerType": "both",
-      "audioUrl": "",
-      "durationSeconds": 619,
-      "callOutcome": "Muvaffaqiyatli yozildi",
-      "clientText": "Assalomu alaykum, biorevitalizatsiya kursini davom ettirmoqchi edim. Terim biroz quruq bo‘lib qolgan, keyingi muolaja qachon va uyga qaysi kremni olsam bo‘ladi?",
-      "staffText": "Vaalaykum assalom, Dilnoza opa! Terining suvsizlanishini bartaraf etish uchun 6 haftalik Gialuron + Peptid kursini tavsiya qilaman. Muolaja 45 daqiqa davom etadi, og‘riqsiz va xavfsiz. Ertalab albatta SPF 50+ himoya kremi, kechqurun Gialuron zardobidan foydalaning. Keshbek balansingizdan 85 000 so‘mni chegirib beramiz, ertaga soat 14:00 ga yozib qo‘ydim.",
-      "aiAnalysis": {
-        "overallScore": 92.5,
-        "voiceToneScore": 95,
-        "voiceToneLabel": "Professional va samimiy",
-        "speechClarityPercent": 98,
-        "sellerTalkPercent": 55,
-        "clientTalkPercent": 45,
-        "balanceAlert": "Suhbat balansi yaxshi, sotuvchi mijozga yetarlicha gapirishga imkon berdi va faol tingladi.",
-        "outcomeStatus": "muvaffaqiyatli",
-        "outcomeLabel": "Muvaffaqiyatli yozildi",
-        "customerFocusPoints": [
-          "Aralash va suvsizlangan teri uchun mos keluvchi Gialuron + Peptid kursining samaradorligini tushuntirish",
-          "Keshbek balansidan foydalangan holda mijozga moliyaviy qulaylik yaratish",
-          "Uyda parvarish qilish uchun SPF 50+ va Gialuron zardobidan foydalanish bo'yicha aniq ko'rsatmalar berish"
-        ],
-        "strengths": [
-          "Mijozning ismini hurmat bilan aytib murojaat qildi",
-          "Aniq va professional tibbiy tavsiyalar berdi",
-          "Keshbek va bonuslarni eslatib o'tdi",
-          "Qabul vaqtini aniq belgilab qo'ydi"
-        ],
-        "weaknesses": [
-          "Mijozning qo'shimcha savollari uchun biroz kamroq pauza qilindi"
-        ],
-        "aiSummaryUz": "Suhbat davomida doktor Nilufar Rashidova mijoz Dilnoza Saidovaning teri muammolariga professional yondashib, biorevitalizatsiya kursi va uyga parvarish uchun kerakli vositalarni tavsiya qildi. Keshbekdan foydalanib chegirma taqdim etildi va mijoz ertangi soat 14:00 ga muvaffaqiyatli yozildi. Umumiy xizmat ko'rsatish darajasi yuqori baholandi.",
-        "analyzedAt": "2026-12-14T08:41:45.397Z"
-      },
-      "createdAt": "2026-12-13T12:01:35.201Z"
-    },
-    {
-      "id": "voc_seed_2",
-      "customerId": "cust_2",
-      "customerName": "Sardorbek Mirzayev",
-      "customerPhone": "+998935554433",
-      "staffId": "st_avia1",
-      "staffName": "Javohir Tursunov",
-      "staffRole": "avia_cashier",
-      "businessModule": "travel",
-      "channel": "phone_call",
-      "speakerType": "both",
-      "audioUrl": "",
-      "durationSeconds": 412,
-      "callOutcome": "Muvaffaqiyatli yakunlandi",
-      "clientText": "Dekabr oxirida 2 kishi bo‘lib Antalyaga uchmoqchimiz. Qaysi mehmonxonalarda issiq basseyn bor va Centrum Air yoki Turkish Airlines reysi qulayroqmi?",
-      "staffText": "Sardorbek aka, siz uchun 32 ta turoperator narxlarini solishtirib chiqdim. Rixos va Justiniano mehmonxonalarida qishki isitiladigan basseyn mavjud. Sizning byudjetingiz va parvoz vaqtingizga qarab 3 ta eng yaxshi variantni Telegramingizga rasm va YouTube sharhlari bilan yuboryapman.",
-      "aiAnalysis": {
-        "overallScore": 88.6,
-        "voiceToneScore": 90,
-        "voiceToneLabel": "Juda ijobiy va professional",
-        "speechClarityPercent": 93,
-        "sellerTalkPercent": 52,
-        "clientTalkPercent": 48,
-        "balanceAlert": "Muloqot balansi me’yorda (52% sotuvchi / 48% mijoz).",
-        "outcomeStatus": "muvaffaqiyatli",
-        "outcomeLabel": "Muvaffaqiyatli yakunlandi",
-        "customerFocusPoints": [
-          "Sardorbek Mirzayev uchun parvoz vaqti va isitiladigan basseyn asosiy mezon",
-          "Top-3 tur-paketni Telegramga rasm, bagaj (23 kg) va YouTube havolasi bilan zudlik bilan yuboring",
-          "Pasport muddati (2030-03-11) mos keladi — bron paytida viza shartlarini qisqacha tasdiqlang"
-        ],
-        "strengths": [
-          "Muloqot balansi ideal (52% / 48%) — mijoz istaklari to‘liq tinglangan",
-          "Aniq faktlar va taqqoslash orqali ishonch uyg‘otilgan"
-        ],
-        "weaknesses": [
-          "Yakuniy bron uchun aniq to‘lov vaqtini belgilab qo‘yish mumkin edi"
-        ],
-        "aiSummaryUz": "Mijoz bilan 6 daqiqa 52 soniya samarali muloqot o‘tkazilgan. Ovoz ohangi 90 ball, nutq aniqligi 93%, muloqot balansi 52% / 48% bilan namunali darajada.",
-        "analyzedAt": "2026-12-13T09:01:35.201Z"
-      },
-      "createdAt": "2026-12-13T09:01:35.201Z"
-    },
-    {
-      "id": "voc_seed_3",
-      "customerId": "cust_3",
-      "customerName": "Kamola Usmanova",
-      "customerPhone": "+998977008899",
-      "staffId": "st_store1",
-      "staffName": "Sevara Alimova",
-      "staffRole": "store_seller",
-      "businessModule": "store",
-      "channel": "phone_call",
-      "speakerType": "both",
-      "audioUrl": "",
-      "durationSeconds": 325,
-      "callOutcome": "Qayta aloqa kerak",
-      "clientText": "Peptidli tiklovchi kremni olgan edim, terim sezgir bo‘lgani uchun qanday tartibda surtishni va qolgan 300 ming so‘m nasiya to‘lovini bugun o‘tkazishni so‘ramoqchi edim.",
-      "staffText": "Kamola opa, kremni ertalab va kechqurun toza teriga yupqa qilib surtasiz, ustidan SPF 50+ qo‘ying. Qolgan 300 000 so‘m nasiya bo‘yicha Telegramingizga karta raqami va eslatma yuboraman.",
-      "aiAnalysis": {
-        "overallScore": 74.2,
-        "voiceToneScore": 81,
-        "voiceToneLabel": "Ijobiy va muloyim",
-        "speechClarityPercent": 86,
-        "sellerTalkPercent": 66,
-        "clientTalkPercent": 34,
-        "balanceAlert": "Kamchilik: 66% sotuvchi gaplashgan, 34% mijoz — mijozning teri reaksiyasi haqida ko‘proq fikr olish kerak.",
-        "outcomeStatus": "qayta_aloqa",
-        "outcomeLabel": "Qayta aloqa kerak",
-        "customerFocusPoints": [
-          "Kamola Usmanovaning terisi sezgir — 3 kundan so‘ng krem ta’siri bo‘yicha qayta aloqaga chiqing",
-          "Bugungi 300 000 so‘m nasiya qoldig‘i to‘langach, chekni Telegram (@kamola_care) ga yuboring"
-        ],
-        "strengths": [
-          "Foydalanish tartibi aniq va xushmuomalalik bilan tushuntirilgan"
-        ],
-        "weaknesses": [
-          "Sotuvchi 66% vaqt gapirgan — mijozning sezgirligi haqida qo‘shimcha savol berilmagan"
-        ],
-        "aiSummaryUz": "5 daqiqa 25 soniyalik suhbatda mijozga parvarish tartibi tushuntirildi, lekin muloqot balansi biroz sotuvchi tomonga og‘gan (66% / 34%). Qayta aloqa belgilandi.",
-        "analyzedAt": "2026-12-12T12:01:35.201Z"
-      },
-      "createdAt": "2026-12-12T12:01:35.201Z"
-    }
-  ],
-  "tasks": [
-    {
-      "id": "tsk_1",
-      "title": "Biorevitalizatsiyadan keyingi nazorat qo‘ng‘irog‘i",
-      "description": "Dilnoza Saidovaning muolajadan keyingi ahvoli va SPF kremdan foydalanishini tekshirish.",
-      "module": "clinic",
-      "customerId": "cust_1",
-      "assignedStaffId": "st_cos1",
-      "priority": "medium",
-      "status": "todo",
-      "dueDate": "2026-12-12",
-      "createdBy": "Farangiz Super Admin",
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "tsk_2",
-      "title": "Kamola Usmanova — 300 000 so‘m nasiya to‘lovi",
-      "description": "Yuz tozalash muolajasidan qolgan summani yopish bo‘yicha eslatma.",
-      "module": "clinic",
-      "customerId": "cust_3",
-      "assignedStaffId": "st_cos2",
-      "priority": "high",
-      "status": "in_progress",
-      "dueDate": "2026-12-12",
-      "createdBy": "Farangiz Super Admin",
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    }
-  ],
+  "voiceRecordings": [],
+  "tasks": [],
   "leads": [
     {
       "id": "lead_7bc50f090ff3",
@@ -5277,38 +5322,10 @@
       "module": "clinic",
       "stage": "new",
       "expectedValue": 0,
-      "assignedStaffId": "st_store1",
+      "assignedStaffId": "st_super",
       "notes": "Klinika arizasi · Kelish sanasi: 2026-12-14 · Kelish: 2026-12-14",
       "createdAt": "2026-12-13T15:37:46.197387Z",
       "updatedAt": "2026-12-14T08:41:22.790Z"
-    },
-    {
-      "id": "lead_f311a6eafcd4",
-      "fullName": "Aziza Karimova",
-      "phone": "+998901112233",
-      "source": "AI Maslahatchi",
-      "module": "clinic",
-      "stage": "new",
-      "expectedValue": 350000,
-      "assignedStaffId": "st_super",
-      "interestedItem": "Mezoterapiya va SPF 50+ Himoya kremi",
-      "notes": "24/7 AI Maslahatchi (UZ) orqali yig‘ildi",
-      "createdAt": "2026-12-14T08:29:18.186Z",
-      "updatedAt": "2026-12-14T08:29:18.186Z"
-    },
-    {
-      "id": "lead_880c32fd0311",
-      "fullName": "Мадина",
-      "phone": "+998905556677",
-      "source": "AI Maslahatchi",
-      "module": "clinic",
-      "stage": "new",
-      "expectedValue": 550000,
-      "assignedStaffId": "st_super",
-      "interestedItem": "Yuz tozalash (Kompleks)",
-      "notes": "24/7 AI Maslahatchi (RU) orqali yig‘ildi",
-      "createdAt": "2026-12-14T08:27:24.203Z",
-      "updatedAt": "2026-12-14T08:27:24.203Z"
     },
     {
       "id": "lead_805d52fb7297",
@@ -5318,7 +5335,7 @@
       "module": "clinic",
       "stage": "new",
       "expectedValue": 0,
-      "assignedStaffId": "st_store1",
+      "assignedStaffId": "st_super",
       "notes": "Klinika arizasi · BOTEKS KARREKSIYA · Kelish sanasi: 2026-12-12 · Kelish: 2026-12-12",
       "createdAt": "2026-11-28T12:49:07.812066Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
@@ -5331,7 +5348,7 @@
       "module": "clinic",
       "stage": "new",
       "expectedValue": 0,
-      "assignedStaffId": "st_store1",
+      "assignedStaffId": "st_super",
       "notes": "Klinika arizasi · Kelish sanasi: 2026-12-15 · Kelish: 2026-12-15",
       "createdAt": "2026-12-10T11:24:48.676745Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
@@ -5344,7 +5361,7 @@
       "module": "clinic",
       "stage": "new",
       "expectedValue": 0,
-      "assignedStaffId": "st_store1",
+      "assignedStaffId": "st_super",
       "notes": "Klinika arizasi · Kelish sanasi: 2026-12-12 · Kelish: 2026-12-12",
       "createdAt": "2026-12-12T05:19:40.736261Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
@@ -5357,56 +5374,11 @@
       "module": "clinic",
       "stage": "new",
       "expectedValue": 0,
-      "assignedStaffId": "st_store1",
+      "assignedStaffId": "st_super",
       "notes": "PESHONA KO'Z ATROFI · Kelish sanasi: 2026-12-12 · Kelish: 2026-12-12",
       "convertedCustomerId": "cust_3d783b06046b",
       "createdAt": "2026-12-12T12:54:53.508266Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
-    },
-    {
-      "id": "lead_1",
-      "fullName": "Nigora Rahimova",
-      "phone": "+998909887766",
-      "telegramUsername": "@nigora_rahimova",
-      "source": "Telegram",
-      "module": "travel",
-      "stage": "new",
-      "expectedValue": 1298,
-      "assignedStaffId": "st_avia1",
-      "interestedItem": "Antalya 5★ Tur-paket (2 kishi, 7 kecha)",
-      "notes": "Telegram orqali Turkiya (Antalya) mehmonxona va aviachipta narxlarini so‘radi. Tur-qidiruvdan paket tanlab yuborish kerak.",
-      "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "lead_2",
-      "fullName": "Shahnoza Karimova",
-      "phone": "+998931002030",
-      "telegramUsername": "@shahnoza_beauty",
-      "source": "Instagram",
-      "module": "clinic",
-      "stage": "contacted",
-      "expectedValue": 550000,
-      "assignedStaffId": "st_cos2",
-      "interestedItem": "Yuz tozalash (Kompleks)",
-      "notes": "Instagram Direct orqali yozdi. Ertaga soat 15:00 konsultatsiyaga yozildi.",
-      "createdAt": "2026-12-11",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "lead_3",
-      "fullName": "Malika Go‘zallik Studiyasi",
-      "phone": "+998994445566",
-      "telegramUsername": "@malika_studio_uz",
-      "source": "Facebook",
-      "module": "store",
-      "stage": "proposal",
-      "expectedValue": 3200000,
-      "assignedStaffId": "st_store1",
-      "interestedItem": "SPF 50+ Himoya kremi (10 dona)",
-      "notes": "Facebook reklamadan keldi — uy parvarishi kosmetikasi to‘plami tanlanmoqda.",
-      "createdAt": "2026-12-12",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "tourQuotes": [],
@@ -8050,93 +8022,886 @@
       "linkedSaleId": "sale_7c88758c5e1f",
       "createdAt": "2026-11-28T13:11:05.091477Z",
       "updatedAt": "2026-12-13T14:35:18.554Z"
-    },
-    {
-      "id": "web_seed_1",
-      "externalOrderId": "FEYA-WEB-1042",
-      "type": "sale",
-      "customerName": "Go‘zal Toshmatova",
-      "phone": "+998908881122",
-      "telegramUsername": "@guzal_shop_uz",
-      "productOrService": "Gialuron zardobi 30ml + SPF 50+ to‘plami",
-      "amount": 710000,
-      "paidAmount": 260000,
-      "debtAmount": 450000,
-      "dueDate": "2026-12-11",
-      "paymentMethod": "nasiya",
-      "payments": [
-        {
-          "id": "pay_web_1",
-          "amount": 260000,
-          "method": "card",
-          "paidAt": "2026-12-10T13:15:00.000Z",
-          "note": "Sayt orqali boshlang‘ich to‘lov"
-        }
-      ],
-      "status": "processing",
-      "sourceUrl": "https://admin-feya-beautiy-derma-uz.shipnative.uz/",
-      "notes": "Saytdan bo‘lib to‘lash (nasiya) orqali rasmiylashtirildi.",
-      "createdAt": "2026-12-12T09:40:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "web_seed_2",
-      "externalOrderId": "KOSM-WEB-2088",
-      "type": "sale",
-      "customerName": "Zulfiya Qodirova",
-      "phone": "+998905553311",
-      "telegramUsername": "@zulfiya_derma",
-      "productOrService": "Biorevitalizatsiya + Peptid zardobi",
-      "amount": 950000,
-      "paidAmount": 450000,
-      "debtAmount": 500000,
-      "dueDate": "2026-12-15",
-      "visitDate": "2026-12-14",
-      "paymentMethod": "nasiya",
-      "payments": [
-        {
-          "id": "pay_web_2",
-          "amount": 450000,
-          "method": "card",
-          "paidAt": "2026-12-12T08:15:00.000Z",
-          "note": "Kosmetika sayti orqali oldindan to‘lov"
-        }
-      ],
-      "status": "processing",
-      "sourceUrl": "https://admin-kosmetika-va-kosmetologiya-say.shipnative.uz/",
-      "notes": "Sayt xabari: qolgan summa klinikaga kelganda to‘lanadi, 2 kundan keyin ko‘rik.",
-      "createdAt": "2026-12-12T08:20:00.000Z",
-      "updatedAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "reminders": [
     {
-      "id": "rem_b16fb75fedec",
-      "sourceKey": "debt_overdue:website:web_seed_1:2026-12-14",
-      "customerId": "web_seed_1",
-      "customerName": "Go‘zal Toshmatova",
-      "phone": "+998908881122",
-      "telegramUsername": "@guzal_shop_uz",
+      "id": "rem_699d892ea5cf",
+      "sourceKey": "direct:cust_410885365c5c:2026-12-19:1797325200762",
+      "customerId": "cust_410885365c5c",
+      "customerName": "Nafisa klient",
+      "phone": "+998938428687",
       "channel": "Telegram",
-      "triggerType": "debt_overdue_daily",
-      "dueDate": "2026-12-11",
-      "message": "Hurmatli Go‘zal Toshmatova (@guzal_shop_uz), \"Web-sayt: Gialuron zardobi 30ml + SPF 50+ to‘plami\" bo‘yicha 450 000 so‘m qarzdorlik to‘lov muddatidan 3 kun o‘tib ketdi (muddat: 2026-12-11). Iltimos, bugun to‘lovni amalga oshiring.",
-      "status": "pending",
-      "createdAt": "2026-12-14T08:41:20.607Z"
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-19",
+      "message": "Hurmatli Nafisa klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 480 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+      "status": "sent",
+      "sentAt": "2026-12-15T09:00:00.762Z",
+      "createdAt": "2026-12-15T09:00:00.762Z"
     },
     {
-      "id": "rem_5d4c00330854",
-      "sourceKey": "debt_overdue:clinic:appt_2:2026-12-14",
-      "customerId": "cust_3",
-      "customerName": "Kamola Usmanova",
-      "phone": "+998977008899",
-      "telegramUsername": "@kamola_care",
+      "id": "rem_fe54f8d16269",
+      "sourceKey": "direct:cust_e105ba2ae859:2026-12-18:1797325199582",
+      "customerId": "cust_e105ba2ae859",
+      "customerName": "Oyshajon",
+      "phone": "+998778200665",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Oyshajon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:59.582Z",
+      "createdAt": "2026-12-15T08:59:59.582Z"
+    },
+    {
+      "id": "rem_a1945453d9c7",
+      "sourceKey": "direct:cust_28e29ca33683:2026-12-18:1797325198951",
+      "customerId": "cust_28e29ca33683",
+      "customerName": "Gulnoza",
+      "phone": "+998958988985",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulnoza, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 30 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:58.951Z",
+      "createdAt": "2026-12-15T08:59:58.951Z"
+    },
+    {
+      "id": "rem_1b260c2b6526",
+      "sourceKey": "direct:cust_93ba41addc63:2026-12-19:1797325198071",
+      "customerId": "cust_93ba41addc63",
+      "customerName": "Barno apka",
+      "phone": "+998991648186",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-19",
+      "message": "Hurmatli Barno apka, \"Web-sayt: Sayt nasiyasi (Depilyatsiya)\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:58.070Z",
+      "createdAt": "2026-12-15T08:59:58.070Z"
+    },
+    {
+      "id": "rem_9ae1a8083c67",
+      "sourceKey": "direct:cust_410885365c5c:2026-12-19:1797325196971",
+      "customerId": "cust_410885365c5c",
+      "customerName": "Nafisa klient",
+      "phone": "+998938428687",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-19",
+      "message": "Hurmatli Nafisa klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 480 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:56.971Z",
+      "createdAt": "2026-12-15T08:59:56.971Z"
+    },
+    {
+      "id": "rem_ddd16494e9eb",
+      "sourceKey": "direct:cust_39e0edbb469b:2026-12-17:1797325189767",
+      "customerId": "cust_39e0edbb469b",
+      "customerName": "MADINA KOSMETOLOG",
+      "phone": "+998938640555",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli MADINA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA DISPORT 1 DONA DEXANTOQOS)\" bo‘yicha 1 380 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:49.767Z",
+      "createdAt": "2026-12-15T08:59:49.767Z"
+    },
+    {
+      "id": "rem_e6404b945f78",
+      "sourceKey": "direct:cust_bd4d54b089b8:2026-12-17:1797325189105",
+      "customerId": "cust_bd4d54b089b8",
+      "customerName": "NODIRA KOSMETOLOG",
+      "phone": "+998975121112",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli NODIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (BOTEKS UCHUN)\" bo‘yicha 1 452 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:49.105Z",
+      "createdAt": "2026-12-15T08:59:49.105Z"
+    },
+    {
+      "id": "rem_334e872e375f",
+      "sourceKey": "direct:cust_f7041e4f6b09:2026-12-17:1797325186955",
+      "customerId": "cust_f7041e4f6b09",
+      "customerName": "SHAXNOZA KOSMETOLOG SHOGIRT",
+      "phone": "+998886008833",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA KOSMETOLOG SHOGIRT, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:46.955Z",
+      "createdAt": "2026-12-15T08:59:46.955Z"
+    },
+    {
+      "id": "rem_1cbba3359253",
+      "sourceKey": "direct:cust_7ef911ccc60c:2026-12-17:1797325186213",
+      "customerId": "cust_7ef911ccc60c",
+      "customerName": "MOXIRA KOSMETOLOG",
+      "phone": "+998993808515",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli MOXIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 563 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:46.213Z",
+      "createdAt": "2026-12-15T08:59:46.213Z"
+    },
+    {
+      "id": "rem_d6e480c365d5",
+      "sourceKey": "direct:cust_249bcb137176:2026-12-17:1797325184095",
+      "customerId": "cust_249bcb137176",
+      "customerName": "SHAXNOZA URGENCH SALON",
+      "phone": "+998937427292",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA URGENCH SALON, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 960 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:44.095Z",
+      "createdAt": "2026-12-15T08:59:44.095Z"
+    },
+    {
+      "id": "rem_784b5589bf6f",
+      "sourceKey": "direct:cust_1833df772737:2026-12-17:1797325181319",
+      "customerId": "cust_1833df772737",
+      "customerName": "SHAXNOZA KOSMETOLOG",
+      "phone": "+998919976866",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (10 DONA DISPORT 300 DLR BARVADI 2MLN 400 QOLDI)\" bo‘yicha 2 400 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:41.319Z",
+      "createdAt": "2026-12-15T08:59:41.319Z"
+    },
+    {
+      "id": "rem_76b0ff906113",
+      "sourceKey": "direct:cust_fe8709371944:2026-12-13:1797325178375",
+      "customerId": "cust_fe8709371944",
+      "customerName": "Ro’za dirnoqchi",
+      "phone": "+998952434495",
       "channel": "Telegram",
       "triggerType": "debt_overdue_daily",
-      "dueDate": "2026-12-12",
-      "message": "Hurmatli Kamola Usmanova (@kamola_care), \"Yuz tozalash (Kompleks)\" bo‘yicha 300 000 so‘m qarzdorlik to‘lov muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-12). Iltimos, bugun to‘lovni amalga oshiring.",
+      "dueDate": "2026-12-13",
+      "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:38.375Z",
+      "createdAt": "2026-12-15T08:59:38.375Z"
+    },
+    {
+      "id": "rem_6fa73d0f26a5",
+      "sourceKey": "direct:cust_3714da9ce70b:2026-12-21:1797325164211",
+      "customerId": "cust_3714da9ce70b",
+      "customerName": "Qunduz",
+      "phone": "+998700474502",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-21",
+      "message": "Hurmatli Qunduz, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 6 kun qoldi (muddat: 2026-12-21).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:24.211Z",
+      "createdAt": "2026-12-15T08:59:24.211Z"
+    },
+    {
+      "id": "rem_9bd1182c42d9",
+      "sourceKey": "direct:cust_f3bfeaf57721:2026-12-20:1797325161404",
+      "customerId": "cust_f3bfeaf57721",
+      "customerName": "Dilfuza klient",
+      "phone": "+998952711018",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-20",
+      "message": "Hurmatli Dilfuza klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 700 000 so‘m qarzdorligingiz to‘lov muddatiga 5 kun qoldi (muddat: 2026-12-20).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:21.404Z",
+      "createdAt": "2026-12-15T08:59:21.404Z"
+    },
+    {
+      "id": "rem_4719f82c8b56",
+      "sourceKey": "direct:cust_b3aff8acc9ca:2026-12-19:1797325159576",
+      "customerId": "cust_b3aff8acc9ca",
+      "customerName": "Asal klient",
+      "phone": "+998770596047",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-19",
+      "message": "Hurmatli Asal klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 400 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:19.576Z",
+      "createdAt": "2026-12-15T08:59:19.576Z"
+    },
+    {
+      "id": "rem_d3a7a12f0dd9",
+      "sourceKey": "direct:cust_93ba41addc63:2026-12-19:1797325155580",
+      "customerId": "cust_93ba41addc63",
+      "customerName": "Barno apka",
+      "phone": "+998991648186",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-19",
+      "message": "Hurmatli Barno apka, \"Web-sayt: Sayt nasiyasi (Depilyatsiya)\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 4 kun qoldi (muddat: 2026-12-19).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:15.580Z",
+      "createdAt": "2026-12-15T08:59:15.580Z"
+    },
+    {
+      "id": "rem_c646619c3c41",
+      "sourceKey": "direct:cust_28e29ca33683:2026-12-18:1797325154537",
+      "customerId": "cust_28e29ca33683",
+      "customerName": "Gulnoza",
+      "phone": "+998958988985",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulnoza, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 30 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:14.537Z",
+      "createdAt": "2026-12-15T08:59:14.537Z"
+    },
+    {
+      "id": "rem_486105dafd28",
+      "sourceKey": "direct:cust_e105ba2ae859:2026-12-18:1797325153766",
+      "customerId": "cust_e105ba2ae859",
+      "customerName": "Oyshajon",
+      "phone": "+998778200665",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Oyshajon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:13.766Z",
+      "createdAt": "2026-12-15T08:59:13.766Z"
+    },
+    {
+      "id": "rem_1876f661d95c",
+      "sourceKey": "direct:cust_b4c223b9baa1:2026-12-18:1797325152694",
+      "customerId": "cust_b4c223b9baa1",
+      "customerName": "Go’zal qotej",
+      "phone": "+998885186111",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Go’zal qotej, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:12.694Z",
+      "createdAt": "2026-12-15T08:59:12.694Z"
+    },
+    {
+      "id": "rem_adcb2c2f5b81",
+      "sourceKey": "direct:cust_92b2b62463fe:2026-12-18:1797325150903",
+      "customerId": "cust_92b2b62463fe",
+      "customerName": "Gulrux klient",
+      "phone": "+998975277327",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulrux klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:10.903Z",
+      "createdAt": "2026-12-15T08:59:10.903Z"
+    },
+    {
+      "id": "rem_2d3f88bbb7fe",
+      "sourceKey": "direct:cust_92d5424d88a8:2026-12-18:1797325149727",
+      "customerId": "cust_92d5424d88a8",
+      "customerName": "Moxira",
+      "phone": "+998975271507",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Moxira, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:09.727Z",
+      "createdAt": "2026-12-15T08:59:09.727Z"
+    },
+    {
+      "id": "rem_5f3d7dbe7d78",
+      "sourceKey": "direct:cust_158cddd298e0:2026-12-18:1797325148760",
+      "customerId": "cust_158cddd298e0",
+      "customerName": "Durdona apka",
+      "phone": "+998992183638",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Durdona apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 200 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:08.760Z",
+      "createdAt": "2026-12-15T08:59:08.760Z"
+    },
+    {
+      "id": "rem_44f67b714796",
+      "sourceKey": "direct:cust_664140cdc290:2026-12-18:1797325147533",
+      "customerId": "cust_664140cdc290",
+      "customerName": "Gulnora",
+      "phone": "+998972027118",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulnora, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 250 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:07.533Z",
+      "createdAt": "2026-12-15T08:59:07.533Z"
+    },
+    {
+      "id": "rem_79cf691c25d5",
+      "sourceKey": "direct:cust_317955d026a7:2026-12-18:1797325146441",
+      "customerId": "cust_317955d026a7",
+      "customerName": "Guli student",
+      "phone": "+998976033403",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Guli student, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 350 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:06.441Z",
+      "createdAt": "2026-12-15T08:59:06.441Z"
+    },
+    {
+      "id": "rem_358b2ec2bcff",
+      "sourceKey": "direct:cust_5f6a86e2eea4:2026-12-18:1797325145419",
+      "customerId": "cust_5f6a86e2eea4",
+      "customerName": "Barno agrobank",
+      "phone": "+998880977087",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Barno agrobank, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 490 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:05.419Z",
+      "createdAt": "2026-12-15T08:59:05.419Z"
+    },
+    {
+      "id": "rem_cf44892a81df",
+      "sourceKey": "direct:cust_5bb42b26eefe:2026-12-18:1797325144174",
+      "customerId": "cust_5bb42b26eefe",
+      "customerName": "Xurshida apka",
+      "phone": "+998938687599",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Xurshida apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:04.174Z",
+      "createdAt": "2026-12-15T08:59:04.174Z"
+    },
+    {
+      "id": "rem_afa7bea2ee34",
+      "sourceKey": "direct:cust_08f80135709d:2026-12-18:1797325143393",
+      "customerId": "cust_08f80135709d",
+      "customerName": "Marvarid",
+      "phone": "+998991149371",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Marvarid, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 544 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:03.393Z",
+      "createdAt": "2026-12-15T08:59:03.393Z"
+    },
+    {
+      "id": "rem_ee1cb3898ec4",
+      "sourceKey": "direct:cust_91b82466edba:2026-12-18:1797325142331",
+      "customerId": "cust_91b82466edba",
+      "customerName": "Anagul",
+      "phone": "+998931124142",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Anagul, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 600 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:02.331Z",
+      "createdAt": "2026-12-15T08:59:02.331Z"
+    },
+    {
+      "id": "rem_76184779e357",
+      "sourceKey": "direct:cust_92944c3e30f2:2026-12-18:1797325141637",
+      "customerId": "cust_92944c3e30f2",
+      "customerName": "Shaydo xivoli",
+      "phone": "+998995087585",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Shaydo xivoli, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 260 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:01.637Z",
+      "createdAt": "2026-12-15T08:59:01.637Z"
+    },
+    {
+      "id": "rem_24e541b90529",
+      "sourceKey": "direct:cust_6e0744e8e490:2026-12-18:1797325140553",
+      "customerId": "cust_6e0744e8e490",
+      "customerName": "Bonu tashkent",
+      "phone": "+998887468485",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Bonu tashkent, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 700 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:59:00.553Z",
+      "createdAt": "2026-12-15T08:59:00.553Z"
+    },
+    {
+      "id": "rem_f95fcc11e472",
+      "sourceKey": "direct:cust_f5a002d1bbf7:2026-12-18:1797325139817",
+      "customerId": "cust_f5a002d1bbf7",
+      "customerName": "Nargiza kiprik",
+      "phone": "+998934785585",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Nargiza kiprik, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 000 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:59.817Z",
+      "createdAt": "2026-12-15T08:58:59.817Z"
+    },
+    {
+      "id": "rem_15d0296434f2",
+      "sourceKey": "direct:cust_2018bc086fef:2026-12-18:1797325138531",
+      "customerId": "cust_2018bc086fef",
+      "customerName": "Salomat apka",
+      "phone": "+998995037933",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Salomat apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 300 000 so‘m qarzdorligingiz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:58.531Z",
+      "createdAt": "2026-12-15T08:58:58.531Z"
+    },
+    {
+      "id": "rem_6af1ccc7fd79",
+      "sourceKey": "direct:cust_bce388f9540b:2026-12-17:1797325137703",
+      "customerId": "cust_bce388f9540b",
+      "customerName": "ANUSH KLIENT",
+      "phone": "+998702275156",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli ANUSH KLIENT, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:57.703Z",
+      "createdAt": "2026-12-15T08:58:57.703Z"
+    },
+    {
+      "id": "rem_c8fb24a80e6d",
+      "sourceKey": "direct:cust_eaa936e154e6:2026-12-17:1797325136358",
+      "customerId": "cust_eaa936e154e6",
+      "customerName": "MEHRIBON KLIENT",
+      "phone": "+998501752450",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli MEHRIBON KLIENT, \"Web-sayt: Sayt nasiyasi (QARZ  BO)\" bo‘yicha 140 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:56.358Z",
+      "createdAt": "2026-12-15T08:58:56.358Z"
+    },
+    {
+      "id": "rem_9b36f8c8b350",
+      "sourceKey": "direct:cust_74b83704aba6:2026-12-17:1797325135203",
+      "customerId": "cust_74b83704aba6",
+      "customerName": "SOBIRA APKA",
+      "phone": "+998958198929",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SOBIRA APKA, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 300 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:55.203Z",
+      "createdAt": "2026-12-15T08:58:55.203Z"
+    },
+    {
+      "id": "rem_13b7d49fc44a",
+      "sourceKey": "direct:cust_6249b2d696db:2026-12-17:1797325132129",
+      "customerId": "cust_6249b2d696db",
+      "customerName": "Farangiz",
+      "phone": "+998770633313",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli Farangiz, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 300 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:52.129Z",
+      "createdAt": "2026-12-15T08:58:52.129Z"
+    },
+    {
+      "id": "rem_2e8ffe59947f",
+      "sourceKey": "direct:cust_d93e66b4305c:2026-12-17:1797325129729",
+      "customerId": "cust_d93e66b4305c",
+      "customerName": "GULI APKA TO'RTCHI",
+      "phone": "+998885165300",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli GULI APKA TO'RTCHI, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:49.729Z",
+      "createdAt": "2026-12-15T08:58:49.729Z"
+    },
+    {
+      "id": "rem_2af6fa781400",
+      "sourceKey": "direct:cust_cf843b8da5b6:2026-12-17:1797325128034",
+      "customerId": "cust_cf843b8da5b6",
+      "customerName": "DINORA KOSMETOLOG",
+      "phone": "+998942393787",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli DINORA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA EXOGEN)\" bo‘yicha 840 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:48.034Z",
+      "createdAt": "2026-12-15T08:58:48.034Z"
+    },
+    {
+      "id": "rem_b9d44199d8ec",
+      "sourceKey": "direct:cust_39e0edbb469b:2026-12-17:1797325127180",
+      "customerId": "cust_39e0edbb469b",
+      "customerName": "MADINA KOSMETOLOG",
+      "phone": "+998938640555",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli MADINA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (1 DONA DISPORT 1 DONA DEXANTOQOS)\" bo‘yicha 1 380 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:47.180Z",
+      "createdAt": "2026-12-15T08:58:47.180Z"
+    },
+    {
+      "id": "rem_e1029efee5f8",
+      "sourceKey": "direct:cust_bd4d54b089b8:2026-12-17:1797325125881",
+      "customerId": "cust_bd4d54b089b8",
+      "customerName": "NODIRA KOSMETOLOG",
+      "phone": "+998975121112",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli NODIRA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (BOTEKS UCHUN)\" bo‘yicha 1 452 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:45.881Z",
+      "createdAt": "2026-12-15T08:58:45.881Z"
+    },
+    {
+      "id": "rem_ff577f00bc81",
+      "sourceKey": "direct:cust_f7041e4f6b09:2026-12-17:1797325124628",
+      "customerId": "cust_f7041e4f6b09",
+      "customerName": "SHAXNOZA KOSMETOLOG SHOGIRT",
+      "phone": "+998886008833",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA KOSMETOLOG SHOGIRT, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 500 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:44.628Z",
+      "createdAt": "2026-12-15T08:58:44.628Z"
+    },
+    {
+      "id": "rem_f1382d7c0861",
+      "sourceKey": "direct:cust_0b6b3c5b1c48:2026-12-17:1797325122405",
+      "customerId": "cust_0b6b3c5b1c48",
+      "customerName": "DILSHODA KOSMETOLOG",
+      "phone": "+998889850770",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli DILSHODA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 586 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:42.405Z",
+      "createdAt": "2026-12-15T08:58:42.405Z"
+    },
+    {
+      "id": "rem_1c2a5743fa61",
+      "sourceKey": "direct:cust_249bcb137176:2026-12-17:1797325121392",
+      "customerId": "cust_249bcb137176",
+      "customerName": "SHAXNOZA URGENCH SALON",
+      "phone": "+998937427292",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA URGENCH SALON, \"Web-sayt: Sayt nasiyasi (QARZ)\" bo‘yicha 1 960 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:41.392Z",
+      "createdAt": "2026-12-15T08:58:41.392Z"
+    },
+    {
+      "id": "rem_704a1ada0a82",
+      "sourceKey": "direct:cust_1833df772737:2026-12-17:1797325118465",
+      "customerId": "cust_1833df772737",
+      "customerName": "SHAXNOZA KOSMETOLOG",
+      "phone": "+998919976866",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-17",
+      "message": "Hurmatli SHAXNOZA KOSMETOLOG, \"Web-sayt: Sayt nasiyasi (10 DONA DISPORT 300 DLR BARVADI 2MLN 400 QOLDI)\" bo‘yicha 2 400 000 so‘m qarzdorligingiz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-17).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:38.465Z",
+      "createdAt": "2026-12-15T08:58:38.465Z"
+    },
+    {
+      "id": "rem_2a0e86fee10d",
+      "sourceKey": "direct:cust_fe8709371944:2026-12-13:1797325111540",
+      "customerId": "cust_fe8709371944",
+      "customerName": "Ro’za dirnoqchi",
+      "phone": "+998952434495",
+      "channel": "Telegram",
+      "triggerType": "debt_overdue_daily",
+      "dueDate": "2026-12-13",
+      "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:58:31.540Z",
+      "createdAt": "2026-12-15T08:58:31.540Z"
+    },
+    {
+      "id": "rem_893c829c136e",
+      "sourceKey": "direct:cust_fe8709371944:2026-12-13:1797325068298",
+      "customerId": "cust_fe8709371944",
+      "customerName": "Ro’za dirnoqchi",
+      "phone": "+998952434495",
+      "channel": "Telegram",
+      "triggerType": "debt_overdue_daily",
+      "dueDate": "2026-12-13",
+      "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorligingiz muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13).",
+      "status": "sent",
+      "sentAt": "2026-12-15T08:57:48.298Z",
+      "createdAt": "2026-12-15T08:57:48.298Z"
+    },
+    {
+      "id": "rem_d80c12700fee",
+      "sourceKey": "debt_overdue:website:sale_78ba0a790859:2026-12-15",
+      "customerId": "cust_fe8709371944",
+      "customerName": "Ro’za dirnoqchi",
+      "phone": "+998952434495",
+      "channel": "Telegram",
+      "triggerType": "debt_overdue_daily",
+      "dueDate": "2026-12-13",
+      "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorlik to‘lov muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-13). Iltimos, bugun to‘lovni amalga oshiring.",
       "status": "pending",
-      "createdAt": "2026-12-14T08:41:20.607Z"
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_060159538710",
+      "sourceKey": "debt_3d:website:sale_62a03bdc0a84:2026-12-18",
+      "customerId": "cust_2018bc086fef",
+      "customerName": "Salomat apka",
+      "phone": "+998995037933",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Salomat apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 300 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_9d8e4e99beed",
+      "sourceKey": "debt_3d:website:sale_4ee320de13ae:2026-12-18",
+      "customerId": "cust_f5a002d1bbf7",
+      "customerName": "Nargiza kiprik",
+      "phone": "+998934785585",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Nargiza kiprik, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 2 000 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_899b23655107",
+      "sourceKey": "debt_3d:website:sale_12b46ca12abb:2026-12-18",
+      "customerId": "cust_6e0744e8e490",
+      "customerName": "Bonu tashkent",
+      "phone": "+998887468485",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Bonu tashkent, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 700 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_28d3e25ce308",
+      "sourceKey": "debt_3d:website:sale_a5367b2690d9:2026-12-18",
+      "customerId": "cust_92944c3e30f2",
+      "customerName": "Shaydo xivoli",
+      "phone": "+998995087585",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Shaydo xivoli, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 1 260 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_3d7f431c5781",
+      "sourceKey": "debt_3d:website:sale_d34d1cc75590:2026-12-18",
+      "customerId": "cust_91b82466edba",
+      "customerName": "Anagul",
+      "phone": "+998931124142",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Anagul, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 600 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_74a312856c43",
+      "sourceKey": "debt_3d:website:sale_b6d6b8e766f0:2026-12-18",
+      "customerId": "cust_08f80135709d",
+      "customerName": "Marvarid",
+      "phone": "+998991149371",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Marvarid, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 544 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_11bde87e840a",
+      "sourceKey": "debt_3d:website:sale_174c7f58977a:2026-12-18",
+      "customerId": "cust_5bb42b26eefe",
+      "customerName": "Xurshida apka",
+      "phone": "+998938687599",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Xurshida apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 500 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_3d4fd284244d",
+      "sourceKey": "debt_3d:website:sale_91d22da2c670:2026-12-18",
+      "customerId": "cust_5f6a86e2eea4",
+      "customerName": "Barno agrobank",
+      "phone": "+998880977087",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Barno agrobank, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 490 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_f2cdaf895520",
+      "sourceKey": "debt_3d:website:sale_500ba415c5b7:2026-12-18",
+      "customerId": "cust_317955d026a7",
+      "customerName": "Guli student",
+      "phone": "+998976033403",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Guli student, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 350 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_c030a55cd49d",
+      "sourceKey": "debt_3d:website:sale_733d983815dd:2026-12-18",
+      "customerId": "cust_664140cdc290",
+      "customerName": "Gulnora",
+      "phone": "+998972027118",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulnora, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 250 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_e6fbabdb6732",
+      "sourceKey": "debt_3d:website:sale_925bc38a89f5:2026-12-18",
+      "customerId": "cust_3f0ef3401f89",
+      "customerName": "Yoqitjon",
+      "phone": "+998993988111",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Yoqitjon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 250 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_7979656812d1",
+      "sourceKey": "debt_3d:website:sale_88603a9ce3a8:2026-12-18",
+      "customerId": "cust_158cddd298e0",
+      "customerName": "Durdona apka",
+      "phone": "+998992183638",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Durdona apka, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 200 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_e7f5e37d054a",
+      "sourceKey": "debt_3d:website:sale_d3641c7320c7:2026-12-18",
+      "customerId": "cust_92d5424d88a8",
+      "customerName": "Moxira",
+      "phone": "+998975271507",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Moxira, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_fc54a09b9726",
+      "sourceKey": "debt_3d:website:sale_ff30efaefc64:2026-12-18",
+      "customerId": "cust_92b2b62463fe",
+      "customerName": "Gulrux klient",
+      "phone": "+998975277327",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulrux klient, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 150 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_cdeba37828b8",
+      "sourceKey": "debt_3d:website:sale_0c5a9fdb3eb4:2026-12-18",
+      "customerId": "cust_b4c223b9baa1",
+      "customerName": "Go’zal qotej",
+      "phone": "+998885186111",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Go’zal qotej, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_15c79520cf5d",
+      "sourceKey": "debt_3d:website:sale_da56b368f6ea:2026-12-18",
+      "customerId": "cust_e105ba2ae859",
+      "customerName": "Oyshajon",
+      "phone": "+998778200665",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Oyshajon, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 100 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
+    },
+    {
+      "id": "rem_869eb0c82bed",
+      "sourceKey": "debt_3d:website:sale_50dfc138cd7d:2026-12-18",
+      "customerId": "cust_28e29ca33683",
+      "customerName": "Gulnoza",
+      "phone": "+998958988985",
+      "channel": "Telegram",
+      "triggerType": "debt_3d",
+      "dueDate": "2026-12-18",
+      "message": "Hurmatli Gulnoza, \"Web-sayt: Kosmetika Admin kassa qarzi\" bo‘yicha 30 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-18).",
+      "status": "pending",
+      "createdAt": "2026-12-15T08:32:01.308Z"
     },
     {
       "id": "rem_c18f1b6f6bbc",
@@ -8148,20 +8913,6 @@
       "triggerType": "debt_overdue_daily",
       "dueDate": "2026-12-13",
       "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m qarzdorlik to‘lov muddatidan 1 kun o‘tib ketdi (muddat: 2026-12-13). Iltimos, bugun to‘lovni amalga oshiring.",
-      "status": "pending",
-      "createdAt": "2026-12-14T08:41:20.607Z"
-    },
-    {
-      "id": "rem_38360d3ba04a",
-      "sourceKey": "debt_due:clinic:appt_3:2026-12-14",
-      "customerId": "cust_4",
-      "customerName": "Madinaxon Tursunova",
-      "phone": "+998914455667",
-      "telegramUsername": "@madinaxon_vip",
-      "channel": "Telegram",
-      "triggerType": "debt_due",
-      "dueDate": "2026-12-14",
-      "message": "Hurmatli Madinaxon Tursunova (@madinaxon_vip), \"Mezoterapiya\" bo‘yicha 600 000 so‘m to‘lov muddati bugun (2026-12-14) yetib keldi.",
       "status": "pending",
       "createdAt": "2026-12-14T08:41:20.607Z"
     },
@@ -8359,150 +9110,28 @@
       "message": "Hurmatli Ro’za dirnoqchi, \"Web-sayt: Sayt nasiyasi (13 dekabrda beradi)\" bo‘yicha 300 000 so‘m to‘lov muddati bugun (2026-12-13) yetib keldi.",
       "status": "pending",
       "createdAt": "2026-12-13T14:35:18.554Z"
-    },
-    {
-      "id": "rem_6d6e07e08893",
-      "sourceKey": "debt_overdue:website:web_seed_1:2026-12-13",
-      "customerId": "web_seed_1",
-      "customerName": "Go‘zal Toshmatova",
-      "phone": "+998908881122",
-      "telegramUsername": "@guzal_shop_uz",
-      "channel": "Telegram",
-      "triggerType": "debt_overdue_daily",
-      "dueDate": "2026-12-11",
-      "message": "Hurmatli Go‘zal Toshmatova (@guzal_shop_uz), \"Web-sayt: Gialuron zardobi 30ml + SPF 50+ to‘plami\" bo‘yicha 450 000 so‘m qarzdorlik to‘lov muddatidan 2 kun o‘tib ketdi (muddat: 2026-12-11). Iltimos, bugun to‘lovni amalga oshiring.",
-      "status": "pending",
-      "createdAt": "2026-12-13T14:24:05.087Z"
-    },
-    {
-      "id": "rem_36603a5ae013",
-      "sourceKey": "debt_overdue:clinic:appt_2:2026-12-13",
-      "customerId": "cust_3",
-      "customerName": "Kamola Usmanova",
-      "phone": "+998977008899",
-      "telegramUsername": "@kamola_care",
-      "channel": "Telegram",
-      "triggerType": "debt_overdue_daily",
-      "dueDate": "2026-12-12",
-      "message": "Hurmatli Kamola Usmanova (@kamola_care), \"Yuz tozalash (Kompleks)\" bo‘yicha 300 000 so‘m qarzdorlik to‘lov muddatidan 1 kun o‘tib ketdi (muddat: 2026-12-12). Iltimos, bugun to‘lovni amalga oshiring.",
-      "status": "pending",
-      "createdAt": "2026-12-13T14:24:05.087Z"
-    },
-    {
-      "id": "rem_b5350b9f7cc2",
-      "sourceKey": "website_visit_3d:web_seed_2:2026-12-14",
-      "customerId": "web_seed_2",
-      "customerName": "Zulfiya Qodirova",
-      "phone": "+998905553311",
-      "telegramUsername": "@zulfiya_derma",
-      "channel": "Telegram",
-      "triggerType": "clinic_revisit_3d",
-      "dueDate": "2026-12-14",
-      "message": "Assalomu alaykum, Zulfiya Qodirova (@zulfiya_derma)! Sayt orqali belgilangan \"Biorevitalizatsiya + Peptid zardobi\" kelish sanangizga 2 kun qoldi (2026-12-14).",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:35:00.218Z"
-    },
-    {
-      "id": "rem_ddd9fe2e9266",
-      "sourceKey": "debt_overdue:website:web_seed_1:2026-12-12",
-      "customerId": "web_seed_1",
-      "customerName": "Go‘zal Toshmatova",
-      "phone": "+998908881122",
-      "telegramUsername": "@guzal_shop_uz",
-      "channel": "Telegram",
-      "triggerType": "debt_overdue_daily",
-      "dueDate": "2026-12-11",
-      "message": "Hurmatli Go‘zal Toshmatova (@guzal_shop_uz), \"Web-sayt: Gialuron zardobi 30ml + SPF 50+ to‘plami\" bo‘yicha 450 000 so‘m qarzdorlik to‘lov muddatidan 1 kun o‘tib ketdi (muddat: 2026-12-11). Iltimos, bugun to‘lovni amalga oshiring.",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:35:00.218Z"
-    },
-    {
-      "id": "rem_214405dc3b1c",
-      "sourceKey": "debt_3d:clinic:appt_3:2026-12-14",
-      "customerId": "cust_4",
-      "customerName": "Madinaxon Tursunova",
-      "phone": "+998914455667",
-      "telegramUsername": "@madinaxon_vip",
-      "channel": "Telegram",
-      "triggerType": "debt_3d",
-      "dueDate": "2026-12-14",
-      "message": "Hurmatli Madinaxon Tursunova (@madinaxon_vip), \"Mezoterapiya\" bo‘yicha 600 000 so‘m qarz to‘lov muddatiga 2 kun qoldi (muddat: 2026-12-14).",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:35:00.218Z"
-    },
-    {
-      "id": "rem_ead882dbbe4f",
-      "sourceKey": "debt_3d:website:web_seed_2:2026-12-15",
-      "customerId": "web_seed_2",
-      "customerName": "Zulfiya Qodirova",
-      "phone": "+998905553311",
-      "telegramUsername": "@zulfiya_derma",
-      "channel": "Telegram",
-      "triggerType": "debt_3d",
-      "dueDate": "2026-12-15",
-      "message": "Hurmatli Zulfiya Qodirova (@zulfiya_derma), \"Web-sayt: Biorevitalizatsiya + Peptid zardobi\" bo‘yicha 500 000 so‘m qarz to‘lov muddatiga 3 kun qoldi (muddat: 2026-12-15).",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:35:00.218Z"
-    },
-    {
-      "id": "rem_675358e1a9e0",
-      "sourceKey": "post_care_3d:appt_prev_1:2026-12-09",
-      "customerId": "cust_2",
-      "customerName": "Sardorbek Mirzayev",
-      "phone": "+998935554433",
-      "telegramUsername": "@sardor_travel",
-      "channel": "Telegram",
-      "triggerType": "post_care_3d",
-      "dueDate": "2026-12-12",
-      "message": "Hurmatli Sardorbek Mirzayev, \"Lazer epilyatsiyasi\" dan 3 kun o‘tdi — teringiz holati va uy parvarishi bo‘yicha fikringiz bilan o‘rtoqlashing.",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:35:00.218Z"
-    },
-    {
-      "id": "rem_seed_1",
-      "sourceKey": "appt_1d:appt_3:2026-12-13",
-      "customerId": "cust_4",
-      "customerName": "Madinaxon Tursunova",
-      "phone": "+998914455667",
-      "telegramUsername": "@madinaxon_vip",
-      "channel": "Telegram",
-      "triggerType": "appointment_1d",
-      "dueDate": "2026-12-13",
-      "message": "Hurmatli Madinaxon Tursunova, ertaga (2026-12-13) soat 11:00 da \"Mezoterapiya\" qabulingiz belgilangan. Sizni kutamiz!",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "rem_seed_2",
-      "sourceKey": "debt_due:clinic:appt_2:2026-12-12",
-      "customerId": "cust_3",
-      "customerName": "Kamola Usmanova",
-      "phone": "+998977008899",
-      "telegramUsername": "@kamola_care",
-      "channel": "Telegram",
-      "triggerType": "debt_due",
-      "dueDate": "2026-12-12",
-      "message": "Hurmatli Kamola Usmanova (@kamola_care), klinikadagi Yuz tozalash muolajasi bo‘yicha 300 000 so‘m nasiya to‘lov muddati (2026-12-12) yetib keldi.",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "rem_seed_3",
-      "sourceKey": "clinic_revisit_3d:appt_1:2026-12-15",
-      "customerId": "cust_1",
-      "customerName": "Dilnoza Saidova",
-      "phone": "+998901234567",
-      "telegramUsername": "@dilnoza_beauty",
-      "channel": "Telegram",
-      "triggerType": "clinic_revisit_3d",
-      "dueDate": "2026-12-15",
-      "message": "Assalomu alaykum, Dilnoza Saidova (@dilnoza_beauty)! \"Biorevitalizatsiya\" bo‘yicha navbatdagi qayta kelish sanangizga 3 kun qoldi (2026-12-15).",
-      "status": "pending",
-      "createdAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "shiftClosings": [],
   "notifications": [
+    {
+      "id": "notif_0f35199d5a30",
+      "type": "voice_recording",
+      "title": "Yangi ovozli muloqot yozildi",
+      "message": "Audio Test Mijoz ↔ Feya Super Admin",
+      "module": "comms",
+      "read": false,
+      "createdAt": "2026-12-16T11:14:01.701Z"
+    },
+    {
+      "id": "notif_b4e4d3d5498b",
+      "type": "voice_recording",
+      "title": "Qo‘ng‘iroq avtomatik yozib olindi",
+      "message": "Test Mijoz AI ↔ Feya Super Admin",
+      "module": "comms",
+      "read": false,
+      "createdAt": "2026-12-16T11:06:07.957Z"
+    },
     {
       "id": "notif_2d362936ce02",
       "type": "website_order",
@@ -8513,24 +9142,6 @@
       "createdAt": "2026-12-14T08:41:22.796Z"
     },
     {
-      "id": "notif_32df685d2e9c",
-      "type": "new_inquiry",
-      "title": "AI Maslahatchidan yangi lid",
-      "message": "Aziza Karimova (+998901112233) — Mezoterapiya va SPF 50+ Himoya kremi",
-      "module": "clinic",
-      "read": false,
-      "createdAt": "2026-12-14T08:29:18.187Z"
-    },
-    {
-      "id": "notif_c62ad1317328",
-      "type": "new_inquiry",
-      "title": "AI Maslahatchidan yangi lid",
-      "message": "Мадина (+998905556677) — Yuz tozalash (Kompleks)",
-      "module": "clinic",
-      "read": false,
-      "createdAt": "2026-12-14T08:27:24.204Z"
-    },
-    {
       "id": "notif_88b549a206ff",
       "type": "website_order",
       "title": "ShipNative portallaridan sinxronlandi (122 ta yangi)",
@@ -8538,27 +9149,910 @@
       "module": "store",
       "read": false,
       "createdAt": "2026-12-13T14:35:18.599Z"
-    },
-    {
-      "id": "notif_1",
-      "type": "low_stock",
-      "title": "Ombor ogohlantirishi",
-      "message": "Peptidli tiklovchi niqob to‘plami qoldig‘i kam (3 dona qoldi).",
-      "module": "store",
-      "read": false,
-      "createdAt": "2026-12-12T11:33:49.829Z"
-    },
-    {
-      "id": "notif_2",
-      "type": "debt_created",
-      "title": "Nasiya / Qarzdorlik eslatmasi",
-      "message": "Kamola Usmanova (Yuz tozalash): 300 000 so‘m qoldiq to‘lov.",
-      "module": "clinic",
-      "read": false,
-      "createdAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud_dfce451c5d5a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T11:15:51.078Z"
+    },
+    {
+      "id": "aud_c028cbc6b353",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "DELETE_VOICE",
+      "entity": "voice_recordings",
+      "entityId": "voc_91c663cb9d5e",
+      "summary": "Ovozli yozuv o‘chirildi: Audio Test Mijoz",
+      "createdAt": "2026-12-16T11:14:33.644Z"
+    },
+    {
+      "id": "aud_8ce18f828709",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "AI_ANALYZE_CALL",
+      "entity": "voice_recordings",
+      "entityId": "voc_91c663cb9d5e",
+      "summary": "AI qo‘ng‘iroq tahlili: Audio Test Mijoz (12.5 ball)",
+      "createdAt": "2026-12-16T11:14:33.634Z"
+    },
+    {
+      "id": "aud_9012ab95f0f7",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "RECORD_VOICE",
+      "entity": "voice_recordings",
+      "entityId": "voc_91c663cb9d5e",
+      "summary": "Ovozli yozuv saqlandi: Audio Test Mijoz (Feya Super Admin)",
+      "createdAt": "2026-12-16T11:14:01.701Z"
+    },
+    {
+      "id": "aud_21de13c65242",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T11:13:47.958Z"
+    },
+    {
+      "id": "aud_573eaee9eb4a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "DELETE_VOICE",
+      "entity": "voice_recordings",
+      "entityId": "voc_6d86e114e7ee",
+      "summary": "Ovozli yozuv o‘chirildi: Test Mijoz AI",
+      "createdAt": "2026-12-16T11:06:09.969Z"
+    },
+    {
+      "id": "aud_52df326a3660",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "AI_ANALYZE_CALL",
+      "entity": "voice_recordings",
+      "entityId": "voc_6d86e114e7ee",
+      "summary": "AI qo‘ng‘iroq tahlili: Test Mijoz AI (82.5 ball)",
+      "createdAt": "2026-12-16T11:06:09.960Z"
+    },
+    {
+      "id": "aud_08c3e0f2f763",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "RECORD_VOICE",
+      "entity": "voice_recordings",
+      "entityId": "voc_6d86e114e7ee",
+      "summary": "Ovozli yozuv saqlandi: Test Mijoz AI (Feya Super Admin)",
+      "createdAt": "2026-12-16T11:06:07.958Z"
+    },
+    {
+      "id": "aud_dbf760fdd75f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T11:06:07.934Z"
+    },
+    {
+      "id": "aud_77dec0d3f786",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T11:02:42.189Z"
+    },
+    {
+      "id": "aud_2cfd03914824",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T11:01:12.341Z"
+    },
+    {
+      "id": "aud_b405f0e3b9fc",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOCAL_BACKUP_SNAPSHOT",
+      "entity": "system",
+      "summary": "Zaxira nusxa yaratildi: crm-store-backup-manual-2026-12-16T09-05-48-362Z.json",
+      "createdAt": "2026-12-16T09:05:48.366Z"
+    },
+    {
+      "id": "aud_79034a10a20e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T09:00:57.316Z"
+    },
+    {
+      "id": "aud_edb332823181",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T08:58:45.027Z"
+    },
+    {
+      "id": "aud_769458d1082b",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T08:58:38.398Z"
+    },
+    {
+      "id": "aud_3faa57fa204e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T08:58:21.418Z"
+    },
+    {
+      "id": "aud_79d41818ca76",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-16T08:48:43.928Z"
+    },
+    {
+      "id": "aud_cfbc6d5c2c96",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_699d892ea5cf",
+      "summary": "Telegram eslatma yuborildi (+998938428687): Nafisa klient",
+      "createdAt": "2026-12-15T09:00:00.762Z"
+    },
+    {
+      "id": "aud_5d6264007a0e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_fe54f8d16269",
+      "summary": "Telegram eslatma yuborildi (+998778200665): Oyshajon",
+      "createdAt": "2026-12-15T08:59:59.582Z"
+    },
+    {
+      "id": "aud_50147f429581",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_a1945453d9c7",
+      "summary": "Telegram eslatma yuborildi (+998958988985): Gulnoza",
+      "createdAt": "2026-12-15T08:59:58.951Z"
+    },
+    {
+      "id": "aud_09ab729d1c97",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1b260c2b6526",
+      "summary": "Telegram eslatma yuborildi (+998991648186): Barno apka",
+      "createdAt": "2026-12-15T08:59:58.071Z"
+    },
+    {
+      "id": "aud_be2178c3e01b",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_9ae1a8083c67",
+      "summary": "Telegram eslatma yuborildi (+998938428687): Nafisa klient",
+      "createdAt": "2026-12-15T08:59:56.971Z"
+    },
+    {
+      "id": "aud_1fafbb7ec524",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_ddd16494e9eb",
+      "summary": "Telegram eslatma yuborildi (+998938640555): MADINA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:59:49.767Z"
+    },
+    {
+      "id": "aud_d02097af36ef",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_e6404b945f78",
+      "summary": "Telegram eslatma yuborildi (+998975121112): NODIRA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:59:49.105Z"
+    },
+    {
+      "id": "aud_aa4223c47bda",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_334e872e375f",
+      "summary": "Telegram eslatma yuborildi (+998886008833): SHAXNOZA KOSMETOLOG SHOGIRT",
+      "createdAt": "2026-12-15T08:59:46.955Z"
+    },
+    {
+      "id": "aud_1dbc58b8c48f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1cbba3359253",
+      "summary": "Telegram eslatma yuborildi (+998993808515): MOXIRA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:59:46.213Z"
+    },
+    {
+      "id": "aud_338a8ea12d80",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_d6e480c365d5",
+      "summary": "Telegram eslatma yuborildi (+998937427292): SHAXNOZA URGENCH SALON",
+      "createdAt": "2026-12-15T08:59:44.095Z"
+    },
+    {
+      "id": "aud_c17ea68c6a6c",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_784b5589bf6f",
+      "summary": "Telegram eslatma yuborildi (+998919976866): SHAXNOZA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:59:41.319Z"
+    },
+    {
+      "id": "aud_ea193e8d4f63",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1aeaf14759d3",
+      "summary": "Telegram eslatma yuborildi (@zulfiya_derma): Zulfiya Qodirova",
+      "createdAt": "2026-12-15T08:59:40.431Z"
+    },
+    {
+      "id": "aud_7796c8ad2c54",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_76b0ff906113",
+      "summary": "Telegram eslatma yuborildi (+998952434495): Ro’za dirnoqchi",
+      "createdAt": "2026-12-15T08:59:38.375Z"
+    },
+    {
+      "id": "aud_3ae47fec1a8e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_31a99d4a1b9f",
+      "summary": "Telegram eslatma yuborildi (@guzal_shop_uz): Go‘zal Toshmatova",
+      "createdAt": "2026-12-15T08:59:36.958Z"
+    },
+    {
+      "id": "aud_f4bf1425a69e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_6fa73d0f26a5",
+      "summary": "Telegram eslatma yuborildi (+998700474502): Qunduz",
+      "createdAt": "2026-12-15T08:59:24.211Z"
+    },
+    {
+      "id": "aud_5861c28a8477",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_9bd1182c42d9",
+      "summary": "Telegram eslatma yuborildi (+998952711018): Dilfuza klient",
+      "createdAt": "2026-12-15T08:59:21.404Z"
+    },
+    {
+      "id": "aud_94af1de2f7b3",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_4719f82c8b56",
+      "summary": "Telegram eslatma yuborildi (+998770596047): Asal klient",
+      "createdAt": "2026-12-15T08:59:19.576Z"
+    },
+    {
+      "id": "aud_854df9edc0b4",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_d3a7a12f0dd9",
+      "summary": "Telegram eslatma yuborildi (+998991648186): Barno apka",
+      "createdAt": "2026-12-15T08:59:15.580Z"
+    },
+    {
+      "id": "aud_eab4e54cecb5",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_c646619c3c41",
+      "summary": "Telegram eslatma yuborildi (+998958988985): Gulnoza",
+      "createdAt": "2026-12-15T08:59:14.537Z"
+    },
+    {
+      "id": "aud_f97056d3109a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_486105dafd28",
+      "summary": "Telegram eslatma yuborildi (+998778200665): Oyshajon",
+      "createdAt": "2026-12-15T08:59:13.766Z"
+    },
+    {
+      "id": "aud_906f481ef72f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1876f661d95c",
+      "summary": "Telegram eslatma yuborildi (+998885186111): Go’zal qotej",
+      "createdAt": "2026-12-15T08:59:12.694Z"
+    },
+    {
+      "id": "aud_5dce65a8704b",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_adcb2c2f5b81",
+      "summary": "Telegram eslatma yuborildi (+998975277327): Gulrux klient",
+      "createdAt": "2026-12-15T08:59:10.903Z"
+    },
+    {
+      "id": "aud_c3179580d483",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_2d3f88bbb7fe",
+      "summary": "Telegram eslatma yuborildi (+998975271507): Moxira",
+      "createdAt": "2026-12-15T08:59:09.727Z"
+    },
+    {
+      "id": "aud_b91465952ded",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_5f3d7dbe7d78",
+      "summary": "Telegram eslatma yuborildi (+998992183638): Durdona apka",
+      "createdAt": "2026-12-15T08:59:08.760Z"
+    },
+    {
+      "id": "aud_ffe7e404d831",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_44f67b714796",
+      "summary": "Telegram eslatma yuborildi (+998972027118): Gulnora",
+      "createdAt": "2026-12-15T08:59:07.533Z"
+    },
+    {
+      "id": "aud_165553ced53f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_79cf691c25d5",
+      "summary": "Telegram eslatma yuborildi (+998976033403): Guli student",
+      "createdAt": "2026-12-15T08:59:06.441Z"
+    },
+    {
+      "id": "aud_8da912df2f81",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_358b2ec2bcff",
+      "summary": "Telegram eslatma yuborildi (+998880977087): Barno agrobank",
+      "createdAt": "2026-12-15T08:59:05.419Z"
+    },
+    {
+      "id": "aud_fb1fac342ca8",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_cf44892a81df",
+      "summary": "Telegram eslatma yuborildi (+998938687599): Xurshida apka",
+      "createdAt": "2026-12-15T08:59:04.175Z"
+    },
+    {
+      "id": "aud_4d37af631c5f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_afa7bea2ee34",
+      "summary": "Telegram eslatma yuborildi (+998991149371): Marvarid",
+      "createdAt": "2026-12-15T08:59:03.393Z"
+    },
+    {
+      "id": "aud_c871c588005d",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_ee1cb3898ec4",
+      "summary": "Telegram eslatma yuborildi (+998931124142): Anagul",
+      "createdAt": "2026-12-15T08:59:02.331Z"
+    },
+    {
+      "id": "aud_c0dc84737d48",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_76184779e357",
+      "summary": "Telegram eslatma yuborildi (+998995087585): Shaydo xivoli",
+      "createdAt": "2026-12-15T08:59:01.637Z"
+    },
+    {
+      "id": "aud_2dfeb40a48af",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_24e541b90529",
+      "summary": "Telegram eslatma yuborildi (+998887468485): Bonu tashkent",
+      "createdAt": "2026-12-15T08:59:00.553Z"
+    },
+    {
+      "id": "aud_ff4b1694e0ee",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_f95fcc11e472",
+      "summary": "Telegram eslatma yuborildi (+998934785585): Nargiza kiprik",
+      "createdAt": "2026-12-15T08:58:59.817Z"
+    },
+    {
+      "id": "aud_39c7704940f3",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_15d0296434f2",
+      "summary": "Telegram eslatma yuborildi (+998995037933): Salomat apka",
+      "createdAt": "2026-12-15T08:58:58.531Z"
+    },
+    {
+      "id": "aud_13ebd24c4e0f",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_6af1ccc7fd79",
+      "summary": "Telegram eslatma yuborildi (+998702275156): ANUSH KLIENT",
+      "createdAt": "2026-12-15T08:58:57.703Z"
+    },
+    {
+      "id": "aud_1fb93d2bdc34",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_c8fb24a80e6d",
+      "summary": "Telegram eslatma yuborildi (+998501752450): MEHRIBON KLIENT",
+      "createdAt": "2026-12-15T08:58:56.358Z"
+    },
+    {
+      "id": "aud_d6b0c95d5887",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_9b36f8c8b350",
+      "summary": "Telegram eslatma yuborildi (+998958198929): SOBIRA APKA",
+      "createdAt": "2026-12-15T08:58:55.203Z"
+    },
+    {
+      "id": "aud_8f312b49bd04",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_13b7d49fc44a",
+      "summary": "Telegram eslatma yuborildi (+998770633313): Farangiz",
+      "createdAt": "2026-12-15T08:58:52.129Z"
+    },
+    {
+      "id": "aud_42cbc5f8e53a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_2e8ffe59947f",
+      "summary": "Telegram eslatma yuborildi (+998885165300): GULI APKA TO'RTCHI",
+      "createdAt": "2026-12-15T08:58:49.729Z"
+    },
+    {
+      "id": "aud_df8f51ee1d57",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_2af6fa781400",
+      "summary": "Telegram eslatma yuborildi (+998942393787): DINORA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:58:48.034Z"
+    },
+    {
+      "id": "aud_ae770358aae7",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_b9d44199d8ec",
+      "summary": "Telegram eslatma yuborildi (+998938640555): MADINA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:58:47.180Z"
+    },
+    {
+      "id": "aud_3fb74867b474",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_e1029efee5f8",
+      "summary": "Telegram eslatma yuborildi (+998975121112): NODIRA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:58:45.881Z"
+    },
+    {
+      "id": "aud_acc1ad2392b4",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_ff577f00bc81",
+      "summary": "Telegram eslatma yuborildi (+998886008833): SHAXNOZA KOSMETOLOG SHOGIRT",
+      "createdAt": "2026-12-15T08:58:44.628Z"
+    },
+    {
+      "id": "aud_e364f30350ae",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_f1382d7c0861",
+      "summary": "Telegram eslatma yuborildi (+998889850770): DILSHODA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:58:42.405Z"
+    },
+    {
+      "id": "aud_23190019af7d",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1c2a5743fa61",
+      "summary": "Telegram eslatma yuborildi (+998937427292): SHAXNOZA URGENCH SALON",
+      "createdAt": "2026-12-15T08:58:41.392Z"
+    },
+    {
+      "id": "aud_ceaa2441f157",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_704a1ada0a82",
+      "summary": "Telegram eslatma yuborildi (+998919976866): SHAXNOZA KOSMETOLOG",
+      "createdAt": "2026-12-15T08:58:38.465Z"
+    },
+    {
+      "id": "aud_90dc0ef22a41",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_593c8f63e379",
+      "summary": "Telegram eslatma yuborildi (@zulfiya_derma): Zulfiya Qodirova",
+      "createdAt": "2026-12-15T08:58:37.298Z"
+    },
+    {
+      "id": "aud_ce81b66bcd2a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_19bdba3b203c",
+      "summary": "Telegram eslatma yuborildi (@madinaxon_vip): Madinaxon Tursunova",
+      "createdAt": "2026-12-15T08:58:36.186Z"
+    },
+    {
+      "id": "aud_51efd07e23bb",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_d514837e7ee8",
+      "summary": "Telegram eslatma yuborildi (@madinaxon_vip): Madinaxon Tursunova",
+      "createdAt": "2026-12-15T08:58:32.658Z"
+    },
+    {
+      "id": "aud_b40622bcf8a3",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_2a0e86fee10d",
+      "summary": "Telegram eslatma yuborildi (+998952434495): Ro’za dirnoqchi",
+      "createdAt": "2026-12-15T08:58:31.540Z"
+    },
+    {
+      "id": "aud_28cd131a5d05",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_060251d6850b",
+      "summary": "Telegram eslatma yuborildi (@kamola_care): Kamola Usmanova",
+      "createdAt": "2026-12-15T08:58:28.838Z"
+    },
+    {
+      "id": "aud_f0c3db50e013",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_02905d54b74f",
+      "summary": "Telegram eslatma yuborildi (@guzal_shop_uz): Go‘zal Toshmatova",
+      "createdAt": "2026-12-15T08:58:21.829Z"
+    },
+    {
+      "id": "aud_ee457f89e64e",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_893c829c136e",
+      "summary": "Telegram eslatma yuborildi (+998952434495): Ro’za dirnoqchi",
+      "createdAt": "2026-12-15T08:57:48.298Z"
+    },
+    {
+      "id": "aud_a70e869327d8",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_1732243aeda2",
+      "summary": "Telegram eslatma yuborildi (@kamola_care): Kamola Usmanova",
+      "createdAt": "2026-12-15T08:57:43.701Z"
+    },
+    {
+      "id": "aud_18529c043957",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SEND_DIRECT_TELEGRAM_REMINDER",
+      "entity": "reminders",
+      "entityId": "rem_7335bdb40f88",
+      "summary": "Telegram eslatma yuborildi (@guzal_shop_uz): Go‘zal Toshmatova",
+      "createdAt": "2026-12-15T08:57:36.344Z"
+    },
+    {
+      "id": "aud_7998a4f46baa",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "CONNECT_CHANNELS",
+      "entity": "settings",
+      "summary": "Kanallar saqlandi: TG=@feya_beauty_uz, IG=@feya.beauty.derma, Tel=+998995687886",
+      "createdAt": "2026-12-15T08:48:09.656Z"
+    },
+    {
+      "id": "aud_4f863988cd7d",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "SYNC_REMINDERS",
+      "entity": "reminders",
+      "summary": "23 ta yangi avto-eslatma yaratildi (3 kun oldingi, qayta kelish va muddati o‘tgan qarzlar)",
+      "createdAt": "2026-12-15T08:32:01.311Z"
+    },
+    {
+      "id": "aud_4b3927c70c2b",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "CONNECT_CHANNELS",
+      "entity": "settings",
+      "summary": "Kanallar saqlandi: TG=@feya_beauty_uz, IG=@feya.beauty.derma, Tel=+998901234567",
+      "createdAt": "2026-12-15T08:31:59.698Z"
+    },
+    {
+      "id": "aud_dc7aec28cbd6",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-15T08:31:58.785Z"
+    },
+    {
+      "id": "aud_2d6da14d5085",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-15T08:30:32.202Z"
+    },
+    {
+      "id": "aud_35ee538c4246",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-15T08:29:27.250Z"
+    },
+    {
+      "id": "aud_5ccee6f6f027",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-15T08:28:06.286Z"
+    },
+    {
+      "id": "aud_2338e7166990",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "CONNECT_CHANNELS",
+      "entity": "settings",
+      "summary": "Kanallar saqlandi: TG=@feya_beauty_uz, IG=@feya.beauty.derma, Tel=+998901234567",
+      "createdAt": "2026-12-14T14:12:55.366Z"
+    },
+    {
+      "id": "aud_98dc9b4daa5a",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-14T14:12:48.554Z"
+    },
+    {
+      "id": "aud_222806e48a37",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-14T14:03:35.078Z"
+    },
+    {
+      "id": "aud_f51ed9ff7998",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-14T14:02:19.993Z"
+    },
+    {
+      "id": "aud_710024d93599",
+      "actorId": "st_super",
+      "actorName": "Feya Super Admin",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entity": "auth",
+      "summary": "Feya Super Admin tizimga kirdi",
+      "createdAt": "2026-12-14T14:01:35.715Z"
+    },
     {
       "id": "aud_3ed0601e4ee8",
       "actorId": "st_super",
@@ -8810,16 +10304,6 @@
       "entity": "auth",
       "summary": "Super Admin boshlang‘ich paroli o‘rnatildi",
       "createdAt": "2026-12-12T11:34:10.317Z"
-    },
-    {
-      "id": "aud_1",
-      "actorId": "st_super",
-      "actorName": "Farangiz Super Admin",
-      "actorRole": "super_admin",
-      "action": "SYSTEM_INIT",
-      "entity": "system",
-      "summary": "Feya Business CRM .uz boshlang‘ich ma’lumotlar bazasi tayyorlandi.",
-      "createdAt": "2026-12-12T11:33:49.829Z"
     }
   ],
   "settings": {
@@ -8827,16 +10311,20 @@
     "currency": "UZS",
     "inventoryTrackingEnabled": true,
     "lowStockDefaultThreshold": 5,
-    "clinicOpenHour": "09:00",
+    "clinicOpenHour": "08:00",
     "clinicCloseHour": "20:00",
     "loyaltyCashbackPercent": 3,
     "autoRecordCalls": true,
     "channels": {
-      "telegramUsername": "@feya_beauty_uz",
+      "telegramUsername": "@feya_travel_1",
+      "telegramChannelUrl": "https://t.me/feya_travell",
+      "clinicTelegramUrl": "https://t.me/+YH9pYqM3O0lmOTEy",
       "telegramWebhookSecret": "feya_tg_ddcdf230677d",
-      "instagramUsername": "@feya.beauty.derma",
+      "instagramUsername": "@feyabeauty.dermauz",
+      "travelInstagramUsername": "@feya.travel.uz",
       "instagramVerifyToken": "feya_ig_253d0e72caad",
-      "phoneNumber": "+998901234567",
+      "phoneNumber": "+998934273734",
+      "travelPhoneNumber": "+998995687886",
       "telephonyApiKey": "feya_tel_65fd055a816c2c72",
       "websiteUrl": "https://feya-beautiy-derma-uz.shipnative.uz",
       "websiteAdminUrl": "https://admin-feya-beautiy-derma-uz.shipnative.uz/",
@@ -8847,10 +10335,17 @@
       "gdsAgentCode": "TAS-FEYA-01",
       "gdsMarkupPercent": 8,
       "shipnativeLogin": "admin",
-      "shipnativePassword": "farangiz"
-    }
+      "shipnativePassword": "farangiz",
+      "telegramBotUsername": "@feya_travel_1",
+      "autoReplyEnabled": true,
+      "channelsMigratedV2": true
+    },
+    "demoCustomersCleanedV1": true
   },
   "adminAuthMigratedV2": true,
   "voiceSeeded": true,
-  "channelsMigratedV1": true
+  "channelsMigratedV1": true,
+  "channelsMigratedV2": true,
+  "demoCustomersCleanedV1": true,
+  "demoSamplesCleanedV2": true
 }

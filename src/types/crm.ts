@@ -254,7 +254,7 @@ export interface Expense {
 
 export interface CommunicationThread {
   id: string;
-  channel: 'instagram' | 'telegram' | 'phone';
+  channel: 'instagram' | 'telegram' | 'phone' | 'website';
   externalContact: string;
   externalCallId?: string;
   customerId?: string;
@@ -384,13 +384,17 @@ export interface WebsiteOrder {
 
 export interface EasyChannelsConfig {
   telegramUsername: string;
+  telegramChannelUrl?: string;
+  clinicTelegramUrl?: string;
   telegramBotToken?: string;
   telegramWebhookSecret?: string;
   instagramUsername: string;
+  travelInstagramUsername?: string;
   instagramAccessToken?: string;
   instagramAccountId?: string;
   instagramVerifyToken?: string;
   phoneNumber: string;
+  travelPhoneNumber?: string;
   telephonyApiUrl?: string;
   telephonyApiKey?: string;
   websiteUrl: string;
@@ -414,9 +418,26 @@ export interface EasyChannelsConfig {
 }
 
 export interface IntegrationStatus {
-  telegram: { configured: boolean; botUsername?: string; username?: string; hasApiToken?: boolean };
-  instagram: { configured: boolean; username?: string; hasApiToken?: boolean };
-  telephony: { configured: boolean; phoneNumber?: string; hasApiKey?: boolean };
+  telegram: {
+    configured: boolean;
+    botUsername?: string;
+    username?: string;
+    channelUrl?: string;
+    clinicGroupUrl?: string;
+    hasApiToken?: boolean;
+  };
+  instagram: {
+    configured: boolean;
+    username?: string;
+    travelUsername?: string;
+    hasApiToken?: boolean;
+  };
+  telephony: {
+    configured: boolean;
+    phoneNumber?: string;
+    travelPhoneNumber?: string;
+    hasApiKey?: boolean;
+  };
   website: {
     configured: boolean;
     siteUrl: string;

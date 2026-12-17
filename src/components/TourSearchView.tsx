@@ -114,6 +114,31 @@ export const TourSearchView: React.FC<Props> = ({
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
 
+  // Manual tour/ticket creation modal state
+  const [showManualModal, setShowManualModal] = useState(false);
+  const [mKind, setMKind] = useState<'package' | 'ticket'>('package');
+  const [mOperator, setMOperator] = useState('Selfie Travel');
+  const [mCountry, setMCountry] = useState('Turkiya');
+  const [mResort, setMResort] = useState('Antalya / Kemer');
+  const [mHotelName, setMHotelName] = useState('');
+  const [mStars, setMStars] = useState<3 | 4 | 5>(5);
+  const [mBoard, setMBoard] = useState<TourPackageOffer['board']>('AI');
+  const [mRoomType, setMRoomType] = useState('Standard Room');
+  const [mDepCity, setMDepCity] = useState('Toshkent (TAS)');
+  const [mDepDate, setMDepDate] = useState(defaultDate);
+  const [mRetDate, setMRetDate] = useState(() =>
+    new Date(Date.now() + 21 * 86400000).toISOString().slice(0, 10),
+  );
+  const [mNights, setMNights] = useState(7);
+  const [mAdults, setMAdults] = useState(2);
+  const [mChildren, setMChildren] = useState(0);
+  const [mAirline, setMAirline] = useState('Centrum Air');
+  const [mFlightNum, setMFlightNum] = useState('');
+  const [mBaggage, setMBaggage] = useState('23 kg bagaj + 8 kg qo‘l yuki');
+  const [mNetUsd, setMNetUsd] = useState(950);
+  const [mMarkupUsd, setMMarkupUsd] = useState(90);
+  const [savingManual, setSavingManual] = useState(false);
+
   useEffect(() => {
     if (preselectedLead) {
       setTargetLeadId(preselectedLead.id);
@@ -387,9 +412,118 @@ export const TourSearchView: React.FC<Props> = ({
     }
   };
 
+  const handleOpenManualModal = () => {
+    setError('');
+    setMKind('package');
+    setMOperator(operatorInput.trim() || 'Selfie Travel');
+    setMCountry(country && country !== 'Barchasi' ? country : 'Turkiya');
+    setMResort('');
+    setMHotelName('');
+    setMStars(5);
+    setMBoard('AI');
+    setMRoomType('Standard Room');
+    setMDepCity(departureCity || 'Toshkent (TAS)');
+    setMDepDate(departureDate);
+    const computedRet = new Date(new Date(`${departureDate}T00:00:00Z`).getTime() + Math.max(0, nights) * 86400000)
+      .toISOString()
+      .slice(0, 10);
+    setMRetDate(computedRet);
+    setMNights(nights);
+    setMAdults(adults);
+    setMChildren(children);
+    setMAirline('Centrum Air');
+    setMFlightNum('');
+    setMBaggage('23 kg bagaj + 8 kg qo‘l yuki');
+    setMNetUsd(950);
+    setMMarkupUsd(90);
+    setShowManualModal(true);
+  };
+
+  const handleSaveManualQuote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mHotelName.trim()) {
+      setError('Mehmonxona yoki reys nomini kiriting');
+      return;
+    }
+    if (customerName.trim().length < 2) {
+      setError('Mijoz yoki lid ismini kiriting');
+      return;
+    }
+    setSavingManual(true);
+    setError('');
+    setFeedback('');
+    try {
+      const cleanHotel = mHotelName.trim();
+      const cleanCountry = mCountry.trim() || 'Turkiya';
+      const cleanResort = mResort.trim() || cleanCountry;
+      const isTicket = mKind === 'ticket';
+      const qTerm = `${cleanHotel} ${cleanResort}`.trim();
+      const manualOffer: TourPackageOffer = {
+        id: `manual_${Date.now()}`,
+        offerKind: mKind,
+        operatorName: mOperator.trim() || 'FEYA Travel',
+        country: cleanCountry,
+        resort: cleanResort,
+        hotelName: cleanHotel,
+        stars: mStars,
+        board: isTicket ? 'RO' : mBoard,
+        roomType: mRoomType.trim() || (isTicket ? 'Ekonom klass' : 'Standard Room'),
+        departureCity: mDepCity.trim() || 'Toshkent (TAS)',
+        departureDate: mDepDate,
+        returnDate: mRetDate,
+        nights: isTicket ? Math.max(0, mNights) : Math.max(1, mNights),
+        adults: Math.max(1, mAdults),
+        children: Math.max(0, mChildren),
+        airline: mAirline.trim() || 'Centrum Air',
+        flightNumber: mFlightNum.trim() || undefined,
+        flightSummary: `${mDepCity.trim() || 'Toshkent (TAS)'} ↔ ${cleanResort} · ${mAirline.trim() || 'Centrum Air'} ${mFlightNum.trim()}`.trim(),
+        baggage: mBaggage.trim() || '23 kg bagaj + 8 kg qo‘l yuki',
+        charterType: 'Charter',
+        transferIncluded: !isTicket,
+        insuranceIncluded: !isTicket,
+        visaSummary: 'Viza va hujjatlar turoperator / FEYA Travel orqali rasmiylashtiriladi',
+        netPriceUsd: Math.max(0, Math.round(Number(mNetUsd) || 0)),
+        imageUrl: '/assets/tours/antalya.jpg',
+        highlights: isTicket
+          ? [`${mAirline.trim() || 'Aviakompaniya'} reysi`, mBaggage.trim() || '23 kg bagaj']
+          : [`${mNights} kecha · ${mBoard}`, 'Transfer va sug‘urta kiritilgan'],
+        youtubeUrl: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${qTerm} tour`)}`,
+        googleImagesUrl: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(qTerm)}`,
+      };
+
+      const resp = await fetch('/api/crm/tours/quotes', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          offer: manualOffer,
+          markupUsd: Math.max(0, Math.round(Number(mMarkupUsd) || 0)),
+          leadId: targetLeadId || undefined,
+          customerId: targetCustomerId || undefined,
+          customerName: customerName.trim(),
+          customerPhone: customerPhone.trim(),
+          telegramUsername: telegramUsername.trim(),
+        }),
+      });
+      const parsed = await readApiJson<{ quote?: TourQuote; error?: string }>(resp);
+      if (!parsed.ok || !parsed.data.quote) {
+        setError(parsed.error || 'Qo‘lda tur-paket saqlanmadi');
+        return;
+      }
+      setActiveQuote(parsed.data.quote);
+      setShowManualModal(false);
+      setFeedback(
+        `Qo‘lda ${parsed.data.quote.offerKind === 'ticket' ? 'aviachipta' : 'tur-paket'} qo‘shildi: ${parsed.data.quote.hotelName} ($${parsed.data.quote.netPriceUsd} + $${parsed.data.quote.markupUsd} = $${parsed.data.quote.totalPriceUsd})`,
+      );
+      await onRefresh();
+    } finally {
+      setSavingManual(false);
+    }
+  };
+
   const pricingPreview = selectedOffer
     ? buildTourQuotePricing(selectedOffer.netPriceUsd, markupUsd, 12850)
     : null;
+  const manualPricingPreview = buildTourQuotePricing(mNetUsd, mMarkupUsd, 12850);
 
   const tourQuotes = data.tourQuotes || [];
 
@@ -403,7 +537,7 @@ export const TourSearchView: React.FC<Props> = ({
             Tur-qidiruv & O‘zbekiston Barcha Turoperatorlari Biletlari
           </h1>
           <p className="text-sm text-[#7C4D63] mt-1">
-            Istalgan davlat yoki shaharni yozing — Selfie Travel, Centrum Holidays, Easy Booking, Prestige, Asialuxe va yana 27 ta turoperatorning tur-paket va aviachiptalarini bitta ekranda ko‘ring.
+            Istalgan davlat yoki shaharni yozing — Selfie Travel, Centrum Holidays, Easy Booking, Prestige, Asialuxe va yana 27 ta turoperatorning tur-paket va aviachiptalarini bitta ekranda ko‘ring yoki qo‘lda kiriting.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -411,6 +545,14 @@ export const TourSearchView: React.FC<Props> = ({
             <Sparkles className="w-4 h-4 text-[#C94A7C]" />
             O‘zbekiston turoperatorlari: <span className="font-mono font-bold text-[#3D1528]">{totalOperatorsQueried} ta</span>
           </div>
+          <button
+            type="button"
+            onClick={handleOpenManualModal}
+            className="inline-flex items-center gap-1.5 bg-white hover:bg-[#FFF5F8] text-[#9D174D] border border-[#F472B6] px-3.5 py-2 rounded-xl text-xs font-semibold transition shadow-xs"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Qo‘lda tur / chipta qo‘shish
+          </button>
           <button
             type="button"
             disabled={sendingComparison || sortedOffers.length === 0}
@@ -1278,6 +1420,367 @@ export const TourSearchView: React.FC<Props> = ({
               </tbody>
             </table>
           </div>
+        </div>
+      )}
+      {/* Manual Tour / Ticket Entry Modal */}
+      {showManualModal && (
+        <div className="fixed inset-0 z-50 bg-rose-950/25 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <form
+            onSubmit={handleSaveManualQuote}
+            className="bg-white border border-[#FBCFE8] rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-[#3D1528]">Qo‘lda tur-paket yoki aviachipta qo‘shish</h3>
+                <p className="text-xs text-[#7C4D63]">
+                  Katalogdan tashqari maxsus mehmonxona, charter yoki aviachipta taklifini qo‘lda kiriting.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowManualModal(false)}
+                className="p-1.5 rounded-lg text-[#7C4D63] hover:text-[#3D1528] hover:bg-[#FFF5F8]"
+                aria-label="Yopish"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 p-1 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl">
+              <button
+                type="button"
+                onClick={() => {
+                  setMKind('package');
+                  if (mBoard === 'RO') setMBoard('AI');
+                }}
+                className={`py-2 text-xs font-semibold rounded-lg transition ${
+                  mKind === 'package' ? 'bg-[#C94A7C] text-white shadow-xs' : 'text-[#6E3550]'
+                }`}
+              >
+                Tur-paket (Mehmonxona + Reys)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMKind('ticket');
+                  setMBoard('RO');
+                }}
+                className={`py-2 text-xs font-semibold rounded-lg transition ${
+                  mKind === 'ticket' ? 'bg-[#C94A7C] text-white shadow-xs' : 'text-[#6E3550]'
+                }`}
+              >
+                Faqat Aviachipta / Charter
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Turoperator *</label>
+                <input
+                  type="text"
+                  list="uz-tour-operators"
+                  required
+                  value={mOperator}
+                  onChange={(e) => setMOperator(e.target.value)}
+                  placeholder="Selfie Travel"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Davlat *</label>
+                <input
+                  type="text"
+                  list="uz-tour-countries"
+                  required
+                  value={mCountry}
+                  onChange={(e) => setMCountry(e.target.value)}
+                  placeholder="Turkiya"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Kurort / Shahar</label>
+                <input
+                  type="text"
+                  value={mResort}
+                  onChange={(e) => setMResort(e.target.value)}
+                  placeholder="Kemer / Dubay / Jidda"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">
+                  {mKind === 'ticket' ? 'Yo‘nalish / Aviachipta nomi *' : 'Mehmonxona nomi *'}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={mHotelName}
+                  onChange={(e) => setMHotelName(e.target.value)}
+                  placeholder={mKind === 'ticket' ? 'Toshkent ↔ Istanbul (HY-271)' : 'Rixos Sungate 5★'}
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+              {mKind === 'package' ? (
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#6E3550] mb-1">Yulduz</label>
+                    <select
+                      value={mStars}
+                      onChange={(e) => setMStars(Number(e.target.value) as 3 | 4 | 5)}
+                      className="w-full px-2.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                    >
+                      <option value={5}>5★</option>
+                      <option value={4}>4★</option>
+                      <option value={3}>3★</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#6E3550] mb-1">Ovqat</label>
+                    <select
+                      value={mBoard}
+                      onChange={(e) => setMBoard(e.target.value as TourPackageOffer['board'])}
+                      className="w-full px-2.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                    >
+                      <option value="UAI">UAI</option>
+                      <option value="AI">AI</option>
+                      <option value="FB">FB</option>
+                      <option value="HB">HB</option>
+                      <option value="BB">BB</option>
+                      <option value="RO">RO</option>
+                    </select>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label className="block text-xs font-semibold text-[#6E3550] mb-1">Klass</label>
+                  <input
+                    type="text"
+                    value={mRoomType}
+                    onChange={(e) => setMRoomType(e.target.value)}
+                    placeholder="Ekonom / Biznes"
+                    className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Uchish shahri</label>
+                <input
+                  type="text"
+                  list="uz-departure-cities"
+                  value={mDepCity}
+                  onChange={(e) => setMDepCity(e.target.value)}
+                  className="w-full px-2.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Uchish sanasi</label>
+                <input
+                  type="date"
+                  value={mDepDate}
+                  onChange={(e) => setMDepDate(e.target.value)}
+                  className="w-full px-2.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Qaytish sanasi</label>
+                <input
+                  type="date"
+                  value={mRetDate}
+                  onChange={(e) => setMRetDate(e.target.value)}
+                  className="w-full px-2.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs text-[#3D1528]"
+                />
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#6E3550] mb-1">Kecha</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={60}
+                    value={mNights}
+                    onChange={(e) => setMNights(Number(e.target.value) || 0)}
+                    className="w-full px-1.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs font-mono text-[#3D1528]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#6E3550] mb-1">Katta</label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={15}
+                    value={mAdults}
+                    onChange={(e) => setMAdults(Number(e.target.value) || 1)}
+                    className="w-full px-1.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs font-mono text-[#3D1528]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-[#6E3550] mb-1">Bola</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={10}
+                    value={mChildren}
+                    onChange={(e) => setMChildren(Number(e.target.value) || 0)}
+                    className="w-full px-1.5 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs font-mono text-[#3D1528]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Aviakompaniya</label>
+                <input
+                  type="text"
+                  value={mAirline}
+                  onChange={(e) => setMAirline(e.target.value)}
+                  placeholder="Centrum Air / Uzbekistan Airways"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Reys raqami</label>
+                <input
+                  type="text"
+                  value={mFlightNum}
+                  onChange={(e) => setMFlightNum(e.target.value)}
+                  placeholder="HY-271"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs font-mono text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Bagaj</label>
+                <input
+                  type="text"
+                  value={mBaggage}
+                  onChange={(e) => setMBaggage(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-xs text-[#3D1528]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 bg-[#FFF5F8] p-3.5 rounded-xl border border-[#FBCFE8]">
+              <div>
+                <label className="block text-[11px] font-semibold text-[#6E3550] mb-1">Operator narxi ($)</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={mNetUsd}
+                  onChange={(e) => setMNetUsd(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#FBCFE8] rounded-lg text-sm font-mono font-bold text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#C94A7C] mb-1">Ustama ($)</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={mMarkupUsd}
+                  onChange={(e) => setMMarkupUsd(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full px-2.5 py-1.5 bg-white border border-[#F472B6] rounded-lg text-sm font-mono font-bold text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <div className="text-[11px] text-[#7C4D63]">Mijozga yakuniy narx</div>
+                <div className="text-lg font-bold font-mono text-emerald-700">${manualPricingPreview.totalPriceUsd}</div>
+                <div className="text-[10px] font-mono text-[#6E3550]">
+                  {formatMoney(manualPricingPreview.totalPriceUzs, 'UZS')}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Liddan tanlash</label>
+                <select
+                  value={targetLeadId}
+                  onChange={(e) => handleSelectLead(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                >
+                  <option value="">— Lid tanlanmagan —</option>
+                  {data.leads.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.fullName} ({l.source})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Yoki bazadagi mijoz</label>
+                <select
+                  value={targetCustomerId}
+                  onChange={(e) => handleSelectCustomer(e.target.value)}
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                >
+                  <option value="">— Mijoz tanlanmagan —</option>
+                  {data.customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.fullName} ({c.phone})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Mijoz ismi *</label>
+                <input
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Malika Karimova"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Telefon</label>
+                <input
+                  type="text"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  placeholder="+99890..."
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm font-mono text-[#3D1528]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#6E3550] mb-1">Telegram @username</label>
+                <input
+                  type="text"
+                  value={telegramUsername}
+                  onChange={(e) => setTelegramUsername(e.target.value)}
+                  placeholder="@username"
+                  className="w-full px-3 py-2 bg-[#FFF5F8] border border-[#FBCFE8] rounded-xl text-sm text-[#3D1528]"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowManualModal(false)}
+                className="px-4 py-2 border border-[#FBCFE8] text-[#6E3550] rounded-xl text-sm font-semibold"
+              >
+                Bekor qilish
+              </button>
+              <button
+                type="submit"
+                disabled={savingManual}
+                className="px-5 py-2 bg-[#C94A7C] hover:bg-[#B03968] text-white rounded-xl text-sm font-semibold flex items-center gap-1.5"
+              >
+                <Plus className="w-4 h-4" />
+                {savingManual ? 'Saqlanmoqda...' : 'Taklifni saqlash'}
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>

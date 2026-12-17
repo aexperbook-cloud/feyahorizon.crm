@@ -23,7 +23,10 @@ service cloud.firestore {
     }
 
     function isSuperAdminEmail() {
-      return isSignedIn() && request.auth.token.email == 'aexperbook@gmail.com';
+      return isSignedIn() && (
+        request.auth.token.email == 'aexperbook@gmail.com' ||
+        request.auth.token.crmRole == 'super_admin'
+      );
     }
 
     function hasStaffDoc() {
@@ -49,33 +52,53 @@ service cloud.firestore {
     function isTravelAuthorized() {
       return isAdmin() || (
         isActiveStaff() &&
-        (staffData().role == 'avia_cashier' || staffData().role == 'manager')
+        (staffData().role == 'avia_cashier' || staffData().role == 'manager' || staffData().role == 'rop')
       );
     }
 
     function isValidStaff(data) {
       return data.keys().hasAll(['uid', 'email', 'fullName', 'role', 'assignedModule', 'active', 'createdAt']) &&
-        data.keys().hasOnly(['uid', 'email', 'fullName', 'role', 'assignedModule', 'active', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'uid', 'ownerUid', 'username', 'email', 'fullName', 'role', 'assignedModule',
+          'specialty', 'workSchedule', 'baseSalary', 'commissionRatePercent', 'active', 'hasPassword',
+          'createdAt', 'updatedAt'
+        ]) &&
+        (!('id' in data) || isValidId(data.id)) &&
         data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        (!('ownerUid' in data) || (data.ownerUid is string && data.ownerUid.size() <= 128)) &&
+        (!('username' in data) || (data.username is string && data.username.size() <= 60)) &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
         data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
-        data.role in ['super_admin', 'admin', 'manager', 'operator', 'cosmetologist', 'avia_cashier', 'store_seller', 'accountant'] &&
+        data.role in ['super_admin', 'rop', 'admin', 'manager', 'operator', 'cosmetologist', 'avia_cashier', 'store_seller', 'accountant'] &&
         data.assignedModule in ['all', 'clinic', 'travel', 'store', 'finance', 'comms'] &&
+        (!('specialty' in data) || (data.specialty is string && data.specialty.size() <= 160)) &&
+        (!('workSchedule' in data) || (data.workSchedule is string && data.workSchedule.size() <= 120)) &&
+        (!('baseSalary' in data) || (data.baseSalary is number && data.baseSalary >= 0)) &&
+        (!('commissionRatePercent' in data) || (data.commissionRatePercent is number && data.commissionRatePercent >= 0 && data.commissionRatePercent <= 100)) &&
         data.active is bool &&
-        data.createdAt == request.time;
+        (!('hasPassword' in data) || data.hasPassword is bool) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     function isValidCustomer(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'fullName', 'phone', 'createdAt', 'updatedAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'fullName', 'phone', 'birthDate', 'source', 'notes', 'assignedStaffId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'fullName', 'phone', 'telegramUsername', 'birthDate', 'source',
+          'skinType', 'carePrescription', 'notes', 'assignedStaffId', 'bonusPoints', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
-        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
-        data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 20 &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 30 &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
         (!('birthDate' in data) || (data.birthDate is string && data.birthDate.size() <= 20)) &&
         (!('source' in data) || (data.source is string && data.source.size() <= 60)) &&
+        (!('skinType' in data) || (data.skinType is string && data.skinType.size() <= 160)) &&
+        (!('carePrescription' in data) || (data.carePrescription is string && data.carePrescription.size() <= 1000)) &&
         (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
         (!('assignedStaffId' in data) || (data.assignedStaffId is string && data.assignedStaffId.size() <= 128)) &&
+        (!('bonusPoints' in data) || (data.bonusPoints is number && data.bonusPoints >= 0)) &&
         data.createdAt is timestamp &&
         data.updatedAt == request.time;
     }
@@ -92,19 +115,24 @@ service cloud.firestore {
 
     function isValidClinicService(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'name', 'price', 'durationMinutes', 'active']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'name', 'description', 'price', 'durationMinutes', 'active']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'description', 'price', 'durationMinutes', 'active', 'updatedAt']) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
         (!('description' in data) || (data.description is string && data.description.size() <= 600)) &&
         data.price is number && data.price >= 0 &&
         data.durationMinutes is number && data.durationMinutes >= 5 && data.durationMinutes <= 600 &&
-        data.active is bool;
+        data.active is bool &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     function isValidAppointment(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'cosmetologistId', 'serviceId', 'date', 'time', 'status', 'totalAmount', 'paidAmount', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'cosmetologistId', 'serviceId', 'date', 'time', 'status', 'totalAmount', 'paidAmount', 'paymentMethod', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'customerId', 'cosmetologistId', 'serviceId', 'date', 'time', 'durationMinutes',
+          'status', 'totalAmount', 'paidAmount', 'paymentMethod', 'dueDate', 'nextVisitDate', 'nextVisitNote',
+          'linkedSaleId', 'payments', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         isValidId(data.customerId) &&
@@ -112,87 +140,423 @@ service cloud.firestore {
         isValidId(data.serviceId) &&
         data.date is string && data.date.size() <= 16 &&
         data.time is string && data.time.size() <= 10 &&
+        (!('durationMinutes' in data) || (data.durationMinutes is number && data.durationMinutes >= 5 && data.durationMinutes <= 600)) &&
         data.status in ['scheduled', 'confirmed', 'arrived', 'completed', 'cancelled'] &&
         data.totalAmount is number && data.totalAmount >= 0 &&
         data.paidAmount is number && data.paidAmount >= 0 &&
         (!('paymentMethod' in data) || data.paymentMethod in ['cash', 'card', 'transfer', 'unpaid']) &&
-        data.createdAt is timestamp;
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 20)) &&
+        (!('nextVisitDate' in data) || (data.nextVisitDate is string && data.nextVisitDate.size() <= 20)) &&
+        (!('nextVisitNote' in data) || (data.nextVisitNote is string && data.nextVisitNote.size() <= 300)) &&
+        (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
+        (!('payments' in data) || (data.payments is list && data.payments.size() <= 100)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 600)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     function isValidTicket(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'origin', 'destination', 'departureDate', 'salePrice', 'supplierCost', 'commission', 'status', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'origin', 'destination', 'departureDate', 'returnDate', 'airline', 'flightNumber', 'ticketNumber', 'salePrice', 'supplierCost', 'commission', 'netProfit', 'cashierId', 'status', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'customerId', 'origin', 'destination', 'departureDate', 'returnDate',
+          'airline', 'flightNumber', 'ticketNumber', 'salePrice', 'supplierCost', 'commission',
+          'netProfit', 'cashierId', 'status', 'pnrCode', 'gdsSource', 'externalId', 'sourcePortal',
+          'notes', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         isValidId(data.customerId) &&
-        data.origin is string && data.origin.size() >= 2 && data.origin.size() <= 60 &&
-        data.destination is string && data.destination.size() >= 2 && data.destination.size() <= 60 &&
+        data.origin is string && data.origin.size() >= 1 && data.origin.size() <= 80 &&
+        data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 80 &&
         data.departureDate is string && data.departureDate.size() <= 20 &&
         (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 20)) &&
         (!('airline' in data) || (data.airline is string && data.airline.size() <= 80)) &&
-        (!('flightNumber' in data) || (data.flightNumber is string && data.flightNumber.size() <= 30)) &&
-        (!('ticketNumber' in data) || (data.ticketNumber is string && data.ticketNumber.size() <= 60)) &&
+        (!('flightNumber' in data) || (data.flightNumber is string && data.flightNumber.size() <= 40)) &&
+        (!('ticketNumber' in data) || (data.ticketNumber is string && data.ticketNumber.size() <= 80)) &&
         data.salePrice is number && data.salePrice >= 0 &&
         data.supplierCost is number && data.supplierCost >= 0 &&
         data.commission is number &&
         (!('netProfit' in data) || data.netProfit is number) &&
         (!('cashierId' in data) || (data.cashierId is string && data.cashierId.size() <= 128)) &&
         data.status in ['new_inquiry', 'booked', 'confirmed', 'issued', 'cancelled', 'refunded'] &&
-        data.createdAt is timestamp;
+        (!('pnrCode' in data) || (data.pnrCode is string && data.pnrCode.size() <= 40)) &&
+        (!('gdsSource' in data) || (data.gdsSource is string && data.gdsSource.size() <= 60)) &&
+        (!('externalId' in data) || (data.externalId is string && data.externalId.size() <= 128)) &&
+        (!('sourcePortal' in data) || data.sourcePortal in ['primary', 'secondary']) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 600)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidCategory(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'description', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 400)) &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     function isValidProduct(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'name', 'categoryId', 'sku', 'purchasePrice', 'salePrice', 'stockQty', 'active', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'name', 'categoryId', 'brand', 'sku', 'purchasePrice', 'salePrice', 'discountPercent', 'stockQty', 'lowStockThreshold', 'active', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'imageUrl', 'categoryId', 'brand', 'description', 'sku',
+          'arrivalDate', 'purchasePrice', 'salePrice', 'discountPercent', 'stockQty', 'lowStockThreshold',
+          'active', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         data.name is string && data.name.size() >= 2 && data.name.size() <= 140 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 400)) &&
         isValidId(data.categoryId) &&
         (!('brand' in data) || (data.brand is string && data.brand.size() <= 80)) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 600)) &&
         data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 60 &&
+        (!('arrivalDate' in data) || (data.arrivalDate is string && data.arrivalDate.size() <= 20)) &&
         data.purchasePrice is number && data.purchasePrice >= 0 &&
         data.salePrice is number && data.salePrice >= 0 &&
         (!('discountPercent' in data) || (data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100)) &&
         data.stockQty is number && data.stockQty >= 0 &&
         (!('lowStockThreshold' in data) || (data.lowStockThreshold is number && data.lowStockThreshold >= 0)) &&
         data.active is bool &&
-        data.createdAt is timestamp;
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidStockMovement(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'productId', 'type', 'quantity', 'note', 'actorName', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'productId', 'type', 'quantity', 'note', 'actorName', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        isValidId(data.productId) &&
+        data.type in ['in', 'out', 'sale', 'adjustment'] &&
+        data.quantity is number &&
+        data.note is string && data.note.size() <= 300 &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 120 &&
+        data.createdAt == request.time;
     }
 
     function isValidSale(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'customerId', 'subtotal', 'totalAmount', 'paymentMethod', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'customerId', 'sellerId', 'subtotal', 'discountAmount', 'totalAmount', 'paymentMethod', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'customerId', 'sellerId', 'items', 'subtotal', 'discountAmount',
+          'bonusRedeemed', 'bonusEarned', 'totalAmount', 'paidAmount', 'dueDate', 'notes',
+          'paymentMethod', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         isValidId(data.customerId) &&
         (!('sellerId' in data) || (data.sellerId is string && data.sellerId.size() <= 128)) &&
+        (!('items' in data) || (data.items is list && data.items.size() <= 100)) &&
         data.subtotal is number && data.subtotal >= 0 &&
         (!('discountAmount' in data) || (data.discountAmount is number && data.discountAmount >= 0)) &&
+        (!('bonusRedeemed' in data) || (data.bonusRedeemed is number && data.bonusRedeemed >= 0)) &&
+        (!('bonusEarned' in data) || (data.bonusEarned is number && data.bonusEarned >= 0)) &&
         data.totalAmount is number && data.totalAmount >= 0 &&
+        (!('paidAmount' in data) || (data.paidAmount is number && data.paidAmount >= 0)) &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 20)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 600)) &&
         data.paymentMethod in ['cash', 'card', 'transfer'] &&
-        data.createdAt is timestamp;
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
     function isValidExpense(data) {
       return data.keys().hasAll(['id', 'ownerUid', 'module', 'title', 'amount', 'date', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'ownerUid', 'module', 'title', 'amount', 'date', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'module', 'title', 'amount', 'date', 'externalId',
+          'sourceUrl', 'sourcePortal', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
         isValidId(data.id) &&
         data.ownerUid is string && data.ownerUid.size() <= 128 &&
         data.module in ['clinic', 'travel', 'store', 'general'] &&
-        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
         data.amount is number && data.amount >= 0 &&
         data.date is string && data.date.size() <= 20 &&
-        data.createdAt is timestamp;
+        (!('externalId' in data) || (data.externalId is string && data.externalId.size() <= 128)) &&
+        (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 300)) &&
+        (!('sourcePortal' in data) || data.sourcePortal in ['primary', 'secondary']) &&
+        (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 120)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidCommunication(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'channel', 'externalContact', 'status', 'messages', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'channel', 'externalContact', 'externalCallId', 'customerId',
+          'assignedStaffId', 'status', 'direction', 'durationSeconds', 'callOutcome',
+          'callbackDue', 'messages', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.channel in ['instagram', 'telegram', 'phone', 'website'] &&
+        data.externalContact is string && data.externalContact.size() >= 1 && data.externalContact.size() <= 160 &&
+        (!('externalCallId' in data) || (data.externalCallId is string && data.externalCallId.size() <= 128)) &&
+        (!('customerId' in data) || (data.customerId is string && data.customerId.size() <= 128)) &&
+        (!('assignedStaffId' in data) || (data.assignedStaffId is string && data.assignedStaffId.size() <= 128)) &&
+        data.status in ['open', 'pending', 'closed'] &&
+        (!('direction' in data) || data.direction in ['inbound', 'outbound']) &&
+        (!('durationSeconds' in data) || (data.durationSeconds is number && data.durationSeconds >= 0)) &&
+        (!('callOutcome' in data) || (data.callOutcome is string && data.callOutcome.size() <= 160)) &&
+        (!('callbackDue' in data) || (data.callbackDue is string && data.callbackDue.size() <= 30)) &&
+        data.messages is list && data.messages.size() <= 200 &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidVoiceRecording(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'customerName', 'staffId', 'staffName', 'businessModule', 'channel', 'speakerType', 'durationSeconds', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'customerId', 'customerName', 'customerPhone', 'staffId', 'staffName',
+          'staffRole', 'businessModule', 'channel', 'speakerType', 'audioUrl', 'durationSeconds',
+          'callOutcome', 'clientText', 'staffText', 'aiAnalysis', 'threadId', 'externalCallId',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        (!('customerId' in data) || (data.customerId is string && data.customerId.size() <= 128)) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 30)) &&
+        data.staffId is string && data.staffId.size() <= 128 &&
+        data.staffName is string && data.staffName.size() >= 1 && data.staffName.size() <= 120 &&
+        (!('staffRole' in data) || (data.staffRole is string && data.staffRole.size() <= 40)) &&
+        data.businessModule in ['all', 'clinic', 'travel', 'store', 'finance', 'comms'] &&
+        data.channel is string && data.channel.size() <= 40 &&
+        data.speakerType in ['both', 'client', 'staff'] &&
+        (!('audioUrl' in data) || (data.audioUrl is string && data.audioUrl.size() <= 500)) &&
+        data.durationSeconds is number && data.durationSeconds >= 0 &&
+        (!('callOutcome' in data) || (data.callOutcome is string && data.callOutcome.size() <= 160)) &&
+        (!('clientText' in data) || (data.clientText is string && data.clientText.size() <= 2000)) &&
+        (!('staffText' in data) || (data.staffText is string && data.staffText.size() <= 2000)) &&
+        (!('aiAnalysis' in data) || data.aiAnalysis is map) &&
+        (!('threadId' in data) || (data.threadId is string && data.threadId.size() <= 128)) &&
+        (!('externalCallId' in data) || (data.externalCallId is string && data.externalCallId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidTask(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'title', 'module', 'assignedStaffId', 'priority', 'status', 'dueDate', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'title', 'description', 'module', 'customerId', 'assignedStaffId',
+          'priority', 'status', 'dueDate', 'sourceAlertKey', 'createdBy', 'createdAt', 'completedAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+        data.module in ['all', 'clinic', 'travel', 'store', 'finance', 'comms'] &&
+        (!('customerId' in data) || (data.customerId is string && data.customerId.size() <= 128)) &&
+        data.assignedStaffId is string && data.assignedStaffId.size() <= 128 &&
+        data.priority in ['high', 'medium', 'low'] &&
+        data.status in ['todo', 'in_progress', 'done'] &&
+        data.dueDate is string && data.dueDate.size() <= 20 &&
+        (!('sourceAlertKey' in data) || (data.sourceAlertKey is string && data.sourceAlertKey.size() <= 120)) &&
+        data.createdBy is string && data.createdBy.size() <= 120 &&
+        data.createdAt is timestamp &&
+        (!('completedAt' in data) || (data.completedAt is string && data.completedAt.size() <= 40)) &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'fullName', 'phone', 'source', 'module', 'stage', 'expectedValue', 'assignedStaffId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'fullName', 'phone', 'telegramUsername', 'source', 'module', 'stage',
+          'expectedValue', 'assignedStaffId', 'interestedItem', 'notes', 'convertedCustomerId',
+          'tourQuoteIds', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 30 &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
+        data.source is string && data.source.size() <= 80 &&
+        data.module in ['clinic', 'travel', 'store'] &&
+        data.stage in ['new', 'contacted', 'proposal', 'won', 'lost'] &&
+        data.expectedValue is number && data.expectedValue >= 0 &&
+        data.assignedStaffId is string && data.assignedStaffId.size() <= 128 &&
+        (!('interestedItem' in data) || (data.interestedItem is string && data.interestedItem.size() <= 240)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!('convertedCustomerId' in data) || (data.convertedCustomerId is string && data.convertedCustomerId.size() <= 128)) &&
+        (!('tourQuoteIds' in data) || (data.tourQuoteIds is list && data.tourQuoteIds.size() <= 50)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidTourQuote(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'offerId', 'customerName', 'operatorName', 'country', 'hotelName', 'netPriceUsd', 'markupUsd', 'totalPriceUsd', 'totalPriceUzs', 'sentViaTelegram', 'createdBy', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'offerId', 'offerKind', 'leadId', 'customerId', 'customerName', 'customerPhone',
+          'telegramUsername', 'operatorName', 'country', 'resort', 'hotelName', 'stars', 'board', 'roomType',
+          'departureCity', 'departureDate', 'returnDate', 'nights', 'adults', 'children', 'airline',
+          'flightNumber', 'flightSummary', 'baggage', 'visaSummary', 'netPriceUsd', 'markupUsd',
+          'totalPriceUsd', 'totalPriceUzs', 'imageUrl', 'descriptionUz', 'includedList', 'youtubeUrl',
+          'googleImagesUrl', 'sentViaTelegram', 'sentAt', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.offerId is string && data.offerId.size() <= 128 &&
+        (!('offerKind' in data) || data.offerKind in ['package', 'ticket']) &&
+        (!('leadId' in data) || (data.leadId is string && data.leadId.size() <= 128)) &&
+        (!('customerId' in data) || (data.customerId is string && data.customerId.size() <= 128)) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() <= 30)) &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
+        data.operatorName is string && data.operatorName.size() <= 80 &&
+        data.country is string && data.country.size() <= 80 &&
+        (!('resort' in data) || (data.resort is string && data.resort.size() <= 100)) &&
+        data.hotelName is string && data.hotelName.size() >= 1 && data.hotelName.size() <= 160 &&
+        (!('stars' in data) || (data.stars is number && data.stars >= 1 && data.stars <= 5)) &&
+        (!('board' in data) || (data.board is string && data.board.size() <= 20)) &&
+        (!('roomType' in data) || (data.roomType is string && data.roomType.size() <= 100)) &&
+        (!('departureCity' in data) || (data.departureCity is string && data.departureCity.size() <= 80)) &&
+        (!('departureDate' in data) || (data.departureDate is string && data.departureDate.size() <= 20)) &&
+        (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 20)) &&
+        (!('nights' in data) || (data.nights is number && data.nights >= 0 && data.nights <= 90)) &&
+        (!('adults' in data) || (data.adults is number && data.adults >= 1 && data.adults <= 20)) &&
+        (!('children' in data) || (data.children is number && data.children >= 0 && data.children <= 20)) &&
+        (!('airline' in data) || (data.airline is string && data.airline.size() <= 80)) &&
+        (!('flightNumber' in data) || (data.flightNumber is string && data.flightNumber.size() <= 40)) &&
+        (!('flightSummary' in data) || (data.flightSummary is string && data.flightSummary.size() <= 200)) &&
+        (!('baggage' in data) || (data.baggage is string && data.baggage.size() <= 100)) &&
+        (!('visaSummary' in data) || (data.visaSummary is string && data.visaSummary.size() <= 200)) &&
+        data.netPriceUsd is number && data.netPriceUsd >= 0 &&
+        data.markupUsd is number && data.markupUsd >= 0 &&
+        data.totalPriceUsd is number && data.totalPriceUsd >= 0 &&
+        data.totalPriceUzs is number && data.totalPriceUzs >= 0 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 400)) &&
+        (!('descriptionUz' in data) || (data.descriptionUz is string && data.descriptionUz.size() <= 1500)) &&
+        (!('includedList' in data) || (data.includedList is list && data.includedList.size() <= 30)) &&
+        (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 400)) &&
+        (!('googleImagesUrl' in data) || (data.googleImagesUrl is string && data.googleImagesUrl.size() <= 400)) &&
+        data.sentViaTelegram is bool &&
+        (!('sentAt' in data) || (data.sentAt is string && data.sentAt.size() <= 40)) &&
+        data.createdBy is string && data.createdBy.size() <= 120 &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidWebsiteOrder(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'type', 'customerName', 'phone', 'productOrService', 'amount', 'status', 'sourceUrl', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'externalOrderId', 'type', 'customerName', 'phone', 'telegramUsername',
+          'productOrService', 'amount', 'paidAmount', 'debtAmount', 'dueDate', 'visitDate',
+          'paymentMethod', 'payments', 'status', 'sourceUrl', 'notes', 'customerId',
+          'linkedSaleId', 'linkedLeadId', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        (!('externalOrderId' in data) || (data.externalOrderId is string && data.externalOrderId.size() <= 128)) &&
+        data.type in ['inquiry', 'sale'] &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 1 && data.phone.size() <= 30 &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
+        data.productOrService is string && data.productOrService.size() <= 240 &&
+        data.amount is number && data.amount >= 0 &&
+        (!('paidAmount' in data) || (data.paidAmount is number && data.paidAmount >= 0)) &&
+        (!('debtAmount' in data) || (data.debtAmount is number && data.debtAmount >= 0)) &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 20)) &&
+        (!('visitDate' in data) || (data.visitDate is string && data.visitDate.size() <= 20)) &&
+        (!('paymentMethod' in data) || data.paymentMethod in ['cash', 'card', 'transfer', 'online', 'nasiya']) &&
+        (!('payments' in data) || (data.payments is list && data.payments.size() <= 100)) &&
+        data.status in ['new', 'processing', 'completed', 'cancelled'] &&
+        data.sourceUrl is string && data.sourceUrl.size() <= 300 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 800)) &&
+        (!('customerId' in data) || (data.customerId is string && data.customerId.size() <= 128)) &&
+        (!('linkedSaleId' in data) || (data.linkedSaleId is string && data.linkedSaleId.size() <= 128)) &&
+        (!('linkedLeadId' in data) || (data.linkedLeadId is string && data.linkedLeadId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidReminder(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'sourceKey', 'customerId', 'customerName', 'phone', 'channel', 'triggerType', 'dueDate', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'sourceKey', 'customerId', 'customerName', 'phone', 'telegramUsername',
+          'channel', 'triggerType', 'dueDate', 'message', 'status', 'createdAt', 'sentAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.sourceKey is string && data.sourceKey.size() <= 160 &&
+        data.customerId is string && data.customerId.size() <= 128 &&
+        data.customerName is string && data.customerName.size() <= 120 &&
+        data.phone is string && data.phone.size() <= 30 &&
+        (!('telegramUsername' in data) || (data.telegramUsername is string && data.telegramUsername.size() <= 80)) &&
+        data.channel in ['SMS', 'Telegram'] &&
+        data.triggerType in ['appointment_1d', 'debt_3d', 'debt_due', 'debt_overdue_daily', 'clinic_revisit_3d', 'post_care_3d'] &&
+        data.dueDate is string && data.dueDate.size() <= 20 &&
+        data.message is string && data.message.size() <= 1000 &&
+        data.status in ['pending', 'sent'] &&
+        data.createdAt is timestamp &&
+        (!('sentAt' in data) || (data.sentAt is string && data.sentAt.size() <= 40)) &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidShiftClosing(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'date', 'expectedCash', 'actualCash', 'variance', 'cardTotal', 'transferTotal', 'expensesCash', 'closedBy', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'date', 'expectedCash', 'actualCash', 'variance', 'cardTotal',
+          'transferTotal', 'expensesCash', 'note', 'closedBy', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.date is string && data.date.size() <= 20 &&
+        data.expectedCash is number &&
+        data.actualCash is number &&
+        data.variance is number &&
+        data.cardTotal is number &&
+        data.transferTotal is number &&
+        data.expensesCash is number &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 400)) &&
+        data.closedBy is string && data.closedBy.size() <= 120 &&
+        data.createdAt == request.time;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'type', 'title', 'message', 'module', 'read', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'type', 'title', 'message', 'module', 'read', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.type is string && data.type.size() <= 50 &&
+        data.title is string && data.title.size() <= 160 &&
+        data.message is string && data.message.size() <= 500 &&
+        data.module in ['all', 'clinic', 'travel', 'store', 'finance', 'comms'] &&
+        data.read is bool &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'companyName', 'currency', 'inventoryTrackingEnabled', 'lowStockDefaultThreshold', 'clinicOpenHour', 'clinicCloseHour', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'companyName', 'currency', 'inventoryTrackingEnabled', 'lowStockDefaultThreshold',
+          'clinicOpenHour', 'clinicCloseHour', 'loyaltyCashbackPercent', 'autoRecordCalls', 'channels', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.ownerUid is string && data.ownerUid.size() <= 128 &&
+        data.companyName is string && data.companyName.size() <= 120 &&
+        data.currency in ['UZS', 'USD'] &&
+        data.inventoryTrackingEnabled is bool &&
+        data.lowStockDefaultThreshold is number && data.lowStockDefaultThreshold >= 0 &&
+        data.clinicOpenHour is string && data.clinicOpenHour.size() <= 16 &&
+        data.clinicCloseHour is string && data.clinicCloseHour.size() <= 16 &&
+        (!('loyaltyCashbackPercent' in data) || (data.loyaltyCashbackPercent is number && data.loyaltyCashbackPercent >= 0 && data.loyaltyCashbackPercent <= 100)) &&
+        (!('autoRecordCalls' in data) || data.autoRecordCalls is bool) &&
+        (!('channels' in data) || data.channels is map) &&
+        data.updatedAt == request.time;
     }
 
     function isValidAuditLog(data) {
       return data.keys().hasAll(['id', 'actorUid', 'actorName', 'action', 'entity', 'summary', 'createdAt']) &&
-        data.keys().hasOnly(['id', 'actorUid', 'actorName', 'action', 'entity', 'summary', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'actorUid', 'actorName', 'action', 'entity', 'entityId', 'actorRole', 'summary', 'createdAt']) &&
         isValidId(data.id) &&
         data.actorUid == request.auth.uid &&
         data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 120 &&
         data.action is string && data.action.size() >= 1 && data.action.size() <= 80 &&
         data.entity is string && data.entity.size() >= 1 && data.entity.size() <= 80 &&
+        (!('entityId' in data) || (data.entityId is string && data.entityId.size() <= 128)) &&
+        (!('actorRole' in data) || (data.actorRole is string && data.actorRole.size() <= 40)) &&
         data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 300 &&
         data.createdAt == request.time;
     }
@@ -202,14 +566,18 @@ service cloud.firestore {
     }
 
     match /staff/{staffId} {
-      allow get: if isSignedIn() && isValidId(staffId) && (staffId == request.auth.uid || isAdmin());
-      allow list: if isAdmin();
+      allow get: if isSignedIn() && isValidId(staffId) && (staffId == request.auth.uid || isAdmin() || isActiveStaff());
+      allow list: if isSignedIn() && (isAdmin() || (isActiveStaff() && resource.data.uid is string));
       allow create: if isSignedIn() && isValidId(staffId) && isValidStaff(incoming()) && (
         isAdmin() || (staffId == request.auth.uid && incoming().uid == request.auth.uid && incoming().role == 'operator')
       );
       allow update: if isSignedIn() && isValidId(staffId) && isAdmin() && isValidStaff(incoming()) &&
         incoming().uid == existing().uid &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'role', 'assignedModule', 'active']);
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'username', 'email', 'role', 'assignedModule', 'specialty',
+          'workSchedule', 'baseSalary', 'commissionRatePercent', 'active', 'hasPassword', 'updatedAt'
+        ]);
       allow delete: if isAdmin() && isValidId(staffId);
     }
 
@@ -217,11 +585,14 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(customerId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(customerId) && isValidCustomer(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time;
+        incoming().ownerUid == request.auth.uid;
       allow update: if isSignedIn() && isValidId(customerId) && isValidCustomer(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
         incoming().createdAt == existing().createdAt &&
-        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'birthDate', 'source', 'notes', 'assignedStaffId', 'updatedAt'])));
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'phone', 'telegramUsername', 'birthDate', 'source', 'skinType',
+          'carePrescription', 'notes', 'assignedStaffId', 'bonusPoints', 'updatedAt'
+        ])));
       allow delete: if isAdmin() && isValidId(customerId);
 
       match /private_passport/{docId} {
@@ -246,7 +617,7 @@ service cloud.firestore {
         incoming().ownerUid == request.auth.uid && isAdmin();
       allow update: if isSignedIn() && isValidId(serviceId) && isAdmin() && isValidClinicService(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'price', 'durationMinutes', 'active']);
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'price', 'durationMinutes', 'active', 'updatedAt']);
       allow delete: if isAdmin() && isValidId(serviceId);
     }
 
@@ -254,7 +625,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(appointmentId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(appointmentId) && isValidAppointment(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        incoming().ownerUid == request.auth.uid &&
         exists(/databases/$(database)/documents/customers/$(incoming().customerId));
       allow update: if isSignedIn() && isValidId(appointmentId) && isValidAppointment(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
@@ -262,7 +633,10 @@ service cloud.firestore {
         (isAdmin() || (
           isActiveStaff() &&
           existing().status != 'cancelled' &&
-          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paidAmount', 'paymentMethod', 'date', 'time'])
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'paidAmount', 'paymentMethod', 'dueDate', 'nextVisitDate',
+            'nextVisitNote', 'linkedSaleId', 'payments', 'notes', 'date', 'time', 'updatedAt'
+          ])
         ));
       allow delete: if isAdmin() && isValidId(appointmentId);
     }
@@ -271,7 +645,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(ticketId) && (isTravelAuthorized() || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && (isTravelAuthorized() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(ticketId) && isValidTicket(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        incoming().ownerUid == request.auth.uid &&
         exists(/databases/$(database)/documents/customers/$(incoming().customerId));
       allow update: if isSignedIn() && isValidId(ticketId) && isValidTicket(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
@@ -279,44 +653,192 @@ service cloud.firestore {
         (isAdmin() || (
           isTravelAuthorized() &&
           existing().status != 'refunded' &&
-          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'ticketNumber', 'flightNumber', 'airline', 'returnDate'])
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'ticketNumber', 'flightNumber', 'airline', 'returnDate', 'pnrCode', 'notes', 'updatedAt'
+          ])
         ));
       allow delete: if isAdmin() && isValidId(ticketId);
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isSignedIn() && isValidId(categoryId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(categoryId) && isValidCategory(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isAdmin();
+      allow update: if isSignedIn() && isValidId(categoryId) && isAdmin() && isValidCategory(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(categoryId);
     }
 
     match /products/{productId} {
       allow get: if isSignedIn() && isValidId(productId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(productId) && isValidProduct(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time && isAdmin();
+        incoming().ownerUid == request.auth.uid && isAdmin();
       allow update: if isSignedIn() && isValidId(productId) && isValidProduct(incoming()) &&
         incoming().ownerUid == existing().ownerUid &&
         incoming().createdAt == existing().createdAt &&
-        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['stockQty'])));
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['stockQty', 'updatedAt'])));
       allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /stock_movements/{movementId} {
+      allow get: if isSignedIn() && isValidId(movementId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(movementId) && isValidStockMovement(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(movementId);
     }
 
     match /sales/{saleId} {
       allow get: if isSignedIn() && isValidId(saleId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
       allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(saleId) && isValidSale(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time &&
+        incoming().ownerUid == request.auth.uid &&
         exists(/databases/$(database)/documents/customers/$(incoming().customerId));
-      allow update: if isAdmin() && isValidId(saleId) && isValidSale(incoming()) &&
+      allow update: if isSignedIn() && isValidId(saleId) && isAdmin() && isValidSale(incoming()) &&
         incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['paymentMethod']);
+        incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'dueDate', 'notes', 'paymentMethod', 'updatedAt']);
       allow delete: if isAdmin() && isValidId(saleId);
     }
 
     match /expenses/{expenseId} {
-      allow get: if isSignedIn() && isValidId(expenseId) && (isAdmin() || existing().ownerUid == request.auth.uid);
-      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow get: if isSignedIn() && isValidId(expenseId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
       allow create: if isSignedIn() && isValidId(expenseId) && isValidExpense(incoming()) &&
-        incoming().ownerUid == request.auth.uid && incoming().createdAt == request.time && isActiveStaff();
-      allow update: if isAdmin() && isValidId(expenseId) && isValidExpense(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(expenseId) && isAdmin() && isValidExpense(incoming()) &&
         incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'amount', 'date', 'module']);
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'amount', 'date', 'module', 'updatedAt']);
       allow delete: if isAdmin() && isValidId(expenseId);
+    }
+
+    match /communications/{threadId} {
+      allow get: if isSignedIn() && isValidId(threadId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(threadId) && isValidCommunication(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(threadId) && isValidCommunication(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'customerId', 'assignedStaffId', 'status', 'callbackDue', 'messages', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(threadId);
+    }
+
+    match /voice_recordings/{recordingId} {
+      allow get: if isSignedIn() && isValidId(recordingId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(recordingId) && isValidVoiceRecording(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(recordingId) && isValidVoiceRecording(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'callOutcome', 'clientText', 'staffText', 'aiAnalysis', 'customerId', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(recordingId);
+    }
+
+    match /tasks/{taskId} {
+      allow get: if isSignedIn() && isValidId(taskId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(taskId) && isValidTask(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(taskId) && isValidTask(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'priority', 'status', 'dueDate', 'assignedStaffId', 'completedAt', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(taskId);
+    }
+
+    match /leads/{leadId} {
+      allow get: if isSignedIn() && isValidId(leadId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(leadId) && isValidLead(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(leadId) && isValidLead(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'phone', 'telegramUsername', 'stage', 'expectedValue', 'assignedStaffId',
+          'interestedItem', 'notes', 'convertedCustomerId', 'tourQuoteIds', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(leadId);
+    }
+
+    match /tour_quotes/{quoteId} {
+      allow get: if isSignedIn() && isValidId(quoteId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(quoteId) && isValidTourQuote(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(quoteId) && isValidTourQuote(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'sentViaTelegram', 'sentAt', 'leadId', 'customerId', 'markupUsd', 'totalPriceUsd', 'totalPriceUzs', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(quoteId);
+    }
+
+    match /website_orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(orderId) && isValidWebsiteOrder(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(orderId) && isValidWebsiteOrder(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly([
+          'type', 'amount', 'paidAmount', 'debtAmount', 'dueDate', 'visitDate', 'telegramUsername',
+          'payments', 'status', 'linkedSaleId', 'customerId', 'notes', 'updatedAt'
+        ])));
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /reminders/{reminderId} {
+      allow get: if isSignedIn() && isValidId(reminderId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(reminderId) && isValidReminder(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(reminderId) && isValidReminder(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'sentAt', 'updatedAt'])));
+      allow delete: if isAdmin() && isValidId(reminderId);
+    }
+
+    match /shift_closings/{closingId} {
+      allow get: if isSignedIn() && isValidId(closingId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(closingId) && isValidShiftClosing(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(closingId);
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn() && isValidId(notificationId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isActiveStaff() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(notificationId) && isValidNotification(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isActiveStaff();
+      allow update: if isSignedIn() && isValidId(notificationId) && isValidNotification(incoming()) &&
+        incoming().ownerUid == existing().ownerUid && incoming().createdAt == existing().createdAt &&
+        (isAdmin() || (isActiveStaff() && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'updatedAt'])));
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    match /settings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId) && (isActiveStaff() || existing().ownerUid == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || (isActiveStaff() && resource.data.ownerUid is string));
+      allow create: if isSignedIn() && isValidId(settingId) && isValidSettings(incoming()) &&
+        incoming().ownerUid == request.auth.uid && isAdmin();
+      allow update: if isSignedIn() && isValidId(settingId) && isAdmin() && isValidSettings(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'currency', 'inventoryTrackingEnabled', 'lowStockDefaultThreshold',
+          'clinicOpenHour', 'clinicCloseHour', 'loyaltyCashbackPercent', 'autoRecordCalls',
+          'channels', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(settingId);
     }
 
     match /audit_logs/{logId} {

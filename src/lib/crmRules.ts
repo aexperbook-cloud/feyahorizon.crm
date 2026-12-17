@@ -1087,9 +1087,16 @@ export function buildTelephonyCallRecords(
 }
 
 export function normalizeHandle(raw: string): string {
-  let cleaned = raw.trim();
-  if (!cleaned) return '';
-  cleaned = cleaned
+  const original = raw.trim();
+  if (!original) return '';
+
+  // Preserve Telegram private group/channel invite links (e.g. https://t.me/+YH9pYqM3O0lmOTEy)
+  const inviteMatch = original.match(/(?:https?:\/\/(?:www\.)?(?:t\.me|telegram\.me)\/)?(\+[a-zA-Z0-9_-]{8,})/i);
+  if (inviteMatch && !/^\+\d{7,}$/.test(inviteMatch[1])) {
+    return `https://t.me/${inviteMatch[1]}`;
+  }
+
+  const cleaned = original
     .replace(/^https?:\/\/(www\.)?(t\.me|telegram\.me|instagram\.com|instagr\.am)\//i, '')
     .replace(/\/.*$/, '')
     .replace(/\?.*$/, '')
@@ -1306,12 +1313,27 @@ export function ingestWebsiteOrderPayload(
           productOrService.toLowerCase().includes(p.name.toLowerCase()) ||
           (p.sku && productOrService.toLowerCase().includes(p.sku.toLowerCase()))),
     );
+    if (!customerId) {
+      customerId = context.generateId('cust');
+      newCustomer = {
+        id: customerId,
+        fullName: customerName,
+        phone,
+        telegramUsername: telegramUsername || undefined,
+        source: 'Web-sayt',
+        notes: `${sourceUrl} orqali kelgan (${productOrService})`,
+        assignedStaffId: defaultStaff?.id,
+        bonusPoints: 0,
+        createdAt: context.nowIso,
+        updatedAt: context.nowIso,
+      };
+    }
     const saleMethod: StoreSale['paymentMethod'] =
       paymentMethod === 'cash' ? 'cash' : paymentMethod === 'transfer' ? 'transfer' : 'card';
     const earnedBonus = computeBonusCashback(paidAmount, context.cashbackPercent ?? 2);
     newSale = {
       id: context.generateId('sale'),
-      customerId: customerId || 'cust_1',
+      customerId,
       sellerId: defaultStaff?.id || 'st_super',
       items: [
         {
@@ -2553,3 +2575,182 @@ export function normalizeAiModule(raw: unknown): 'clinic' | 'store' | 'travel' {
   return 'clinic';
 }
 
+export interface ParsedAiChatPayload {
+  reply: string;
+  detectedLang: 'uz' | 'ru';
+  customerName: string;
+  phone: string;
+  interestedItem: string;
+  module: 'clinic' | 'store' | 'travel';
+}
+
+export function parseAiChatPayload(
+  rawText: string,
+  fallbackLang: 'uz' | 'ru',
+): ParsedAiChatPayload | null {
+  const cleanedRaw = String(rawText || '').trim();
+  if (!cleanedRaw) return null;
+
+  const parsed = extractGeminiJsonObject<{
+    reply?: unknown;
+    detectedLang?: unknown;
+    customerName?: unknown;
+    phone?: unknown;
+    interestedItem?: unknown;
+    module?: unknown;
+  }>(cleanedRaw);
+
+  if (parsed && typeof parsed.reply === 'string' && parsed.reply.trim()) {
+    return {
+      reply: parsed.reply.trim(),
+      detectedLang: parsed.detectedLang === 'ru' ? 'ru' : fallbackLang,
+      customerName: String(parsed.customerName || '').trim(),
+      phone: String(parsed.phone || '').trim(),
+      interestedItem: String(parsed.interestedItem || '').trim(),
+      module: normalizeAiModule(parsed.module),
+    };
+  }
+
+  // Fallback: if model returned clean plain text instead of JSON, surface it instead of failing
+  const looksLikeBrokenJson = cleanedRaw.startsWith('{') || cleanedRaw.startsWith('[');
+  if (!looksLikeBrokenJson) {
+    return {
+      reply: cleanedRaw,
+      detectedLang: detectMessageLanguage(cleanedRaw) || fallbackLang,
+      customerName: '',
+      phone: '',
+      interestedItem: '',
+      module: 'clinic',
+    };
+  }
+
+  return null;
+}
+
+export function stripUndefinedDeep<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefinedDeep(item)) as unknown as T;
+  }
+  if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) {
+        out[k] = stripUndefinedDeep(v);
+      }
+    }
+    return out as T;
+  }
+  return value;
+}
+
+export function mergeByIdIdempotent<T extends { id: string }>(existing: T[], incoming: T[]): T[] {
+  const map = new Map<string, T>();
+  for (const item of existing) {
+    if (item && typeof item.id === 'string' && item.id) {
+      map.set(item.id, item);
+    }
+  }
+  for (const item of incoming) {
+    if (item && typeof item.id === 'string' && item.id) {
+      map.set(item.id, item);
+    }
+  }
+  return Array.from(map.values());
+}
+
+export const DEMO_SEED_CUSTOMER_IDS = new Set([
+  'cust_1',
+  'cust_2',
+  'cust_3',
+  'cust_4',
+  'cust_5',
+  'web_seed_1',
+  'web_seed_2',
+]);
+
+export function removeDemoSeedCustomersFromState<T extends CrmDatabaseState>(state: T): T {
+  const demoCustIds = DEMO_SEED_CUSTOMER_IDS;
+  const demoApptIds = new Set(['appt_1', 'appt_2', 'appt_3', 'appt_prev_1', 'appt_prev_sleepy']);
+  const demoTicketIds = new Set(['tkt_1']);
+  const demoSaleIds = new Set(['sale_1', 'sale_prev_1']);
+  const demoStockIds = new Set(['stk_2']);
+  const demoTaskIds = new Set(['tsk_1', 'tsk_2']);
+  const demoVoiceIds = new Set(['voc_seed_1', 'voc_seed_2', 'voc_seed_3']);
+  const demoLeadIds = new Set(['lead_1', 'lead_2', 'lead_3', 'lead_f311a6eafcd4', 'lead_880c32fd0311']);
+  const demoThreadIds = new Set([
+    'thr_1',
+    'thr_2',
+    'thr_dd25ef900a90',
+    'thr_e0f33ad5b77a',
+    'thr_17cf6f1a481e',
+    'thr_1fea641c1442',
+  ]);
+  const demoNotifIds = new Set(['notif_1', 'notif_2', 'notif_32df685d2e9c', 'notif_c62ad1317328']);
+
+  return {
+    ...state,
+    customers: (state.customers || []).filter((c) => !demoCustIds.has(c.id)),
+    websiteOrders: (state.websiteOrders || []).filter(
+      (o) => !demoCustIds.has(o.id) && !demoCustIds.has(o.customerId || ''),
+    ),
+    appointments: (state.appointments || []).filter(
+      (a) => !demoApptIds.has(a.id) && !demoCustIds.has(a.customerId),
+    ),
+    tickets: (state.tickets || []).filter((t) => !demoTicketIds.has(t.id) && !demoCustIds.has(t.customerId)),
+    sales: (state.sales || []).filter((s) => !demoSaleIds.has(s.id) && !demoCustIds.has(s.customerId)),
+    stockMovements: (state.stockMovements || []).filter((m) => !demoStockIds.has(m.id)),
+    tasks: (state.tasks || []).filter((t) => !demoTaskIds.has(t.id) && !demoCustIds.has(t.customerId || '')),
+    voiceRecordings: (state.voiceRecordings || []).filter(
+      (v) => !demoVoiceIds.has(v.id) && !demoCustIds.has(v.customerId || ''),
+    ),
+    leads: (state.leads || []).filter(
+      (l) => !demoLeadIds.has(l.id) && !demoCustIds.has(l.convertedCustomerId || ''),
+    ),
+    communications: (state.communications || []).filter(
+      (t) => !demoThreadIds.has(t.id) && !demoCustIds.has(t.customerId || ''),
+    ),
+    reminders: (state.reminders || []).filter(
+      (r) => !String(r.id).startsWith('rem_seed_') && !demoCustIds.has(r.customerId),
+    ),
+    notifications: (state.notifications || []).filter((n) => !demoNotifIds.has(n.id)),
+  };
+}
+
+export const DEMO_SEED_STAFF_IDS = new Set(['st_cos1', 'st_cos2', 'st_avia1', 'st_store1', 'st_acc1']);
+export const DEMO_SEED_SERVICE_IDS = new Set(['srv_1', 'srv_2', 'srv_3', 'srv_4', 'srv_5']);
+export const DEMO_SEED_CATEGORY_IDS = new Set(['cat_1', 'cat_2', 'cat_3', 'cat_4', 'cat_5', 'cat_6']);
+export const DEMO_SEED_PRODUCT_IDS = new Set(['prod_1', 'prod_2', 'prod_3']);
+export const DEMO_SEED_EXPENSE_IDS = new Set(['exp_1', 'exp_2']);
+export const DEMO_SEED_STOCK_IDS = new Set(['stk_1', 'stk_2']);
+
+export function removeAllDemoSamplesFromState<T extends CrmDatabaseState>(state: T): T {
+  const base = removeDemoSeedCustomersFromState(state);
+  const superAdminId =
+    (base.staff || []).find((s) => s.role === 'super_admin')?.id || 'st_super';
+
+  return {
+    ...base,
+    staff: (base.staff || []).filter((s) => !DEMO_SEED_STAFF_IDS.has(s.id)),
+    clinicServices: (base.clinicServices || []).filter((s) => !DEMO_SEED_SERVICE_IDS.has(s.id)),
+    categories: (base.categories || []).filter((c) => !DEMO_SEED_CATEGORY_IDS.has(c.id)),
+    products: (base.products || []).filter((p) => !DEMO_SEED_PRODUCT_IDS.has(p.id)),
+    stockMovements: (base.stockMovements || []).filter(
+      (m) => !DEMO_SEED_STOCK_IDS.has(m.id) && !DEMO_SEED_PRODUCT_IDS.has(m.productId),
+    ),
+    expenses: (base.expenses || []).filter((e) => !DEMO_SEED_EXPENSE_IDS.has(e.id)),
+    sales: (base.sales || []).map((s) =>
+      DEMO_SEED_STAFF_IDS.has(s.sellerId) ? { ...s, sellerId: superAdminId } : s,
+    ),
+    leads: (base.leads || []).map((l) =>
+      l.assignedStaffId && DEMO_SEED_STAFF_IDS.has(l.assignedStaffId)
+        ? { ...l, assignedStaffId: superAdminId }
+        : l,
+    ),
+    communications: (base.communications || []).map((t) =>
+      t.assignedStaffId && DEMO_SEED_STAFF_IDS.has(t.assignedStaffId)
+        ? { ...t, assignedStaffId: superAdminId }
+        : t,
+    ),
+    auditLogs: (base.auditLogs || []).filter((a) => a.id !== 'aud_1'),
+  };
+}

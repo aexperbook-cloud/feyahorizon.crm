@@ -27,9 +27,9 @@ import {
   isValidGmailAddress,
   isValidNormalizedPhone,
   matchesStaffLoginIdentifier,
-  normalizeAiModule,
   normalizeHandle,
   normalizePhone,
+  parseAiChatPayload,
   parseAudioUploadDataUrl,
   validateStaffCredentialsInput,
   verifySuperAdminGmailAuth,
@@ -40,7 +40,10 @@ import {
   normalizeCallAiAnalysis,
 } from './src/lib/callAnalytics.ts';
 import {
+  createLocalBackupSnapshot,
   hashPassword,
+  hydrateStoreFromFirestoreSnapshot,
+  listLocalBackups,
   loadStore,
   newId,
   saveStore,
@@ -102,11 +105,15 @@ const UPLOADS_DIR = IS_SERVERLESS_RUNTIME
   : path.resolve(process.cwd(), 'public', 'uploads');
 const AUDIO_UPLOADS_DIR = path.resolve(UPLOADS_DIR, 'audio');
 
+let cachedAudioAiKey = '';
+let cachedAudioAiClient: GoogleGenAI | null = null;
+
 function createGeminiClient(apiKey: string, apiVersion?: string): GoogleGenAI {
   return new GoogleGenAI({
     apiKey,
     ...(apiVersion ? { apiVersion } : {}),
     httpOptions: {
+      timeout: 25000,
       headers: {
         'User-Agent': 'aistudio-build',
       },
@@ -114,21 +121,72 @@ function createGeminiClient(apiKey: string, apiVersion?: string): GoogleGenAI {
   });
 }
 
+function getAudioGeminiClient(apiKey: string): GoogleGenAI {
+  if (!cachedAudioAiClient || cachedAudioAiKey !== apiKey) {
+    cachedAudioAiKey = apiKey;
+    cachedAudioAiClient = createGeminiClient(apiKey, 'v1beta');
+  }
+  return cachedAudioAiClient;
+}
+
+async function transcribeAudioWithGemini(
+  apiKey: string,
+  base64Data: string,
+  mimeType: string,
+  promptText: string,
+): Promise<string> {
+  const audioAi = getAudioGeminiClient(apiKey);
+  const interaction = await audioAi.interactions.create({
+    model: 'gemini-3.5-transcribe',
+    input: [
+      {
+        type: 'audio',
+        data: base64Data,
+        mime_type: mimeType,
+      },
+      {
+        type: 'text',
+        text: promptText,
+      },
+    ],
+    store: false,
+  });
+  return String((interaction as { output_text?: string })?.output_text ?? '').trim();
+}
+
 async function generateContentWithRetry(
   ai: GoogleGenAI,
   params: GenerateContentParameters,
   maxRetries = 1,
 ): Promise<GenerateContentResponse> {
+  const modelCandidates =
+    params.model === 'gemini-3.5-flash-lite'
+      ? ['gemini-3.5-flash-lite', 'gemini-4-hydrogen']
+      : [params.model];
+
   let lastError: unknown;
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      return await ai.models.generateContent(params);
-    } catch (err) {
-      lastError = err;
-      const status = Number((err as { status?: number })?.status || 0);
-      const transient = status === 429 || status === 503 || status === 500 || status === 0;
-      if (!transient || attempt >= maxRetries) break;
-      await new Promise((r) => setTimeout(r, 450 * (attempt + 1)));
+  for (let mIdx = 0; mIdx < modelCandidates.length; mIdx++) {
+    const modelName = modelCandidates[mIdx];
+    const hasNextModel = mIdx < modelCandidates.length - 1;
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        return await ai.models.generateContent({ ...params, model: modelName });
+      } catch (err) {
+        lastError = err;
+        const status = Number((err as { status?: number })?.status || 0);
+        const rawMsg = err instanceof Error ? err.message : String(err || '');
+        const isAuthError = status === 401 || status === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(rawMsg);
+        if (isAuthError) throw err;
+        const transient = status === 429 || status === 503 || status === 500 || status === 0;
+        if (transient && attempt < maxRetries) {
+          await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+          continue;
+        }
+        if (hasNextModel) {
+          break;
+        }
+        throw err;
+      }
     }
   }
   throw lastError;
@@ -272,17 +330,21 @@ function getIntegrationStatus(store: PersistedStore, includeWebhookKey = false):
     telegram: {
       configured: Boolean(tgToken || ch?.telegramUsername),
       botUsername: process.env.TELEGRAM_BOT_USERNAME?.trim() || ch?.telegramUsername || undefined,
-      username: ch?.telegramUsername || undefined,
+      username: ch?.telegramUsername || '@feya_travel_1',
+      channelUrl: ch?.telegramChannelUrl || 'https://t.me/feya_travell',
+      clinicGroupUrl: ch?.clinicTelegramUrl || 'https://t.me/+YH9pYqM3O0lmOTEy',
       hasApiToken: Boolean(tgToken),
     },
     instagram: {
-      configured: Boolean((igToken && igId) || ch?.instagramUsername),
-      username: ch?.instagramUsername || undefined,
+      configured: Boolean((igToken && igId) || ch?.instagramUsername || ch?.travelInstagramUsername),
+      username: ch?.instagramUsername || '@feyabeauty.dermauz',
+      travelUsername: ch?.travelInstagramUsername || '@feya.travel.uz',
       hasApiToken: Boolean(igToken && igId),
     },
     telephony: {
-      configured: Boolean(ch?.phoneNumber || telKey),
-      phoneNumber: ch?.phoneNumber || undefined,
+      configured: Boolean(ch?.phoneNumber || ch?.travelPhoneNumber || telKey),
+      phoneNumber: ch?.phoneNumber || '+998934273734',
+      travelPhoneNumber: ch?.travelPhoneNumber || '+998995687886',
       hasApiKey: Boolean(telKey),
     },
     website: {
@@ -334,9 +396,13 @@ function sanitizeSettingsForClient(settings: PersistedStore['settings']) {
     ...settings,
     channels: ch
       ? {
-          telegramUsername: ch.telegramUsername || '',
-          instagramUsername: ch.instagramUsername || '',
-          phoneNumber: ch.phoneNumber || '',
+          telegramUsername: ch.telegramUsername || '@feya_travel_1',
+          telegramChannelUrl: ch.telegramChannelUrl || 'https://t.me/feya_travell',
+          clinicTelegramUrl: ch.clinicTelegramUrl || 'https://t.me/+YH9pYqM3O0lmOTEy',
+          instagramUsername: ch.instagramUsername || '@feyabeauty.dermauz',
+          travelInstagramUsername: ch.travelInstagramUsername || '@feya.travel.uz',
+          phoneNumber: ch.phoneNumber || '+998934273734',
+          travelPhoneNumber: ch.travelPhoneNumber || '+998995687886',
           websiteUrl: ch.websiteUrl || 'https://feya-beautiy-derma-uz.shipnative.uz',
           websiteAdminUrl: ch.websiteAdminUrl || 'https://admin-feya-beautiy-derma-uz.shipnative.uz/',
           websiteFeedUrl: ch.websiteFeedUrl || '',
@@ -371,13 +437,14 @@ function recordWebsiteMessageThread(
 
   const summaryText = `[Sayt: ${order.productOrService}] ${msgParts.join(' · ')}`.slice(0, 500);
   const handle = order.telegramUsername ? `${order.customerName} (${order.telegramUsername})` : `${order.customerName} (${order.phone})`;
-  const channel: 'telegram' | 'instagram' = order.telegramUsername ? 'telegram' : 'instagram';
+  const channel: CommunicationThread['channel'] = 'website';
   store.communications = store.communications || [];
   const existing = store.communications.find(
     (t) =>
-      (order.customerId && t.customerId === order.customerId) ||
-      normalizePhone(t.externalContact) === normalizePhone(order.phone) ||
-      (order.telegramUsername && t.externalContact.toLowerCase().includes(order.telegramUsername.toLowerCase())),
+      t.channel === 'website' &&
+      ((order.customerId && t.customerId === order.customerId) ||
+        normalizePhone(t.externalContact) === normalizePhone(order.phone) ||
+        (order.telegramUsername && t.externalContact.toLowerCase().includes(order.telegramUsername.toLowerCase()))),
   );
   if (existing) {
     const duplicate = existing.messages.some((m) => m.text === summaryText);
@@ -2404,7 +2471,7 @@ export function createApiApp(): express.Express {
       departureCity: String(offer.departureCity || 'Toshkent (TAS)'),
       departureDate: String(offer.departureDate || new Date().toISOString().slice(0, 10)),
       returnDate: String(offer.returnDate || new Date().toISOString().slice(0, 10)),
-      nights: Math.max(2, Number(offer.nights) || 7),
+      nights: Number.isFinite(Number(offer.nights)) ? Math.max(0, Math.round(Number(offer.nights))) : 7,
       adults: Math.max(1, Number(offer.adults) || 2),
       children: Math.max(0, Number(offer.children) || 0),
       airline: String(offer.airline || 'Uzbekistan Airways'),
@@ -2559,17 +2626,38 @@ export function createApiApp(): express.Express {
       req.body?.telegramUsername !== undefined
         ? normalizeHandle(String(req.body.telegramUsername))
         : current.telegramUsername;
+    const tgChannelUrl =
+      req.body?.telegramChannelUrl !== undefined
+        ? String(req.body.telegramChannelUrl).trim().slice(0, 240)
+        : current.telegramChannelUrl;
+    const clinicTgUrl =
+      req.body?.clinicTelegramUrl !== undefined
+        ? String(req.body.clinicTelegramUrl).trim().slice(0, 240)
+        : current.clinicTelegramUrl;
     const igUser =
       req.body?.instagramUsername !== undefined
         ? normalizeHandle(String(req.body.instagramUsername))
         : current.instagramUsername;
+    const travelIgUser =
+      req.body?.travelInstagramUsername !== undefined
+        ? normalizeHandle(String(req.body.travelInstagramUsername))
+        : current.travelInstagramUsername;
     const rawPhone =
       req.body?.phoneNumber !== undefined ? String(req.body.phoneNumber).trim() : current.phoneNumber;
     if (rawPhone && !isValidNormalizedPhone(rawPhone)) {
-      res.status(400).json({ error: 'Telefon raqamini to‘g‘ri kiriting (masalan: +998901234567)' });
+      res.status(400).json({ error: 'Klinika telefon raqamini to‘g‘ri kiriting (masalan: +998934273734)' });
       return;
     }
     const normalizedPhone = rawPhone ? normalizePhone(rawPhone) : '';
+    const rawTravelPhone =
+      req.body?.travelPhoneNumber !== undefined
+        ? String(req.body.travelPhoneNumber).trim()
+        : current.travelPhoneNumber || '';
+    if (rawTravelPhone && !isValidNormalizedPhone(rawTravelPhone)) {
+      res.status(400).json({ error: 'Turizm telefon raqamini to‘g‘ri kiriting (masalan: +998995687886)' });
+      return;
+    }
+    const normalizedTravelPhone = rawTravelPhone ? normalizePhone(rawTravelPhone) : '';
 
     const websiteUrl =
       req.body?.websiteUrl !== undefined
@@ -2581,13 +2669,33 @@ export function createApiApp(): express.Express {
         : current.websiteAdminUrl;
 
     current.telegramUsername = tgUser.slice(0, 80);
+    if (tgChannelUrl !== undefined) current.telegramChannelUrl = tgChannelUrl;
+    if (clinicTgUrl !== undefined) current.clinicTelegramUrl = clinicTgUrl;
     current.instagramUsername = igUser.slice(0, 80);
+    if (travelIgUser !== undefined) current.travelInstagramUsername = travelIgUser.slice(0, 80);
     current.phoneNumber = normalizedPhone;
+    if (normalizedTravelPhone) current.travelPhoneNumber = normalizedTravelPhone;
     if (websiteUrl) current.websiteUrl = websiteUrl;
     if (websiteAdminUrl) current.websiteAdminUrl = websiteAdminUrl;
 
     if (typeof req.body?.telegramBotToken === 'string' && req.body.telegramBotToken.trim()) {
-      current.telegramBotToken = req.body.telegramBotToken.trim().slice(0, 200);
+      const candidateToken = req.body.telegramBotToken.trim().slice(0, 200);
+      try {
+        const meResp = await fetch(`https://api.telegram.org/bot${candidateToken}/getMe`);
+        const meJson = (await meResp.json()) as { ok?: boolean; result?: { username?: string }; description?: string };
+        if (!meResp.ok || !meJson.ok) {
+          res.status(400).json({
+            error: `Telegram Bot Token noto‘g‘ri: ${meJson.description || 'BotFather’dan yangi token oling'}`,
+          });
+          return;
+        }
+        current.telegramBotToken = candidateToken;
+        if (meJson.result?.username && !current.telegramUsername) {
+          current.telegramUsername = `@${meJson.result.username}`;
+        }
+      } catch {
+        current.telegramBotToken = candidateToken;
+      }
     }
     if (typeof req.body?.instagramAccessToken === 'string' && req.body.instagramAccessToken.trim()) {
       current.instagramAccessToken = req.body.instagramAccessToken.trim().slice(0, 400);
@@ -2688,9 +2796,9 @@ export function createApiApp(): express.Express {
   app.post('/api/crm/comms/threads', requireStaff('manage_comms'), (req: AuthedRequest, res) => {
     const store = loadStore();
     const actor = req.staffUser!;
-    const channel = (['telegram', 'instagram', 'phone'].includes(String(req.body?.channel))
+    const channel = (['telegram', 'instagram', 'phone', 'website'].includes(String(req.body?.channel))
       ? req.body.channel
-      : 'telegram') as 'telegram' | 'instagram' | 'phone';
+      : 'telegram') as CommunicationThread['channel'];
     const customerId = req.body?.customerId ? String(req.body.customerId) : undefined;
     const customer = customerId ? store.customers.find((c) => c.id === customerId) : undefined;
     const contactRaw = String(req.body?.externalContact || customer?.phone || customer?.fullName || '').trim();
@@ -2817,7 +2925,7 @@ export function createApiApp(): express.Express {
     const recordingChannel =
       thread.channel === 'phone'
         ? 'phone_call'
-        : thread.channel === 'telegram'
+        : thread.channel === 'telegram' || thread.channel === 'website'
           ? audioUrl
             ? 'telegram_voice'
             : 'telegram_text'
@@ -3112,28 +3220,24 @@ export function createApiApp(): express.Express {
             aac: 'audio/aac',
             flac: 'audio/flac',
           };
-          const transcribeAi = createGeminiClient(apiKey, 'v1beta');
-          const trResp = await generateContentWithRetry(transcribeAi, {
-            model: 'gemini-3.5-transcribe',
-            contents: {
-              parts: [
-                {
-                  inlineData: {
-                    mimeType: mimeMap[ext] || 'audio/webm',
-                    data: fs.readFileSync(resolved).toString('base64'),
-                  },
-                },
-                {
-                  text: 'Transcribe this customer-staff sales call accurately in Uzbek (Latin) or Russian, separating speaker turns if clear.',
-                },
-              ],
-            },
-          });
-          const transcript = (trResp.text ?? '').trim();
+          const transcript = await transcribeAudioWithGemini(
+            apiKey,
+            fs.readFileSync(resolved).toString('base64'),
+            mimeMap[ext] || 'audio/webm',
+            'Transcribe this customer-staff sales call accurately in Uzbek (Latin) or Russian, separating speaker turns if clear.',
+          );
           if (transcript) {
             recording.clientText = transcript.slice(0, 2000);
           }
         }
+      }
+
+      if (!recording.clientText?.trim() && !recording.staffText?.trim()) {
+        res.status(422).json({
+          error:
+            'Suhbatni tahlil qilish uchun audio fayldan nutq topilmadi yoki matn kiritilmagan. Qisqacha matn kiriting yoki aniqroq audio yuklang.',
+        });
+        return;
       }
 
       const customer = recording.customerId
@@ -3288,19 +3392,12 @@ export function createApiApp(): express.Express {
         ? 'Russian (Cyrillic script)'
         : 'Uzbek (strictly Latin script, e.g. Assalomu alaykum) or Russian (Cyrillic)';
     try {
-      const transcribeAi = createGeminiClient(apiKey, 'v1beta');
-      const response = await generateContentWithRetry(transcribeAi, {
-        model: 'gemini-3.5-transcribe',
-        contents: {
-          parts: [
-            { inlineData: { mimeType, data: base64Data } },
-            {
-              text: `Transcribe the spoken speech in this audio accurately in ${langHint}. Return only clean readable transcript text without markdown wrappers or explanations.`,
-            },
-          ],
-        },
-      });
-      const transcript = (response.text ?? '').trim();
+      const transcript = await transcribeAudioWithGemini(
+        apiKey,
+        base64Data,
+        mimeType,
+        `Transcribe the spoken speech in this audio accurately in ${langHint}. Return only clean readable transcript text without markdown wrappers or explanations.`,
+      );
       if (!transcript) {
         res.status(422).json({
           error: 'Audiolar ichida aniq nutq topilmadi (yozuv jimjit yoki juda past bo‘lishi mumkin).',
@@ -3459,7 +3556,39 @@ export function createApiApp(): express.Express {
       return;
     }
     try {
-      const tgResp = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=30`);
+      const tgResp = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`);
+      if (tgResp.status === 409) {
+        // Webhook active: either reset if requested or inform clearly without returning 502
+        if (req.body?.resetWebhook) {
+          await fetch(`https://api.telegram.org/bot${botToken}/deleteWebhook?drop_pending_updates=false`);
+          const retryResp = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`);
+          if (retryResp.ok) {
+            const retryJson = (await retryResp.json()) as { result?: Array<{ message?: TelegramMessagePayload }> };
+            const updates = Array.isArray(retryJson.result) ? retryJson.result : [];
+            let syncedCount = 0;
+            for (const upd of updates) {
+              if (upd.message && ingestTelegramMessage(store, upd.message)) syncedCount += 1;
+            }
+            if (syncedCount > 0) saveStore(store);
+            res.json({ syncedCount, configured: true });
+            return;
+          }
+        }
+        res.status(200).json({
+          syncedCount: 0,
+          configured: true,
+          webhookActive: true,
+          message:
+            'Telegram Bot Webhook rejimida faol (yangi xabarlar avtomatik webhook orqali keladi). Qo‘lda polling uchun webhookni o‘chirish kerak bo‘ladi.',
+        });
+        return;
+      }
+      if (tgResp.status === 401) {
+        res.status(400).json({
+          error: 'Telegram Bot API tokeni yaroqsiz (401). BotFather’dan olingan to‘g‘ri tokenni kiriting.',
+        });
+        return;
+      }
       if (!tgResp.ok) {
         res.status(502).json({ error: 'Telegram Bot API xabarlarni qaytarishda xatolik berdi' });
         return;
@@ -3482,7 +3611,7 @@ export function createApiApp(): express.Express {
         );
         saveStore(store);
       }
-      res.json({ syncedCount });
+      res.json({ syncedCount, configured: true });
     } catch {
       res.status(502).json({ error: 'Telegram serveri bilan bog‘lanishda xatolik' });
     }
@@ -4619,7 +4748,69 @@ export function createApiApp(): express.Express {
     }
     appendAudit(store, actor, 'UPDATE_SETTINGS', 'settings', 'Tizim sozlamalari yangilandi');
     saveStore(store);
-    res.json({ settings: store.settings });
+    res.json({ settings: sanitizeSettingsForClient(store.settings) });
+  });
+
+  app.get('/api/crm/backups', requireStaff('manage_settings'), (req: AuthedRequest, res) => {
+    const actor = req.staffUser!;
+    if (actor.role !== 'super_admin') {
+      res.status(403).json({ error: 'Zaxira ro‘yxati faqat Super Admin uchun' });
+      return;
+    }
+    res.json({ recentBackups: listLocalBackups() });
+  });
+
+  app.post('/api/crm/backup-local', requireStaff('manage_settings'), (req: AuthedRequest, res) => {
+    const store = loadStore();
+    const actor = req.staffUser!;
+    if (actor.role !== 'super_admin') {
+      res.status(403).json({ error: 'Server zaxirasi faqat Super Admin uchun' });
+      return;
+    }
+    const label = String(req.body?.label || 'pre-firestore').trim() || 'pre-firestore';
+    const backupInfo = createLocalBackupSnapshot(label);
+    appendAudit(
+      store,
+      actor,
+      'LOCAL_BACKUP_SNAPSHOT',
+      'system',
+      `Zaxira nusxa yaratildi: ${backupInfo.filename}`,
+    );
+    saveStore(store);
+    res.json({ backupInfo, recentBackups: listLocalBackups() });
+  });
+
+  app.post('/api/crm/hydrate-from-firestore', requireStaff('manage_settings'), (req: AuthedRequest, res) => {
+    const actor = req.staffUser!;
+    if (actor.role !== 'super_admin') {
+      res.status(403).json({ error: 'Firestore’dan tiklash faqat Super Admin uchun' });
+      return;
+    }
+    const snapshot = req.body?.snapshot;
+    if (!snapshot || typeof snapshot !== 'object') {
+      res.status(400).json({ error: 'Firestore ma’lumotlari yuborilmadi' });
+      return;
+    }
+    const updated = hydrateStoreFromFirestoreSnapshot(snapshot);
+    appendAudit(
+      updated,
+      actor,
+      'HYDRATE_FROM_FIRESTORE',
+      'system',
+      `Firestore bazasidan xavfsiz sinxronlandi (${updated.customers.length} mijoz, ${updated.sales.length} savdo)`,
+    );
+    saveStore(updated);
+    res.json({
+      restoredAt: new Date().toISOString(),
+      counts: {
+        customers: updated.customers.length,
+        appointments: updated.appointments.length,
+        tickets: updated.tickets.length,
+        sales: updated.sales.length,
+        websiteOrders: updated.websiteOrders.length,
+        leads: updated.leads.length,
+      },
+    });
   });
 
   app.get('/api/crm/backup', requireStaff('manage_settings'), (req: AuthedRequest, res) => {
@@ -4913,12 +5104,12 @@ export function createApiApp(): express.Express {
       'TIL QOIDASI: Mijoz o‘zbek tilida yozsa faqat aniq va ravon o‘zbek lotin alifbosida javob bering. Rus tilida yozsa faqat rus tilida javob bering.',
       'TEZLIK VA ANIQLIK QOIDASI: Javobingiz qisqa, lo‘nda va amaliy bo‘lsin (2-4 ta aniq jumla yoki qisqa bandlar, taxminan 100 so‘zgacha). Faqat quyidagi real katalog va narxlarga tayaning, o‘ylab topilgan narx yozmang.',
       'VAZIFALAR:',
-      '1) Teri muammosi/kosmetika/muolaja haqida so‘ralsa — katalogdan eng mos 1-2 ta muolaja va 1-2 ta kosmetika mahsulotini narxi bilan tavsiya qiling.',
+      '1) Teri muammosi/kosmetika/muolaja haqida so‘ralsa — agar katalogda yozuv bo‘lsa eng mos 1-2 ta muolaja va mahsulotni narxi bilan tavsiya qiling; agar katalog bo‘sh bo‘lsa umumiy professional kosmetologik maslahat bering va aniq narx/yozilish uchun administratorga yo‘naltiring.',
       `2) Sayohat, tur-paket yoki avia chipta so‘ralsa — ${tourOperatorsSummary} borligini aytib, jo‘nash sanasi va yo‘nalishini aniqlashtiring (module="travel").`,
-      `3) To‘lov va imtiyozlar: Naqd/karta/o‘tkazma, bo‘lib to‘lash (nasiya) va har xariddan ${cashbackPct}% keshbek mavjud. Aloqa: Telegram ${ch?.telegramUsername || '@feya_beauty_uz'}, Instagram ${ch?.instagramUsername || '@feya.beauty.derma'}, Tel: ${ch?.phoneNumber || '+998901234567'}.`,
+      `3) To‘lov va imtiyozlar: Naqd/karta/o‘tkazma, bo‘lib to‘lash (nasiya) va har xariddan ${cashbackPct}% keshbek mavjud. Aloqa: Telegram ${ch?.telegramUsername || '@feya_travel_1'}, Kanal: ${ch?.telegramChannelUrl || 'https://t.me/feya_travell'}, Klinika guruhi: ${ch?.clinicTelegramUrl || 'https://t.me/+YH9pYqM3O0lmOTEy'}, Instagram (Klinika): ${ch?.instagramUsername || '@feyabeauty.dermauz'}, Instagram (Turizm): ${ch?.travelInstagramUsername || '@feya.travel.uz'}, Tel: ${ch?.phoneNumber || '+998934273734'} / ${ch?.travelPhoneNumber || '+998995687886'}. Ish vaqti: 08:00 - 20:00.`,
       '4) Mijozni qabulga/konsultatsiyaga taklif qiling va ismi + telefon raqami (+998...) ni so‘rang. Agar suhbatda ismi va telefoni berilgan bo‘lsa, ularni JSON maydonlariga aniq ajrating; bo‘lmasa bo‘sh "" qoldiring.',
-      `KLINIKA MUOLAJALARI:\n${servicesCatalog}`,
-      `KOSMETIKA DO‘KONI:\n${productsCatalog}`,
+      `KLINIKA MUOLAJALARI:\n${servicesCatalog || 'Katalog hozircha kiritilmagan — umumiy dermatologik konsultatsiya tavsiya qiling, narx o‘ylab topmang.'}`,
+      `KOSMETIKA DO‘KONI:\n${productsCatalog || 'Katalog hozircha kiritilmagan — teri turiga mos umumiy parvarish tavsiya qiling, narx o‘ylab topmang.'}`,
       `TURIZM VA AVIA:\n${tourOperatorsSummary}`,
     ].join('\n\n');
 
@@ -4969,27 +5160,19 @@ export function createApiApp(): express.Express {
         },
       });
 
-      const parsed = extractGeminiJsonObject<{
-        reply?: string;
-        detectedLang?: string;
-        customerName?: string;
-        phone?: string;
-        interestedItem?: string;
-        module?: string;
-      }>(response.text ?? '{}');
-
-      const replyText = String(parsed?.reply || '').trim();
-      if (!replyText) {
+      const parsed = parseAiChatPayload(response.text ?? '', detectedInputLang);
+      const replyText = parsed?.reply || '';
+      if (!parsed || !replyText) {
         res.status(502).json({ error: 'AI javob qaytara olmadi. Qayta urinib ko‘ring.' });
         return;
       }
 
-      const detectedLang = parsed?.detectedLang === 'ru' ? 'ru' : detectedInputLang;
-      const extractedName = String(parsed?.customerName || '').trim();
-      const extractedPhoneRaw = String(parsed?.phone || '').trim();
+      const detectedLang = parsed.detectedLang;
+      const extractedName = parsed.customerName;
+      const extractedPhoneRaw = parsed.phone;
       const extractedPhone = extractedPhoneRaw ? normalizePhone(extractedPhoneRaw) : '';
-      const interestedItem = String(parsed?.interestedItem || '').trim().slice(0, 140) || undefined;
-      const leadModule = normalizeAiModule(parsed?.module);
+      const interestedItem = parsed.interestedItem.slice(0, 140) || undefined;
+      const leadModule = parsed.module;
 
       let savedLead: CrmLead | undefined;
       if (extractedName.length >= 2 && isValidNormalizedPhone(extractedPhone)) {
